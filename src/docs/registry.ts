@@ -74,7 +74,12 @@ export const parts: DocPart[] = [
 					entry('heading', 'Heading', 'A heading whose level and look are set separately.'),
 					entry('text', 'Text', 'Paragraphs and smaller text in the named styles.'),
 					entry('inline-text', 'Code, Kbd & Link', 'Inline code, keyboard keys and links.'),
-					entry('prose', 'Prose', 'Styles plain HTML such as rendered Markdown, posts and docs.')
+					entry('prose', 'Prose', 'Styles plain HTML such as rendered Markdown, posts and docs.'),
+					entry(
+						'code-block',
+						'Code block',
+						'Code or text in a dark panel with a copy button. An optional title shows a file name.'
+					)
 				]
 			},
 			{
@@ -104,6 +109,26 @@ export const parts: DocPart[] = [
 					),
 					entry('textarea', 'Textarea', 'Multi-line text field.'),
 					entry('select', 'Select', 'Pick one option from a list.'),
+					entry(
+						'combobox',
+						'Combobox',
+						'Pick from a list by typing to narrow it. You filter the items from what is typed.'
+					),
+					entry(
+						'date-input',
+						'Date input',
+						'Type a date part by part, or pick it from a calendar. One date or a range.',
+						false,
+						[
+							['date-input', 'Single'],
+							['date-input-range', 'Range']
+						]
+					),
+					entry(
+						'otp-input',
+						'OTP input',
+						'A one-time code in separate boxes. Pasting and autofill work like any input.'
+					),
 					entry('checkbox', 'Checkbox', 'Toggle an option on or off in a form.'),
 					entry('switch', 'Switch', 'An instant on/off setting, in two sizes.'),
 					entry(
@@ -120,25 +145,53 @@ export const parts: DocPart[] = [
 					entry('card', 'Card', 'A container with header, content and footer slots.'),
 					entry('tabs', 'Tabs', 'Switch between related views.'),
 					entry('accordion', 'Accordion', 'Collapsible sections, great for FAQs.'),
+					entry('collapsible', 'Collapsible', 'One section that shows and hides with any trigger.')
+				]
+			},
+			{
+				id: 'navigation',
+				title: 'Navigation',
+				entries: [
 					entry(
 						'sidebar',
 						'Sidebar',
-						'App navigation that collapses to icons on desktop and slides in on mobile. Groups can fold, and Input adds a search field.',
+						'App navigation that collapses to icons on desktop and slides in on mobile. Left or right side. Groups and rows can fold, MenuSub nests rows, MenuSkeleton stands in while items load, and Input adds a search field.',
 						true,
 						[
 							['sidebar', 'Floating'],
-							['sidebar-docked', 'Docked']
+							['sidebar-docked', 'Docked'],
+							['sidebar-right', 'Right']
 						]
 					),
 					entry(
 						'header',
 						'Header',
-						'A glass bar with brand, links and actions. Floating or docked. Links move into a menu on small screens.',
+						'A glass bar with brand, links and actions. Floating or docked. NavMenu groups links into menus that open below the bar. On small screens everything moves into one panel, where menus fold open.',
 						true,
 						[
 							['header', 'Floating'],
 							['header-docked', 'Docked']
 						]
+					),
+					entry(
+						'navigation-menu',
+						'Navigation menu',
+						'Site links with menus that open in one shared panel. It resizes as you move between menus. In a site header, use Header.NavMenu, which also works on small screens.'
+					),
+					entry(
+						'breadcrumb',
+						'Breadcrumb',
+						'Where the current page sits, with links to each step up.'
+					),
+					entry(
+						'pagination',
+						'Pagination',
+						'Move through pages of results. Long runs of pages collapse to an ellipsis.'
+					),
+					entry(
+						'tree',
+						'Tree',
+						'A hierarchy of items that open and close, like files in folders. Fully keyboard operable.'
 					)
 				]
 			},
@@ -151,6 +204,11 @@ export const parts: DocPart[] = [
 						'dropdown-menu',
 						'Dropdown menu',
 						'A menu of actions, with shortcuts and checkable items.'
+					),
+					entry(
+						'menubar',
+						'Menu bar',
+						'A row of menus, like File, Edit and View. Uses Dropdown menu items.'
 					),
 					entry('tooltip', 'Tooltip', 'A short hint on hover or focus.')
 				]
@@ -214,7 +272,13 @@ export const parts: DocPart[] = [
 					entry('cta', 'CTA', 'A centered call to action, on its own or in a glass panel.', true, [
 						['cta', 'Default'],
 						['cta-card', 'Card']
-					])
+					]),
+					entry(
+						'footer',
+						'Footer',
+						'Brand, columns of links and a legal line, at the bottom of a site.',
+						true
+					)
 				]
 			}
 		]

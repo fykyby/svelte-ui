@@ -1,11 +1,18 @@
 <script lang="ts">
-	import { Avatar, Kbd, Sidebar } from '#lib';
+	import { Avatar, Collapsible, DropdownMenu, Kbd, Sidebar } from '#lib';
 	import HouseIcon from '@lucide/svelte/icons/house';
 	import InboxIcon from '@lucide/svelte/icons/inbox';
 	import CalendarIcon from '@lucide/svelte/icons/calendar';
 	import SearchIcon from '@lucide/svelte/icons/search';
 	import FolderIcon from '@lucide/svelte/icons/folder';
 	import SettingsIcon from '@lucide/svelte/icons/settings';
+	import ChevronsUpDownIcon from '@lucide/svelte/icons/chevrons-up-down';
+	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
+	import UsersIcon from '@lucide/svelte/icons/users';
+	import UserIcon from '@lucide/svelte/icons/user';
+	import CreditCardIcon from '@lucide/svelte/icons/credit-card';
+	import LogOutIcon from '@lucide/svelte/icons/log-out';
+	import { MediaQuery } from 'svelte/reactivity';
 
 	const main = [
 		{ title: 'Home', icon: HouseIcon },
@@ -13,8 +20,20 @@
 		{ title: 'Calendar', icon: CalendarIcon },
 		{ title: 'Search', icon: SearchIcon }
 	];
-	const projects = ['Website', 'Mobile app', 'Design system'];
+	const projects = ['Mobile app', 'Design system'];
+	const websitePages = ['Pages', 'Deployments', 'Domains'];
+	let websiteOpen = $state(true);
 	let active = $state('Home');
+
+	// Shared projects load from a server; skeleton rows stand in until they arrive.
+	let shared = $state<string[] | null>(null);
+	$effect(() => {
+		const timer = setTimeout(() => (shared = ['Marketing site', 'Brand kit']), 2500);
+		return () => clearTimeout(timer);
+	});
+	// The sidebar's mobile breakpoint: there it's a sheet with no room beside it, so the user menu
+	// opens above its row instead.
+	const mobile = new MediaQuery('max-width: 767px');
 </script>
 
 <!-- In an app, Provider wraps the whole layout and needs no height. Here it's boxed for the docs. -->
@@ -61,6 +80,36 @@
 				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
 				<Sidebar.GroupContent>
 					<Sidebar.Menu>
+						<!-- A row with its own sub-pages: the row folds them open. -->
+						<Sidebar.MenuItem>
+							<Collapsible.Root bind:open={websiteOpen}>
+								<Collapsible.Trigger>
+									{#snippet child({ props })}
+										<Sidebar.MenuButton {...props} tooltip="Website" class="group/website">
+											<FolderIcon />
+											<span>Website</span>
+											<ChevronRightIcon
+												class="ml-auto transition-transform duration-500 ease-glass group-data-[state=open]/website:rotate-90"
+											/>
+										</Sidebar.MenuButton>
+									{/snippet}
+								</Collapsible.Trigger>
+								<Collapsible.Content>
+									<Sidebar.MenuSub>
+										{#each websitePages as page (page)}
+											<Sidebar.MenuSubItem>
+												<Sidebar.MenuSubButton
+													isActive={active === page}
+													onclick={() => (active = page)}
+												>
+													<span>{page}</span>
+												</Sidebar.MenuSubButton>
+											</Sidebar.MenuSubItem>
+										{/each}
+									</Sidebar.MenuSub>
+								</Collapsible.Content>
+							</Collapsible.Root>
+						</Sidebar.MenuItem>
 						{#each projects as project (project)}
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton
@@ -76,21 +125,61 @@
 					</Sidebar.Menu>
 				</Sidebar.GroupContent>
 			</Sidebar.Group>
+			<Sidebar.Group>
+				<Sidebar.GroupLabel>Shared with you</Sidebar.GroupLabel>
+				<span role="status" class="sr-only">{shared ? '' : 'Loading shared projects'}</span>
+				<Sidebar.Menu>
+					{#if shared}
+						{#each shared as project (project)}
+							<Sidebar.MenuItem>
+								<Sidebar.MenuButton
+									isActive={active === project}
+									tooltip={project}
+									onclick={() => (active = project)}
+								>
+									<UsersIcon />
+									<span>{project}</span>
+								</Sidebar.MenuButton>
+							</Sidebar.MenuItem>
+						{/each}
+					{:else}
+						{#each { length: 2 }, i (i)}
+							<Sidebar.MenuItem><Sidebar.MenuSkeleton icon /></Sidebar.MenuItem>
+						{/each}
+					{/if}
+				</Sidebar.Menu>
+			</Sidebar.Group>
 		</Sidebar.Content>
 
 		<Sidebar.Footer>
 			<Sidebar.Menu>
+				<!-- A user menu: the row is the trigger. It opens beside the sidebar, expanded or not. -->
 				<Sidebar.MenuItem>
-					<Sidebar.MenuButton tooltip="Settings">
-						<SettingsIcon />
-						<span>Settings</span>
-					</Sidebar.MenuButton>
-				</Sidebar.MenuItem>
-				<Sidebar.MenuItem>
-					<Sidebar.MenuButton size="lg" tooltip="Ada Lovelace">
-						<Avatar.Root size="sm"><Avatar.Fallback>AL</Avatar.Fallback></Avatar.Root>
-						<span>Ada Lovelace</span>
-					</Sidebar.MenuButton>
+					<DropdownMenu.Root>
+						<DropdownMenu.Trigger>
+							{#snippet child({ props })}
+								<Sidebar.MenuButton {...props} size="lg" tooltip="Ada Lovelace">
+									<Avatar.Root size="sm"><Avatar.Fallback>AL</Avatar.Fallback></Avatar.Root>
+									<span>Ada Lovelace</span>
+									<ChevronsUpDownIcon class="ml-auto" />
+								</Sidebar.MenuButton>
+							{/snippet}
+						</DropdownMenu.Trigger>
+						<!-- Beside the row on desktop; above it on mobile, as wide as the row. -->
+						<DropdownMenu.Content
+							side={mobile.current ? 'top' : 'right'}
+							align={mobile.current ? 'start' : 'end'}
+							class={mobile.current ? 'w-(--bits-dropdown-menu-anchor-width)' : 'w-56'}
+						>
+							<DropdownMenu.Label>ada@example.com</DropdownMenu.Label>
+							<DropdownMenu.Separator />
+							<DropdownMenu.Item><UserIcon /> Account</DropdownMenu.Item>
+							<DropdownMenu.Item><CreditCardIcon /> Billing</DropdownMenu.Item>
+							<DropdownMenu.Item><SettingsIcon /> Settings</DropdownMenu.Item>
+							<DropdownMenu.Separator />
+							<DropdownMenu.Item variant="destructive"><LogOutIcon /> Log out</DropdownMenu.Item>
+						</DropdownMenu.Content>
+					</DropdownMenu.Root>
 				</Sidebar.MenuItem>
 			</Sidebar.Menu>
 		</Sidebar.Footer>

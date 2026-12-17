@@ -17,11 +17,15 @@ export * as Code from './components/code/index.js';
 export * as Kbd from './components/kbd/index.js';
 export * as Link from './components/link/index.js';
 export * as Prose from './components/prose/index.js';
+export * as CodeBlock from './components/code-block/index.js';
 
 // ── Components: forms ────────────────────────────────────────────────────────
 export * as Input from './components/input/index.js';
 export * as Textarea from './components/textarea/index.js';
 export * as Select from './components/select/index.js';
+export * as Combobox from './components/combobox/index.js';
+export * as DateInput from './components/date-input/index.js';
+export * as OtpInput from './components/otp-input/index.js';
 export * as Checkbox from './components/checkbox/index.js';
 export * as Switch from './components/switch/index.js';
 export * as Label from './components/label/index.js';
@@ -31,13 +35,21 @@ export * as Field from './components/field/index.js';
 export * as Card from './components/card/index.js';
 export * as Tabs from './components/tabs/index.js';
 export * as Accordion from './components/accordion/index.js';
+export * as Collapsible from './components/collapsible/index.js';
 export * as Separator from './components/separator/index.js';
+
+// ── Components: navigation ───────────────────────────────────────────────────
 export * as Sidebar from './components/sidebar/index.js';
 export * as Header from './components/header/index.js';
+export * as NavigationMenu from './components/navigation-menu/index.js';
+export * as Breadcrumb from './components/breadcrumb/index.js';
+export * as Pagination from './components/pagination/index.js';
+export * as Tree from './components/tree/index.js';
 
 // ── Components: overlays ─────────────────────────────────────────────────────
 export * as Dialog from './components/dialog/index.js';
 export * as DropdownMenu from './components/dropdown-menu/index.js';
+export * as Menubar from './components/menubar/index.js';
 export * as Tooltip from './components/tooltip/index.js';
 
 // ── Components: feedback ─────────────────────────────────────────────────────
@@ -64,3 +76,5 @@ export * as Hero from './sections/hero/index.js';
 export * as FeatureGrid from './sections/feature-grid/index.js';
 export type { Feature } from './sections/feature-grid/index.js';
 export * as Cta from './sections/cta/index.js';
+export * as Footer from './sections/footer/index.js';
+export type { FooterColumn } from './sections/footer/index.js';

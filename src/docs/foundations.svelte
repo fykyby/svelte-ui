@@ -58,7 +58,12 @@
 		['gap-3', '12px', 'Controls in a row: button groups, dialog and card footers'],
 		['gap-4', '16px', 'Stacked content: card content, form fields'],
 		['px-4 / px-5', '16–20px', 'Control padding: inputs and selects / buttons'],
-		['p-1.5 + px-3 py-2', '6px + 12×8px', 'Menus: panel inset + item padding'],
+		['p-2 + px-3 py-2', '8px + 12×8px', 'Menus: panel inset + item padding'],
+		[
+			'POPOVER_GAP',
+			'4px',
+			'A popover from what it opens off: its trigger, or the bar or menu the trigger sits in'
+		],
 		['gap-20', '80px', 'Between blocks on a page (docs examples)']
 	];
 	const tokens = [
@@ -256,7 +261,8 @@
 		<Heading.Root level={3} class="mb-1 px-2">Radius</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
 			Semantic radii derived from one <Code.Root>--radius</Code.Root>
-			token. Nested surfaces follow <em>inner = outer − padding</em>.
+			token. Nested surfaces follow <em>inner = outer − padding</em>, and rows inside a container
+			(menu items, sidebar rows, tabs) are pills.
 		</Text.Root>
 		<!-- Smallest to largest, in an even grid so no tile ends up alone on a row. -->
 		<div class="grid grid-cols-3 justify-items-center gap-6 sm:grid-cols-5">

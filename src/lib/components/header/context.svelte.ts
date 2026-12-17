@@ -21,3 +21,17 @@ export function useHeader(): HeaderState {
 	if (!state) throw new Error('Header parts must be inside <Header.Root>.');
 	return state;
 }
+
+const NAV_KEY = Symbol('svelte-ui-header-nav');
+
+/** Which copy of Header.Nav a part is in: the bar's (desktop) or the small-screen panel's. */
+export type HeaderNavPlace = 'bar' | 'panel';
+
+export function setHeaderNavPlace(place: () => HeaderNavPlace) {
+	setContext(NAV_KEY, place);
+}
+
+/** undefined outside Header.Nav. */
+export function useHeaderNavPlace(): HeaderNavPlace | undefined {
+	return getContext<(() => HeaderNavPlace) | undefined>(NAV_KEY)?.();
+}

@@ -10,6 +10,7 @@
 		ref = $bindable(null),
 		collapsible = 'icon',
 		floating = true,
+		side = 'left',
 		label = 'Sidebar',
 		class: className,
 		children,
@@ -19,6 +20,11 @@
 		collapsible?: 'icon' | 'offcanvas' | 'none';
 		/** A floating glass panel inset 12px from the window. Off, it's docked to the window's edge. */
 		floating?: boolean;
+		/**
+		 * The window edge it sits on. Wherever it is in your markup, it's drawn on this side, and
+		 * the mobile sheet slides in from it.
+		 */
+		side?: 'left' | 'right';
 		/** Accessible name of the sidebar. */
 		label?: string;
 	} = $props();
@@ -27,13 +33,16 @@
 	const collapsed = $derived(collapsible !== 'none' && sidebar.state === 'collapsed');
 	$effect.pre(() => {
 		sidebar.iconRail = !sidebar.isMobile && collapsed && collapsible === 'icon';
+		sidebar.side = side;
 	});
 
 	const panel = 'flex h-full flex-col overflow-hidden text-sidebar-foreground';
+	// Docked, the edge line faces the page.
+	const dockedEdge = $derived(side === 'right' ? 'border-l' : 'border-r');
 </script>
 
 {#if sidebar.isMobile}
-	<!-- Mobile: a sheet that slides in from the left. -->
+	<!-- Mobile: a sheet that slides in from its side. -->
 	<DialogPrimitive.Root
 		bind:open={sidebar.openMobile}
 		onOpenChangeComplete={(open) => {
@@ -48,9 +57,13 @@
 				data-slot="sidebar"
 				data-mobile="true"
 				data-floating={floating}
+				data-side={side}
 				style={sidebar.vars}
 				class={cn(
-					'group/sidebar fixed inset-y-0 left-0 z-50 w-(--sidebar-width) max-w-[85vw] outline-none data-open:animate-in data-open:duration-500 data-open:ease-spring data-open:slide-in-from-left data-closed:animate-out data-closed:duration-200 data-closed:ease-glass data-closed:slide-out-to-left',
+					'group/sidebar fixed inset-y-0 z-50 w-(--sidebar-width) max-w-[85vw] outline-none data-open:animate-in data-open:duration-500 data-open:ease-spring data-closed:animate-out data-closed:duration-200 data-closed:ease-glass',
+					side === 'right'
+						? 'right-0 data-open:slide-in-from-right data-closed:slide-out-to-right'
+						: 'left-0 data-open:slide-in-from-left data-closed:slide-out-to-left',
 					floating && 'p-3'
 				)}
 			>
@@ -60,11 +73,11 @@
 						panel,
 						floating
 							? 'rounded-chrome glass-thick'
-							: 'border-r border-glass-edge glass glass-docked'
+							: [dockedEdge, 'border-glass-edge glass glass-docked']
 					)}
 				>
-					<!-- Close sits 8px into the panel: where a Header's Trigger sits in its bar. -->
-					<div class="flex shrink-0 px-2 pt-2">
+					<!-- Close sits 8px into the panel's outer corner: where a Header's Trigger sits in its bar. -->
+					<div class={cn('flex shrink-0 px-2 pt-2', side === 'right' && 'justify-end')}>
 						<DialogPrimitive.Close
 							aria-label="Close sidebar"
 							class={buttonVariants({ variant: 'ghost', size: 'icon' })}
@@ -84,8 +97,12 @@
 		data-state={collapsed ? 'collapsed' : 'expanded'}
 		data-collapsible={collapsed ? collapsible : ''}
 		data-floating={floating}
+		data-side={side}
 		aria-label={label}
 		class={cn(
+			// order-last puts a right sidebar after the page, wherever it is in the markup. justify-end
+			// keeps its panel on the window's edge while offcanvas shrinks it, so it slides out that way.
+			'data-[side=right]:order-last data-[side=right]:flex data-[side=right]:justify-end',
 			'group/sidebar sticky top-0 h-svh w-(--sidebar-width) shrink-0 transition-[width,padding] duration-500 ease-spring',
 			'data-[collapsible=offcanvas]:w-0 data-[collapsible=offcanvas]:overflow-hidden',
 			floating
@@ -105,7 +122,10 @@
 				floating
 					? // Collapsed to icons the panel is 56px wide, so its 28px radius makes an exact stadium.
 						'rounded-chrome glass group-data-[collapsible=offcanvas]/sidebar:w-[calc(var(--sidebar-width)-1.5rem)]'
-					: 'border-r border-glass-edge glass glass-docked group-data-[collapsible=offcanvas]/sidebar:w-(--sidebar-width)'
+					: [
+							dockedEdge,
+							'border-glass-edge glass glass-docked group-data-[collapsible=offcanvas]/sidebar:w-(--sidebar-width)'
+						]
 			)}
 		>
 			{@render children?.()}

@@ -1,22 +1,13 @@
 <script lang="ts">
-	import { Button, Heading, Tabs, Text } from '#lib';
-	import CopyIcon from '@lucide/svelte/icons/copy';
-	import CheckIcon from '@lucide/svelte/icons/check';
+	import { CodeBlock, Heading, Tabs, Text } from '#lib';
 	import type { DocEntry } from './registry.js';
 	import { cn } from '#lib/utils.js';
 
 	let { entry }: { entry: DocEntry } = $props();
-	let copied = $state(false);
 	let variantId = $state<string>();
 	const current = $derived(
 		entry.variants?.find((v) => v.id === variantId) ?? entry.variants?.[0] ?? entry
 	);
-
-	async function copy() {
-		await navigator.clipboard.writeText(current.code);
-		copied = true;
-		setTimeout(() => (copied = false), 1500);
-	}
 </script>
 
 <section id={entry.slug} class="scroll-mt-24">
@@ -56,21 +47,7 @@
 			</div>
 		</Tabs.Content>
 		<Tabs.Content value="code">
-			<div class="relative">
-				<Button.Root
-					variant="ghost"
-					size="icon-sm"
-					class="absolute top-3 right-3 text-zinc-400 hover:bg-white/10 hover:text-zinc-50"
-					aria-label="Copy code"
-					onclick={copy}
-				>
-					{#if copied}<CheckIcon />{:else}<CopyIcon />{/if}
-				</Button.Root>
-				<pre
-					class="max-h-[32rem] overflow-auto rounded-card bg-zinc-950/90 p-6 text-[13px] leading-relaxed text-zinc-100 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.08)]"><code
-						>{current.code}</code
-					></pre>
-			</div>
+			<CodeBlock.Root code={current.code} class="max-h-128" />
 		</Tabs.Content>
 	</Tabs.Root>
 </section>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { COLLISION_PADDING, POPOVER_GAP } from '#lib/internal/floating.js';
 	import { Select as SelectPrimitive } from 'bits-ui';
 	import { cn, type WithoutChild } from '#lib/utils.js';
 	import type { WithoutChildrenOrChild } from '#lib/utils.js';
@@ -11,7 +12,9 @@
 	let {
 		ref = $bindable(null),
 		class: className,
-		sideOffset = 4,
+		sideOffset = POPOVER_GAP,
+		// Shift or flip to stay 12px inside the window, like floating chrome.
+		collisionPadding = COLLISION_PADDING,
 		portalProps,
 		children,
 		preventScroll = true,
@@ -28,10 +31,11 @@
 	<SelectPrimitive.Content
 		bind:ref
 		{sideOffset}
+		{collisionPadding}
 		{preventScroll}
 		data-slot="select-content"
 		class={cn(
-			'relative z-50 max-h-(--bits-select-content-available-height) min-w-[max(10rem,var(--bits-select-anchor-width))] popover-motion overflow-x-hidden overflow-y-auto rounded-panel glass-thick p-1.5 text-popover-foreground outline-none',
+			'relative z-50 max-h-(--bits-select-content-available-height) min-w-[max(10rem,var(--bits-select-anchor-width))] popover-motion overflow-x-hidden overflow-y-auto rounded-panel glass-thick p-2 text-popover-foreground outline-none',
 			className
 		)}
 		{...restProps}

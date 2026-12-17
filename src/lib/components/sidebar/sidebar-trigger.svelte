@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PanelLeftIcon from '@lucide/svelte/icons/panel-left';
+	import PanelRightIcon from '@lucide/svelte/icons/panel-right';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { buttonVariants } from '#lib/components/button/variants.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
@@ -29,5 +30,6 @@
 	}}
 	{...restProps}
 >
-	{#if children}{@render children()}{:else}<PanelLeftIcon />{/if}
+	{#if children}{@render children()}{:else if sidebar.side === 'right'}<PanelRightIcon
+		/>{:else}<PanelLeftIcon />{/if}
 </button>

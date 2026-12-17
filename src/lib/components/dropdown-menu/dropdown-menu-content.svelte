@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { COLLISION_PADDING, POPOVER_GAP } from '#lib/internal/floating.js';
 	import { DropdownMenu as DropdownMenuPrimitive } from 'bits-ui';
 	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
 	import DropdownMenuPortal from './dropdown-menu-portal.svelte';
@@ -7,7 +8,9 @@
 
 	let {
 		ref = $bindable(null),
-		sideOffset = 4,
+		sideOffset = POPOVER_GAP,
+		// Shift or flip to stay 12px inside the window, like floating chrome.
+		collisionPadding = COLLISION_PADDING,
 		align = 'start',
 		portalProps,
 		class: className,
@@ -25,9 +28,10 @@
 		bind:ref
 		data-slot="dropdown-menu-content"
 		{sideOffset}
+		{collisionPadding}
 		{align}
 		class={cn(
-			'z-50 max-h-(--bits-dropdown-menu-content-available-height) min-w-48 popover-motion overflow-x-hidden overflow-y-auto rounded-panel glass-thick p-1.5 text-popover-foreground outline-none',
+			'z-50 max-h-(--bits-dropdown-menu-content-available-height) min-w-48 popover-motion overflow-x-hidden overflow-y-auto rounded-panel glass-thick p-2 text-popover-foreground outline-none',
 			className
 		)}
 		{...restProps}

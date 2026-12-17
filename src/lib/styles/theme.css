@@ -432,10 +432,14 @@
 	/* Semantic radii: use these in components, not the scale above.
 	   Nested surfaces follow inner = outer - padding (panel = item + 6px). */
 	--radius-control: 9999px; /* buttons, inputs, badges, tabs, switches */
-	--radius-field: calc(var(--radius) * 0.875); /* multi-line fields, skeleton blocks */
+	--radius-field: calc(
+		var(--radius) * 1.25
+	); /* multi-line fields, skeleton blocks: an input's 20px curve */
 	--radius-check: calc(var(--radius) * 0.375); /* checkboxes */
-	--radius-item: calc(var(--radius) * 0.75); /* menu / list items */
-	--radius-panel: calc(var(--radius) * 0.75 + 0.375rem); /* popovers, menus, toasts */
+	--radius-item: var(--radius); /* menu / list items: a pill at the 32px row height */
+	--radius-panel: calc(
+		var(--radius) + 0.5rem
+	); /* popovers, menus: item radius + their 8px padding */
 	--radius-card: calc(var(--radius) * 1.5); /* cards, alerts, tables */
 	--radius-dialog: calc(var(--radius) * 2); /* dialogs, large panels */
 	/* Floating app chrome (sidebar panel): 28px, the same as the 56px header bar's pill. */
@@ -463,6 +467,14 @@
 		0.9988 78.3%,
 		1
 	);
+
+	/* A text caret drawn by hand (OTP input cells): on and off once a second, like the system's. */
+	--animate-caret-blink: caret-blink 1s steps(1) infinite;
+	@keyframes caret-blink {
+		50% {
+			opacity: 0;
+		}
+	}
 
 	--animate-shimmer: shimmer 2s ease-in-out infinite;
 	@keyframes shimmer {
@@ -728,6 +740,13 @@
 	&:focus-visible {
 		outline: 3px solid color-mix(in oklch, var(--ring) 45%, transparent);
 	}
+}
+
+/* The focus halo, always on: for a part that shows where focus is without holding it (the
+   active cell of an OTP input, whose real focus is a hidden input). */
+@utility focus-ring-shown {
+	outline: 3px solid color-mix(in oklch, var(--ring) 45%, transparent);
+	outline-offset: 1px;
 }
 
 /* Error halo for aria-invalid fields. */

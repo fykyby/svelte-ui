@@ -1,7 +1,10 @@
 <script lang="ts">
+	import type { NavigationMenu as NavigationMenuPrimitive } from 'bits-ui';
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
+	import * as NavigationMenu from '#lib/components/navigation-menu/index.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
-	import { useHeader } from './context.svelte.js';
+	import { useHeader, useHeaderNavPlace } from './context.svelte.js';
+	import { panelRow } from './variants.js';
 
 	let {
 		ref = $bindable(null),
@@ -16,24 +19,39 @@
 	} = $props();
 
 	const header = useHeader();
+	const place = $derived(useHeaderNavPlace());
+	// The same anchor attributes, as the bar's NavigationMenu.Link takes them.
+	const linkProps = $derived({ ...restProps, onclick } as NavigationMenuPrimitive.LinkProps);
 </script>
 
-<a
-	bind:this={ref}
-	data-slot="header-nav-link"
-	data-active={active || undefined}
-	aria-current={active ? 'page' : undefined}
-	class={cn(
-		'rounded-control px-3.5 py-2 text-subhead whitespace-nowrap text-muted-foreground focus-ring transition-colors duration-200 ease-glass hover:bg-fill hover:text-foreground data-active:font-medium data-active:text-foreground',
-		// In the small-screen panel: full-width rows like menu items.
-		'group-data-mobile/header-nav:rounded-item group-data-mobile/header-nav:px-3 group-data-mobile/header-nav:hover:bg-fill-strong group-data-mobile/header-nav:data-active:bg-fill-strong',
-		className
-	)}
-	onclick={(e) => {
-		onclick?.(e);
-		header.menuOpen = false;
-	}}
-	{...restProps}
->
-	{@render children?.()}
-</a>
+<!-- A top-level link: a pill in the bar, beside NavMenu triggers; a row in the small-screen panel. -->
+{#if place === 'panel'}
+	<a
+		bind:this={ref}
+		data-slot="header-nav-link"
+		data-active={active || undefined}
+		aria-current={active ? 'page' : undefined}
+		class={cn(panelRow, className)}
+		onclick={(e) => {
+			onclick?.(e);
+			header.menuOpen = false;
+		}}
+		{...restProps}
+	>
+		{@render children?.()}
+	</a>
+{:else}
+	<NavigationMenu.Item>
+		<NavigationMenu.Link
+			bind:ref
+			variant="top"
+			data-slot="header-nav-link"
+			{active}
+			aria-current={active ? 'page' : undefined}
+			class={className}
+			{...linkProps}
+		>
+			{@render children?.()}
+		</NavigationMenu.Link>
+	</NavigationMenu.Item>
+{/if}

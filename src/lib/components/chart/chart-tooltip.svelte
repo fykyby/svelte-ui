@@ -107,7 +107,7 @@
 	<div
 		bind:this={ref}
 		class={cn(
-			'grid min-w-36 items-start gap-1.5 rounded-item glass-thick px-3 py-2 text-caption',
+			'grid min-w-36 items-start gap-1.5 rounded-panel glass-thick px-3 py-2 text-caption',
 			className
 		)}
 		{...restProps}

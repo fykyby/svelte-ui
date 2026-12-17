@@ -50,6 +50,8 @@
 		onclick: (e: MouseEvent & { currentTarget: EventTarget & HTMLElement }) => {
 			onclick?.(e);
 			if (!sidebar.isMobile || !sidebar.openMobile) return;
+			// A trigger for a menu or popover (e.g. a user menu) opens it, so the sheet stays open.
+			if (e.currentTarget.hasAttribute('aria-haspopup')) return;
 			// Links: close the sheet first, then navigate (see closeAndNavigate).
 			if (href && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
 				e.preventDefault();
@@ -81,7 +83,7 @@
 				{@render element(mergeProps(props, own))}
 			{/snippet}
 		</TooltipPrimitive.Trigger>
-		<TooltipContent side="right">{tooltip}</TooltipContent>
+		<TooltipContent side={sidebar.side === 'right' ? 'left' : 'right'}>{tooltip}</TooltipContent>
 	</TooltipPrimitive.Root>
 {:else}
 	{@render element(own)}

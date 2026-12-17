@@ -8,6 +8,8 @@ export class SidebarState {
 	openMobile = $state(false);
 	/** Set by Sidebar.Root: collapsed to its icon rail, where groups can't fold. */
 	iconRail = $state(false);
+	/** Set by Sidebar.Root: the window edge it sits on. Tooltips and the trigger's icon follow it. */
+	side = $state<'left' | 'right'>('left');
 	/** CSS for the width variables, for parts rendered outside the provider (the mobile sheet). */
 	vars = $state('');
 	#mobile = new MediaQuery('max-width: 767px');
