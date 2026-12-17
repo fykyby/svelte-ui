@@ -1,0 +1,1049 @@
+/*
+ * svelte-ui theme: "glass" design language.
+ *
+ * Consumers: `@import "tailwindcss"; @import "svelte-ui/theme.css";`
+ *
+ * Everything visual is driven from the tokens below, so components stay consistent:
+ *   - Color     semantic colors + translucent "fill" colors
+ *   - Glass     solid surface tint, edge highlight and shadow (utilities: glass, glass-thick, glass-thin)
+ *   - Radius    one --radius drives semantic radii (rounded-control/field/item/panel/card/dialog)
+ *   - Spacing   Tailwind's 4px scale + surface padding (card, panel), section and container sizes
+ *   - Motion    easing curves (ease-glass, ease-spring) + shared enter/exit timings
+ */
+
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/inter';
+
+/* Let Tailwind scan this library's components for class names. */
+@source '../';
+
+/* Matches the .dark element itself too, so a `dark` section inverts its own colors. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Light ─────────────────────────────────────────────────────────────── */
+:root {
+	--radius: 1rem;
+
+	--background: oklch(0.972 0.004 264);
+	--foreground: oklch(0.21 0.006 264);
+	--card: oklch(1 0 0 / 0.62);
+	--card-foreground: var(--foreground);
+	--popover: oklch(0.995 0.002 264 / 0.8);
+	--popover-foreground: var(--foreground);
+
+	--primary: oklch(0.58 0.2 257);
+	--primary-foreground: oklch(1 0 0);
+	--secondary: oklch(0.21 0.006 264 / 0.06);
+	--secondary-foreground: var(--foreground);
+	--muted: oklch(0.21 0.006 264 / 0.05);
+	--muted-foreground: oklch(0.52 0.01 264);
+	--accent: oklch(0.21 0.006 264 / 0.07);
+	--accent-foreground: var(--foreground);
+	--destructive: oklch(0.63 0.22 27);
+	--success: oklch(0.7 0.19 149);
+	--warning: oklch(0.78 0.16 70);
+
+	/* Translucent fills for controls and hover states (work on any surface). */
+	--fill: oklch(0.21 0.006 264 / 0.05);
+	--fill-strong: oklch(0.21 0.006 264 / 0.09);
+
+	--border: oklch(0.21 0.006 264 / 0.09);
+	--input: oklch(0.21 0.006 264 / 0.12);
+	--ring: oklch(0.58 0.2 257);
+
+	--chart-1: oklch(0.62 0.19 257);
+	--chart-2: oklch(0.62 0.2 300);
+	--chart-3: oklch(0.68 0.2 12);
+	--chart-4: oklch(0.77 0.16 62);
+	--chart-5: oklch(0.74 0.12 195);
+
+	--sidebar: oklch(1 0 0 / 0.5);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+
+	/* Glass. Surfaces are solid: no backdrop blur anywhere. --glass-bg is opaque, a touch lighter
+	   than the page; --glass-bg-thin is a translucent fill for controls sitting on a surface. */
+	--glass-bg: oklch(0.983 0.0025 264);
+	--glass-bg-thick: oklch(0.995 0.002 264);
+	--glass-bg-thin: oklch(1 0 0 / 0.36);
+	--glass-highlight: oklch(1 0 0 / 0.8);
+	--glass-edge: oklch(0.25 0.02 264 / 0.08);
+	/* Shadow colors: a tight contact shadow and a soft ambient one (see Elevation below). */
+	--shadow-contact: oklch(0.25 0.02 264 / 0.08);
+	--shadow-ambient: oklch(0.25 0.02 264 / 0.12);
+	/* Top highlight on solid colored fills (primary button, checked checkbox). */
+	--fill-highlight: oklch(1 0 0 / 0.22);
+	--overlay: oklch(0.25 0.01 264 / 0.28);
+
+	/* Spacing. Everything else uses Tailwind's 4px scale (see Foundations → Spacing). */
+	/* Large surfaces: cards, dialogs, feature cards. */
+	--card-padding: 1.75rem;
+	/* Compact surfaces: alerts, toasts. Vertical, then horizontal. */
+	--panel-padding: 1rem 1.25rem;
+	--section-y: clamp(6rem, 12vw, 10rem);
+	--container-max: 76rem;
+}
+
+/* ─── Dark ──────────────────────────────────────────────────────────────── */
+.dark {
+	--background: oklch(0.13 0.005 264);
+	--foreground: oklch(0.97 0.003 264);
+	--card: oklch(0.27 0.008 264 / 0.5);
+	--popover: oklch(0.25 0.008 264 / 0.78);
+
+	--primary: oklch(0.65 0.19 255);
+	--primary-foreground: oklch(1 0 0);
+	--secondary: oklch(1 0 0 / 0.08);
+	--muted: oklch(1 0 0 / 0.06);
+	--muted-foreground: oklch(0.72 0.01 264);
+	--accent: oklch(1 0 0 / 0.1);
+	--destructive: oklch(0.68 0.21 25);
+	--success: oklch(0.75 0.19 150);
+	--warning: oklch(0.82 0.16 75);
+
+	--fill: oklch(1 0 0 / 0.06);
+	--fill-strong: oklch(1 0 0 / 0.11);
+
+	--border: oklch(1 0 0 / 0.1);
+	--input: oklch(1 0 0 / 0.14);
+	--ring: oklch(0.65 0.19 255);
+
+	--chart-1: oklch(0.66 0.18 255);
+	--chart-2: oklch(0.66 0.19 300);
+	--chart-3: oklch(0.7 0.19 12);
+	--chart-4: oklch(0.8 0.15 65);
+	--chart-5: oklch(0.78 0.11 195);
+
+	--sidebar: oklch(0.2 0.006 264 / 0.5);
+
+	--glass-bg: oklch(0.178 0.006 264);
+	--glass-bg-thick: oklch(0.22 0.008 264);
+	--glass-bg-thin: oklch(1 0 0 / 0.07);
+	--glass-highlight: oklch(1 0 0 / 0.14);
+	--glass-edge: oklch(1 0 0 / 0.08);
+	--shadow-contact: oklch(0 0 0 / 0.4);
+	--shadow-ambient: oklch(0 0 0 / 0.5);
+	--overlay: oklch(0 0 0 / 0.55);
+}
+
+/* ─── Animatable color tokens ─────────────────────────────────────────────
+   Registering the color tokens as real colors lets the light/dark switch animate the ~30 token
+   values on <html> once, instead of thousands of per-element color transitions. */
+@property --background {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --foreground {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --card {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --popover {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --primary {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --primary-foreground {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --secondary {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --muted {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --muted-foreground {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --accent {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --destructive {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --success {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --warning {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --fill {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --fill-strong {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --border {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --input {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --ring {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --chart-1 {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --chart-2 {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --chart-3 {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --chart-4 {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --chart-5 {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --sidebar {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --glass-bg {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --glass-bg-thick {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --glass-bg-thin {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --glass-highlight {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --glass-edge {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --shadow-contact {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --shadow-ambient {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+@property --overlay {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+
+/* ─── Elevation ───────────────────────────────────────────────────────────
+   One shadow scale for the whole kit. Declared on .dark too, so a nested dark section
+   resolves the dark shadow colors. Also mapped to Tailwind's shadow-xs/sm/md/lg.
+     xs  flat controls: inputs, buttons, checkbox
+     sm  raised controls: tab indicator, switch thumb
+     md  surfaces: cards, alerts, tables, header
+     lg  overlays: menus, tooltips, dialogs, toasts */
+:root,
+.dark {
+	--elevation-xs: 0 1px 2px 0 var(--shadow-contact);
+	--elevation-sm: 0 1px 2px 0 var(--shadow-contact), 0 2px 8px -2px var(--shadow-ambient);
+	--elevation-md: 0 1px 2px 0 var(--shadow-contact), 0 12px 32px -12px var(--shadow-ambient);
+	--elevation-lg: 0 2px 4px 0 var(--shadow-contact), 0 24px 56px -16px var(--shadow-ambient);
+}
+
+/* ─── Tailwind theme mapping ────────────────────────────────────────────── */
+/* ── Type scale ──────────────────────────────────────────────────────────────
+   Named text styles, Apple-style: each sets size, line height and letter spacing, and the
+   heading styles also set weight. One class per style: text-display, text-title-1, …
+   Letter spacing tightens as text gets bigger. `static` keeps the variables on :root, so
+   Prose and your own CSS can use them (var(--text-title-2), var(--text-title-2--line-height)).
+   leading-*, tracking-* and font-* utilities still override each part. */
+@theme static {
+	--text-display: clamp(3rem, 1.8rem + 3.75vw, 4.5rem); /* 48 → 72px: hero titles */
+	--text-display--line-height: 1.05;
+	--text-display--letter-spacing: -0.035em;
+	--text-display--font-weight: 600;
+
+	--text-title-1: clamp(2.25rem, 1.6rem + 2vw, 3rem); /* 36 → 48px: section titles */
+	--text-title-1--line-height: 1.1;
+	--text-title-1--letter-spacing: -0.03em;
+	--text-title-1--font-weight: 600;
+
+	--text-title-2: 1.875rem; /* 30px: page titles, large figures */
+	--text-title-2--line-height: 1.2;
+	--text-title-2--letter-spacing: -0.025em;
+	--text-title-2--font-weight: 600;
+
+	--text-title-3: 1.25rem; /* 20px: card and dialog titles */
+	--text-title-3--line-height: 1.3;
+	--text-title-3--letter-spacing: -0.02em;
+	--text-title-3--font-weight: 600;
+
+	--text-headline: 1.0625rem; /* 17px: emphasized labels, small card titles */
+	--text-headline--line-height: 1.4;
+	--text-headline--letter-spacing: -0.016em;
+	--text-headline--font-weight: 600;
+
+	--text-lead: clamp(1.125rem, 1rem + 0.4vw, 1.25rem); /* 18 → 20px: intro paragraphs */
+	--text-lead--line-height: 1.55;
+	--text-lead--letter-spacing: -0.014em;
+
+	--text-body: 1rem; /* 16px: paragraphs */
+	--text-body--line-height: 1.6;
+	--text-body--letter-spacing: -0.011em;
+
+	--text-callout: 0.9375rem; /* 15px: large buttons */
+	--text-callout--line-height: 1.4;
+	--text-callout--letter-spacing: -0.01em;
+
+	--text-subhead: 0.875rem; /* 14px: UI text, descriptions */
+	--text-subhead--line-height: 1.25rem;
+	--text-subhead--letter-spacing: -0.008em;
+
+	--text-footnote: 0.8125rem; /* 13px: small buttons, secondary UI */
+	--text-footnote--line-height: 1.125rem;
+	--text-footnote--letter-spacing: -0.004em;
+
+	--text-caption: 0.75rem; /* 12px: badges, table headings, timestamps */
+	--text-caption--line-height: 1rem;
+	--text-caption--letter-spacing: 0em;
+}
+
+@theme inline {
+	--shadow-xs: var(--elevation-xs);
+	--shadow-sm: var(--elevation-sm);
+	--shadow-md: var(--elevation-md);
+	--shadow-lg: var(--elevation-lg);
+
+	--font-sans:
+		-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI Variable',
+		system-ui, sans-serif;
+	--font-display:
+		-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Segoe UI Variable',
+		system-ui, sans-serif;
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
+	--color-fill: var(--fill);
+	--color-fill-strong: var(--fill-strong);
+	--color-overlay: var(--overlay);
+	--color-border: var(--border);
+	--color-glass-edge: var(--glass-edge);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+
+	/* Radius scale (derived from --radius) */
+	--radius-sm: calc(var(--radius) * 0.5);
+	--radius-md: calc(var(--radius) * 0.75);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.25);
+	--radius-2xl: calc(var(--radius) * 1.5);
+	--radius-3xl: calc(var(--radius) * 2);
+	--radius-4xl: calc(var(--radius) * 2.5);
+
+	/* Semantic radii: use these in components, not the scale above.
+	   Nested surfaces follow inner = outer - padding (panel = item + 6px). */
+	--radius-control: 9999px; /* buttons, inputs, badges, tabs, switches */
+	--radius-field: calc(var(--radius) * 0.875); /* multi-line fields, skeleton blocks */
+	--radius-check: calc(var(--radius) * 0.375); /* checkboxes */
+	--radius-item: calc(var(--radius) * 0.75); /* menu / list items */
+	--radius-panel: calc(var(--radius) * 0.75 + 0.375rem); /* popovers, menus, toasts */
+	--radius-card: calc(var(--radius) * 1.5); /* cards, alerts, tables */
+	--radius-dialog: calc(var(--radius) * 2); /* dialogs, large panels */
+	/* Floating app chrome (sidebar panel): 28px, the same as the 56px header bar's pill. */
+	--radius-chrome: calc(var(--radius) * 1.75);
+	/* Items 8px inside chrome (sidebar items): 28 - 8 = 20px. */
+	--radius-inset: calc(var(--radius) * 1.25);
+
+	/* Motion */
+	--ease-glass: cubic-bezier(0.32, 0.72, 0, 1);
+	--ease-spring: linear(
+		0,
+		0.0218 2.1%,
+		0.0852 4.3%,
+		0.3088 9.3%,
+		0.6024 15.3%,
+		0.7614 19.4%,
+		0.8838 23.5%,
+		0.9683 27.8%,
+		1.0216 32.4%,
+		1.0453 36.5%,
+		1.0523 41%,
+		1.0453 46.6%,
+		1.0262 53.9%,
+		1.0076 63.8%,
+		0.9988 78.3%,
+		1
+	);
+
+	--animate-shimmer: shimmer 2s ease-in-out infinite;
+	@keyframes shimmer {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.55;
+		}
+	}
+}
+
+/* ─── Glass utilities ───────────────────────────────────────────────────── */
+
+/* Tone: tints a glass surface with a status color (alerts, toasts). Set --tone to a color and
+   --tone-mix / --tone-edge to how much of it goes into the background and edge. The amounts
+   don't inherit, so glass elements nested inside stay untinted. */
+@property --tone-mix {
+	syntax: '<percentage>';
+	inherits: false;
+	initial-value: 0%;
+}
+@property --tone-edge {
+	syntax: '<percentage>';
+	inherits: false;
+	initial-value: 0%;
+}
+
+/* Set by the glass-docked modifier below, read by glass. Not inherited, so it never leaks into
+   glass nested inside (a card in a docked header keeps its edge and shadow). */
+@property --glass-frame {
+	syntax: '*';
+	inherits: false;
+}
+
+/* Standard glass surface: cards, alerts, tables, headers. */
+@utility glass {
+	--tint-base: color-mix(in oklab, var(--tone, transparent) var(--tone-mix), var(--glass-bg));
+	background-color: var(--tint-base);
+	box-shadow: var(
+		--glass-frame,
+		inset 0 1px 0 0 var(--glass-highlight),
+		0 0 0 1px color-mix(in oklab, var(--tone, transparent) var(--tone-edge), var(--glass-edge)),
+		var(--elevation-md)
+	);
+}
+
+/* Modifier for glass. glass-docked: no floating edge or shadow, for chrome attached to the
+   window's edge. Add a hairline on the side that faces the page: `border-b border-glass-edge`. */
+@utility glass-docked {
+	--glass-frame: 0 0 #0000;
+}
+
+/* Overlay surface (menus, tooltips, dialogs, toasts): a lighter solid tint, same edge, larger shadow. */
+@utility glass-thick {
+	--tint-base: color-mix(in oklab, var(--tone, transparent) var(--tone-mix), var(--glass-bg-thick));
+	background-color: var(--tint-base);
+	box-shadow:
+		inset 0 1px 0 0 var(--glass-highlight),
+		0 0 0 1px color-mix(in oklab, var(--tone, transparent) var(--tone-edge), var(--glass-edge)),
+		var(--elevation-lg);
+}
+
+/* Depth for buttons (default, secondary, destructive and outline): glass-thin's three layers on
+   the control's own fill. A light top edge, a hairline outline and the xs shadow, so a button
+   looks as raised as the input next to it. --raised-edge recolors the outline (the outline
+   button's is stronger); it isn't inherited, so it never reaches a control nested inside. */
+@property --raised-edge {
+	syntax: '*';
+	inherits: false;
+}
+@utility raised {
+	box-shadow:
+		inset 0 1px 0 0 var(--fill-highlight),
+		0 0 0 1px var(--raised-edge, var(--glass-edge)),
+		var(--elevation-xs);
+}
+
+/* Thin glass for controls sitting on a surface: inputs, outline buttons, tab tracks. */
+@utility glass-thin {
+	--tint-base: color-mix(in oklab, var(--tone, transparent) var(--tone-mix), var(--glass-bg-thin));
+	background-color: var(--tint-base);
+	box-shadow:
+		inset 0 1px 0 0 var(--glass-highlight),
+		0 0 0 1px color-mix(in oklab, var(--tone, transparent) var(--tone-edge), var(--glass-edge)),
+		var(--elevation-xs);
+}
+
+/* ─── Interaction utilities (shared by every component) ───────────────────── */
+
+/* Focus halo. Uses outline, so it never fights with glass box-shadows. */
+/* ── Prose ───────────────────────────────────────────────────────────────────
+   Long-form content you don't control the markup of: Markdown, posts, changelogs, legal pages.
+   Built on the type scale and the theme colors. Use the Prose component or the `prose` class.
+   Selectors use :where() so any utility class on an element inside still wins. */
+@utility prose {
+	max-width: 68ch;
+	color: var(--foreground);
+	font-size: var(--text-body);
+	line-height: var(--text-body--line-height);
+	letter-spacing: var(--text-body--letter-spacing, normal);
+
+	& :where(h1, h2, h3, h4) {
+		font-family: var(--font-display);
+		font-weight: 600;
+		color: var(--foreground);
+		text-wrap: balance;
+	}
+	& :where(h1) {
+		font-size: var(--text-title-1);
+		line-height: var(--text-title-1--line-height);
+		letter-spacing: var(--text-title-1--letter-spacing, normal);
+		margin: 0 0 0.6em;
+	}
+	& :where(h2) {
+		font-size: var(--text-title-2);
+		line-height: var(--text-title-2--line-height);
+		letter-spacing: var(--text-title-2--letter-spacing, normal);
+		margin: 1.8em 0 0.6em;
+	}
+	& :where(h3) {
+		font-size: var(--text-title-3);
+		line-height: var(--text-title-3--line-height);
+		letter-spacing: var(--text-title-3--letter-spacing, normal);
+		margin: 1.6em 0 0.5em;
+	}
+	& :where(h4) {
+		font-size: var(--text-headline);
+		line-height: var(--text-headline--line-height);
+		letter-spacing: var(--text-headline--letter-spacing, normal);
+		margin: 1.5em 0 0.4em;
+	}
+	& :where(p, ul, ol, blockquote, pre, table, figure) {
+		margin: 0 0 1.25em;
+	}
+	& :where(p) {
+		text-wrap: pretty;
+	}
+	& :where(.lead) {
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing, normal);
+		color: var(--muted-foreground);
+	}
+	& > :where(:first-child) {
+		margin-top: 0;
+	}
+	& > :where(:last-child) {
+		margin-bottom: 0;
+	}
+	& :where(a) {
+		color: var(--primary);
+		font-weight: 500;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, var(--primary) 35%, transparent);
+		text-underline-offset: 0.2em;
+		transition: text-decoration-color 200ms var(--ease-glass);
+	}
+	& :where(a:hover) {
+		text-decoration-color: var(--primary);
+	}
+	& :where(strong) {
+		font-weight: 600;
+	}
+	& :where(ul) {
+		list-style: disc;
+		padding-left: 1.25em;
+	}
+	& :where(ol) {
+		list-style: decimal;
+		padding-left: 1.4em;
+	}
+	& :where(li) {
+		margin: 0.35em 0;
+		padding-left: 0.25em;
+	}
+	& :where(li)::marker {
+		color: var(--muted-foreground);
+	}
+	& :where(blockquote) {
+		padding: 1em 1.25em;
+		border-radius: calc(var(--radius) * 0.75);
+		background-color: color-mix(in oklab, var(--primary) 6%, transparent);
+		box-shadow: inset 3px 0 0 color-mix(in oklab, var(--primary) 60%, transparent);
+		color: var(--foreground);
+	}
+	& :where(blockquote > :last-child) {
+		margin-bottom: 0;
+	}
+	& :where(:not(pre) > code) {
+		padding: 0.15em 0.4em;
+		border-radius: calc(var(--radius) * 0.375);
+		background-color: var(--fill-strong);
+		font-family: var(--font-mono, ui-monospace, monospace);
+		font-size: 0.875em;
+	}
+	/* Code blocks match the docs: dark in both themes. */
+	& :where(pre) {
+		overflow-x: auto;
+		padding: 1.25em 1.5em;
+		border-radius: calc(var(--radius) * 1.5);
+		background-color: oklch(0.141 0.005 285.8 / 0.92);
+		box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+		color: oklch(0.967 0.001 286.4);
+		font-family: var(--font-mono, ui-monospace, monospace);
+		font-size: 0.8125rem;
+		line-height: 1.7;
+	}
+	& :where(pre code) {
+		font: inherit;
+		color: inherit;
+	}
+	& :where(kbd) {
+		padding: 0.1em 0.4em;
+		border-radius: calc(var(--radius) * 0.375);
+		background-color: var(--fill);
+		box-shadow:
+			inset 0 0 0 1px var(--glass-edge),
+			inset 0 -1px 0 0 var(--glass-edge);
+		font-size: 0.8125em;
+		font-weight: 500;
+	}
+	& :where(hr) {
+		margin: 2.5em 0;
+		border: 0;
+		border-top: 1px solid var(--border);
+	}
+	& :where(table) {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--text-subhead);
+		line-height: var(--text-subhead--line-height);
+		letter-spacing: var(--text-subhead--letter-spacing, normal);
+	}
+	& :where(th) {
+		padding: 0.6em 0.75em;
+		border-bottom: 1px solid var(--border);
+		color: var(--muted-foreground);
+		font-weight: 500;
+		text-align: left;
+	}
+	& :where(td) {
+		padding: 0.6em 0.75em;
+		border-bottom: 1px solid var(--border);
+	}
+	& :where(img, video) {
+		max-width: 100%;
+		border-radius: calc(var(--radius) * 1.5);
+	}
+	& :where(figcaption) {
+		margin-top: 0.75em;
+		font-size: var(--text-footnote);
+		line-height: var(--text-footnote--line-height);
+		letter-spacing: var(--text-footnote--letter-spacing, normal);
+		color: var(--muted-foreground);
+	}
+}
+
+@utility focus-ring {
+	outline: 0 solid transparent;
+	outline-offset: 1px;
+	&:focus-visible {
+		outline: 3px solid color-mix(in oklch, var(--ring) 45%, transparent);
+	}
+}
+
+/* Error halo for aria-invalid fields. */
+@utility invalid-ring {
+	&[aria-invalid='true'] {
+		outline: 3px solid color-mix(in oklch, var(--destructive) 35%, transparent);
+		outline-offset: 1px;
+	}
+}
+
+/* Hover/press tint: darkens (light) or lightens (dark) the element's own surface.
+   It is a background-color change, so it animates. Surfaces declare their color in --tint-base
+   (the glass utilities and bg-fill/bg-fill-strong do this). */
+@utility tint {
+	background-color: color-mix(in oklch, var(--tint-base, transparent), var(--foreground) 7%);
+}
+
+/* Enter/exit motion shared by every floating panel (dropdown, select, tooltip, popover).
+   The scale origin depends only on data-side, which is known on the first frame, so the
+   panel never jumps while the positioning library is still measuring. */
+@utility popover-motion {
+	--popover-from: 0 -8px;
+	transform-origin: top center;
+	&[data-side='top'] {
+		--popover-from: 0 8px;
+		transform-origin: bottom center;
+	}
+	&[data-side='left'] {
+		--popover-from: 8px 0;
+		transform-origin: center right;
+	}
+	&[data-side='right'] {
+		--popover-from: -8px 0;
+		transform-origin: center left;
+	}
+	/* Same feel as the dialog: springs in, eases out quickly. */
+	&:is([data-state='open'], [data-state='delayed-open'], [data-state='instant-open']) {
+		animation:
+			popover-in 500ms var(--ease-spring),
+			popover-fade-in 200ms var(--ease-glass);
+	}
+	&[data-state='closed'] {
+		animation: popover-out 200ms var(--ease-glass) forwards;
+	}
+}
+
+@keyframes popover-in {
+	from {
+		scale: 0.9;
+		translate: var(--popover-from);
+	}
+}
+
+/* Opacity on its own short curve: the spring's overshoot would otherwise hold it near 0. */
+@keyframes popover-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes popover-out {
+	to {
+		opacity: 0;
+		scale: 0.95;
+	}
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	/* Smooth color changes everywhere (hover states, theme switches). Components that set their own
+	   transition-* utilities override this. */
+	*,
+	::before,
+	::after {
+		transition-property:
+			color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+			box-shadow;
+		transition-duration: 200ms;
+		transition-timing-function: var(--ease-glass);
+	}
+	/* Everything clickable gets a pointer cursor, and double-clicking it doesn't select text
+	   (its own label or the words around it). */
+	button:not(:disabled),
+	[role='button']:not([aria-disabled='true']),
+	[data-slot='button']:not(:disabled, [aria-disabled='true']),
+	[role='tab'],
+	[role='menuitem'],
+	[role='menuitemcheckbox'],
+	[role='menuitemradio'],
+	[role='option'],
+	[role='switch'],
+	[role='checkbox'],
+	[role='combobox'],
+	summary,
+	select,
+	label[for] {
+		cursor: pointer;
+		-webkit-user-select: none;
+		user-select: none;
+	}
+	/* Disabled controls keep the plain arrow, like Apple platforms (no not-allowed cursor). */
+	:disabled,
+	[data-disabled],
+	[aria-disabled='true'] {
+		cursor: default;
+	}
+	html {
+		@apply font-sans;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+	body {
+		@apply bg-background text-foreground;
+		letter-spacing: var(--text-body--letter-spacing);
+	}
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
+	}
+	/* Headings break into even lines; paragraphs avoid a lone last word. */
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		text-wrap: balance;
+	}
+	p {
+		text-wrap: pretty;
+	}
+	::selection {
+		background-color: color-mix(in oklch, var(--primary) 25%, transparent);
+	}
+}
+
+/* Switch thumb: when toggled, both edges start moving on the first frame and land together.
+   The leading edge follows a fast curve and the trailing edge a slower one, so the thumb
+   stretches by up to ~37% of its travel on the way and can never pass the end of the track.
+   Keyframes are sampled from those two curves (leading: cubic-bezier(0.32,0.72,0,1), trailing:
+   cubic-bezier(0.4,0.3,0.1,1)). Geometry: --thumb-w and --thumb-x, set on the switch per size. */
+@utility switch-thumb-motion {
+	&[data-state='checked'] {
+		animation: switch-thumb-right 380ms linear;
+	}
+	&[data-state='unchecked'] {
+		animation: switch-thumb-left 380ms linear;
+	}
+}
+
+@keyframes switch-thumb-right {
+	0% {
+		translate: calc(var(--thumb-x) * 0) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0);
+	}
+	5% {
+		translate: calc(var(--thumb-x) * 0.043) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.079);
+	}
+	10% {
+		translate: calc(var(--thumb-x) * 0.1) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.17);
+	}
+	15% {
+		translate: calc(var(--thumb-x) * 0.177) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.28);
+	}
+	20% {
+		translate: calc(var(--thumb-x) * 0.287) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.369);
+	}
+	25% {
+		translate: calc(var(--thumb-x) * 0.433) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.346);
+	}
+	30% {
+		translate: calc(var(--thumb-x) * 0.581) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.266);
+	}
+	35% {
+		translate: calc(var(--thumb-x) * 0.693) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.197);
+	}
+	40% {
+		translate: calc(var(--thumb-x) * 0.771) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.147);
+	}
+	45% {
+		translate: calc(var(--thumb-x) * 0.829) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.111);
+	}
+	50% {
+		translate: calc(var(--thumb-x) * 0.872) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.083);
+	}
+	60% {
+		translate: calc(var(--thumb-x) * 0.93) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.046);
+	}
+	70% {
+		translate: calc(var(--thumb-x) * 0.965) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.023);
+	}
+	80% {
+		translate: calc(var(--thumb-x) * 0.986) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.009);
+	}
+	90% {
+		translate: calc(var(--thumb-x) * 0.997) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.002);
+	}
+	100% {
+		translate: calc(var(--thumb-x) * 1) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0);
+	}
+}
+
+@keyframes switch-thumb-left {
+	0% {
+		translate: calc(var(--thumb-x) * 1) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0);
+	}
+	5% {
+		translate: calc(var(--thumb-x) * 0.878) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.079);
+	}
+	10% {
+		translate: calc(var(--thumb-x) * 0.73) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.17);
+	}
+	15% {
+		translate: calc(var(--thumb-x) * 0.543) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.28);
+	}
+	20% {
+		translate: calc(var(--thumb-x) * 0.344) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.369);
+	}
+	25% {
+		translate: calc(var(--thumb-x) * 0.221) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.346);
+	}
+	30% {
+		translate: calc(var(--thumb-x) * 0.153) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.266);
+	}
+	35% {
+		translate: calc(var(--thumb-x) * 0.11) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.197);
+	}
+	40% {
+		translate: calc(var(--thumb-x) * 0.082) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.147);
+	}
+	45% {
+		translate: calc(var(--thumb-x) * 0.061) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.111);
+	}
+	50% {
+		translate: calc(var(--thumb-x) * 0.045) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.083);
+	}
+	60% {
+		translate: calc(var(--thumb-x) * 0.024) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.046);
+	}
+	70% {
+		translate: calc(var(--thumb-x) * 0.012) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.023);
+	}
+	80% {
+		translate: calc(var(--thumb-x) * 0.005) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.009);
+	}
+	90% {
+		translate: calc(var(--thumb-x) * 0.001) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0.002);
+	}
+	100% {
+		translate: calc(var(--thumb-x) * 0) 0;
+		width: calc(var(--thumb-w) + var(--thumb-x) * 0);
+	}
+}
+
+/* Light/dark switch (see toggleTheme). While .theme-transition is on <html>, only the color
+   tokens above animate, on <html> itself; every element just reads the current values.
+   Element transitions are paused for that moment: otherwise each element would also start
+   its own color transition on every frame. */
+.theme-transition {
+	transition-property:
+		--background, --foreground, --card, --popover, --primary, --primary-foreground, --secondary,
+		--muted, --muted-foreground, --accent, --destructive, --success, --warning, --fill,
+		--fill-strong, --border, --input, --ring, --chart-1, --chart-2, --chart-3, --chart-4, --chart-5,
+		--sidebar, --glass-bg, --glass-bg-thick, --glass-bg-thin, --glass-highlight, --glass-edge,
+		--shadow-contact, --shadow-ambient, --overlay;
+	transition-duration: 250ms;
+	transition-timing-function: var(--ease-glass);
+}
+
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+	transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

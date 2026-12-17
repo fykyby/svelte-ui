@@ -1,0 +1,227 @@
+import type { Component } from 'svelte';
+
+export type DocEntry = {
+	slug: string;
+	title: string;
+	description: string;
+	/** Render the demo edge-to-edge (for full-width marketing sections). */
+	bleed?: boolean;
+	demo: Component;
+	code: string;
+	/** Variants shown in one entry with a switcher. The first is the default. */
+	variants?: DocVariant[];
+};
+
+export type DocVariant = { id: string; title: string; demo: Component; code: string };
+
+/** A set of related entries, shown under a small heading in the sidebar and on the page. */
+export type DocGroup = { id: string; title?: string; entries: DocEntry[] };
+
+/** A top-level part of the docs: Components or Sections. */
+export type DocPart = { id: string; title: string; description: string; groups: DocGroup[] };
+
+const components = import.meta.glob<Component>('./demos/*.svelte', {
+	eager: true,
+	import: 'default'
+});
+const sources = import.meta.glob<string>('./demos/*.svelte', {
+	eager: true,
+	query: '?raw',
+	import: 'default'
+});
+
+function demo(slug: string) {
+	const path = `./demos/${slug}.svelte`;
+	return {
+		demo: components[path],
+		// Show consumer-facing imports in the code panel.
+		code: (sources[path] ?? '').replaceAll("'#lib'", "'svelte-ui'").trim()
+	};
+}
+
+/**
+ * One docs entry. With `variants` ([demo slug, label] pairs), the entry shows a switcher
+ * and its first variant is the default demo.
+ */
+function entry(
+	slug: string,
+	title: string,
+	description: string,
+	bleed = false,
+	variants?: [string, string][]
+): DocEntry {
+	return {
+		slug,
+		title,
+		description,
+		bleed,
+		...demo(variants?.[0][0] ?? slug),
+		variants: variants?.map(([id, label]) => ({ id, title: label, ...demo(id) }))
+	};
+}
+
+export const parts: DocPart[] = [
+	{
+		id: 'components',
+		title: 'Components',
+		description:
+			'Reusable pieces for apps and websites alike, grouped by what they do. Built on shadcn-svelte and Bits UI.',
+		groups: [
+			{
+				id: 'typography-components',
+				title: 'Typography',
+				entries: [
+					entry('heading', 'Heading', 'A heading whose level and look are set separately.'),
+					entry('text', 'Text', 'Paragraphs and smaller text in the named styles.'),
+					entry('inline-text', 'Code, Kbd & Link', 'Inline code, keyboard keys and links.'),
+					entry('prose', 'Prose', 'Styles plain HTML such as rendered Markdown, posts and docs.')
+				]
+			},
+			{
+				id: 'actions',
+				title: 'Actions',
+				entries: [
+					entry(
+						'button',
+						'Button',
+						'Variants for every level of emphasis, plus sizes and icon buttons.'
+					),
+					entry(
+						'theme-toggle',
+						'Theme toggle',
+						'Switches light and dark with a smooth color fade. Takes the same variant and size props as Button.'
+					)
+				]
+			},
+			{
+				id: 'forms',
+				title: 'Forms',
+				entries: [
+					entry(
+						'input',
+						'Input',
+						'Single-line text field, with label, disabled and invalid states.'
+					),
+					entry('textarea', 'Textarea', 'Multi-line text field.'),
+					entry('select', 'Select', 'Pick one option from a list.'),
+					entry('checkbox', 'Checkbox', 'Toggle an option on or off in a form.'),
+					entry('switch', 'Switch', 'An instant on/off setting, in two sizes.'),
+					entry(
+						'field',
+						'Field',
+						'Label, hint and error messages for any control. Errors mark the control invalid.'
+					)
+				]
+			},
+			{
+				id: 'layout',
+				title: 'Layout',
+				entries: [
+					entry('card', 'Card', 'A container with header, content and footer slots.'),
+					entry('tabs', 'Tabs', 'Switch between related views.'),
+					entry('accordion', 'Accordion', 'Collapsible sections, great for FAQs.'),
+					entry(
+						'sidebar',
+						'Sidebar',
+						'App navigation that collapses to icons on desktop and slides in on mobile. Groups can fold, and Input adds a search field.',
+						true,
+						[
+							['sidebar', 'Floating'],
+							['sidebar-docked', 'Docked']
+						]
+					),
+					entry(
+						'header',
+						'Header',
+						'A glass bar with brand, links and actions. Floating or docked. Links move into a menu on small screens.',
+						true,
+						[
+							['header', 'Floating'],
+							['header-docked', 'Docked']
+						]
+					)
+				]
+			},
+			{
+				id: 'overlays',
+				title: 'Overlays',
+				entries: [
+					entry('dialog', 'Dialog', 'A modal window for focused tasks.'),
+					entry(
+						'dropdown-menu',
+						'Dropdown menu',
+						'A menu of actions, with shortcuts and checkable items.'
+					),
+					entry('tooltip', 'Tooltip', 'A short hint on hover or focus.')
+				]
+			},
+			{
+				id: 'feedback',
+				title: 'Feedback',
+				entries: [
+					entry('alert', 'Alert', 'An inline message that needs attention.'),
+					entry('toast', 'Toast', 'Brief notifications that stack in the corner.'),
+					entry('progress', 'Progress', 'How far along a task is.'),
+					entry('skeleton', 'Skeleton', 'A shimmering placeholder while content loads.')
+				]
+			},
+			{
+				id: 'data',
+				title: 'Data',
+				entries: [
+					entry('badge', 'Badge', 'Small status labels.'),
+					entry('avatar', 'Avatar', 'A user image or initials, in three sizes and as a group.'),
+					entry('table', 'Table', 'Plain, styled table markup for simple lists.'),
+					entry(
+						'data-table',
+						'Data table',
+						'Search, sorting and pagination on TanStack Table. Columns can render any component.'
+					),
+					entry('stat-card', 'Stat card', 'A KPI with label, value, change and optional icon.'),
+					entry(
+						'trend-chart',
+						'Trend chart',
+						'Area, line and bar charts using the theme chart colors (LayerChart).'
+					)
+				]
+			}
+		]
+	},
+	{
+		id: 'sections',
+		title: 'Sections',
+		description: 'Full-width page sections composed from the components above.',
+		groups: [
+			{
+				id: 'sections-all',
+				entries: [
+					entry(
+						'hero',
+						'Hero',
+						'Eyebrow, title, description, actions and media. Every slot accepts a string or snippet.',
+						true,
+						[
+							['hero', 'Default'],
+							['hero-split', 'Split']
+						]
+					),
+					entry(
+						'feature-grid',
+						'Feature grid',
+						'Icon + title + description cards in 2–4 columns.',
+						true
+					),
+					entry('cta', 'CTA', 'A centered call to action, on its own or in a glass panel.', true, [
+						['cta', 'Default'],
+						['cta-card', 'Card']
+					])
+				]
+			}
+		]
+	}
+];
+
+export const entryCount = parts.reduce(
+	(n, p) => n + p.groups.reduce((m, g) => m + g.entries.length, 0),
+	0
+);

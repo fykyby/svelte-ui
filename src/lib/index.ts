@@ -1,0 +1,66 @@
+// svelte-ui public API.
+// Components are exported as namespaces, e.g. `<Card.Root>`, `<Button.Root>`.
+// Theme: `@import 'svelte-ui/theme.css';` after `@import 'tailwindcss';`.
+// Grouped like the docs: components by what they do, then full-width page sections.
+
+export { cn, textStyles, type HeadingLevel, type TextStyle } from './utils.js';
+export { toggleTheme, setTheme } from './theme-mode.js';
+
+// ── Components: actions ──────────────────────────────────────────────────────
+export * as Button from './components/button/index.js';
+export * as ThemeToggle from './components/theme-toggle/index.js';
+
+// ── Components: typography ───────────────────────────────────────────────────
+export * as Heading from './components/heading/index.js';
+export * as Text from './components/text/index.js';
+export * as Code from './components/code/index.js';
+export * as Kbd from './components/kbd/index.js';
+export * as Link from './components/link/index.js';
+export * as Prose from './components/prose/index.js';
+
+// ── Components: forms ────────────────────────────────────────────────────────
+export * as Input from './components/input/index.js';
+export * as Textarea from './components/textarea/index.js';
+export * as Select from './components/select/index.js';
+export * as Checkbox from './components/checkbox/index.js';
+export * as Switch from './components/switch/index.js';
+export * as Label from './components/label/index.js';
+export * as Field from './components/field/index.js';
+
+// ── Components: layout ───────────────────────────────────────────────────────
+export * as Card from './components/card/index.js';
+export * as Tabs from './components/tabs/index.js';
+export * as Accordion from './components/accordion/index.js';
+export * as Separator from './components/separator/index.js';
+export * as Sidebar from './components/sidebar/index.js';
+export * as Header from './components/header/index.js';
+
+// ── Components: overlays ─────────────────────────────────────────────────────
+export * as Dialog from './components/dialog/index.js';
+export * as DropdownMenu from './components/dropdown-menu/index.js';
+export * as Tooltip from './components/tooltip/index.js';
+
+// ── Components: feedback ─────────────────────────────────────────────────────
+export * as Alert from './components/alert/index.js';
+export * as Toast from './components/sonner/index.js';
+export { toast } from 'svelte-sonner';
+export * as Progress from './components/progress/index.js';
+export * as Skeleton from './components/skeleton/index.js';
+
+// ── Components: data ─────────────────────────────────────────────────────────
+export * as Badge from './components/badge/index.js';
+export * as Avatar from './components/avatar/index.js';
+export * as Table from './components/table/index.js';
+export * as DataTable from './components/data-table/index.js';
+export type { ColumnDef } from '@tanstack/table-core';
+export * as StatCard from './components/stat-card/index.js';
+export * as Chart from './components/chart/index.js';
+export * as TrendChart from './components/trend-chart/index.js';
+export type { TrendSeries } from './components/trend-chart/index.js';
+
+// ── Sections (full-width page sections) ──────────────────────────────────────
+export * as Section from './sections/section/index.js';
+export * as Hero from './sections/hero/index.js';
+export * as FeatureGrid from './sections/feature-grid/index.js';
+export type { Feature } from './sections/feature-grid/index.js';
+export * as Cta from './sections/cta/index.js';

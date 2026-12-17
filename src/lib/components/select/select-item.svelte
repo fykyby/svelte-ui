@@ -1,0 +1,46 @@
+<script lang="ts">
+	import { Select as SelectPrimitive } from 'bits-ui';
+	import CheckIcon from '@lucide/svelte/icons/check';
+	import { cn, type WithoutChild } from '#lib/utils.js';
+
+	let {
+		ref = $bindable(null),
+		class: className,
+		value,
+		label,
+		children: childrenProp,
+		...restProps
+	}: WithoutChild<SelectPrimitive.ItemProps> = $props();
+</script>
+
+<SelectPrimitive.Item
+	bind:ref
+	{value}
+	{label}
+	data-slot="select-item"
+	class={cn(
+		"relative flex items-center gap-2.5 rounded-item py-2 pr-9 pl-3 text-subhead outline-hidden transition-colors duration-150 select-none data-highlighted:bg-fill-strong data-inset:pl-9 data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+		'data-selected:font-medium',
+		className
+	)}
+	{...restProps}
+>
+	{#snippet children({ selected, highlighted })}
+		<span
+			class="pointer-events-none absolute right-3 flex size-4 items-center justify-center text-primary"
+		>
+			{#if selected}
+				<CheckIcon
+					class="pointer-events-none animate-in duration-300 ease-spring fade-in-0 zoom-in-50"
+				/>
+			{/if}
+		</span>
+		<span class="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
+			{#if childrenProp}
+				{@render childrenProp({ selected, highlighted })}
+			{:else}
+				{label || value}
+			{/if}
+		</span>
+	{/snippet}
+</SelectPrimitive.Item>
