@@ -143,8 +143,7 @@
 	<div id="glass" class="scroll-mt-24">
 		<Heading.Root level={3} class="mb-1 px-2">Glass</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
-			Three materials, each a solid tint with a light top edge and a soft shadow. There's no
-			backdrop blur anywhere.
+			Three materials, each a solid tint with a light top edge and a soft shadow.
 		</Text.Root>
 		<div class="grid gap-4 sm:grid-cols-3">
 			{#each surfaces as [cls, use] (cls)}

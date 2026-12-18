@@ -7,7 +7,7 @@
 	let {
 		ref = $bindable(null),
 		sticky = true,
-		floating = true,
+		floating = false,
 		barClass,
 		class: className,
 		children,
@@ -15,7 +15,7 @@
 	}: WithElementRef<HTMLAttributes<HTMLElement>> & {
 		/** Stay at the top while the page scrolls. */
 		sticky?: boolean;
-		/** A floating glass bar inset 12px from the window. Off, it's docked to the top edge. */
+		/** A floating glass bar inset 12px from the window. Off (the default), it's docked to the top edge. */
 		floating?: boolean;
 		/** Classes for the bar, e.g. a different max width (`max-w-screen-2xl`). */
 		barClass?: string;

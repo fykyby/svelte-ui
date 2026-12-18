@@ -9,7 +9,7 @@
 	let {
 		ref = $bindable(null),
 		collapsible = 'icon',
-		floating = true,
+		floating = false,
 		side = 'left',
 		label = 'Sidebar',
 		class: className,
@@ -18,7 +18,7 @@
 	}: WithElementRef<HTMLAttributes<HTMLElement>> & {
 		/** When collapsed: `icon` keeps a rail of icons, `offcanvas` hides it, `none` never collapses. */
 		collapsible?: 'icon' | 'offcanvas' | 'none';
-		/** A floating glass panel inset 12px from the window. Off, it's docked to the window's edge. */
+		/** A floating glass panel inset 12px from the window. Off (the default), it's docked to the window's edge. */
 		floating?: boolean;
 		/**
 		 * The window edge it sits on. Wherever it is in your markup, it's drawn on this side, and

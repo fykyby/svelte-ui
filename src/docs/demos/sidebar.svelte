@@ -185,9 +185,8 @@
 		</Sidebar.Footer>
 	</Sidebar.Root>
 
-	<!-- The trigger is chrome too: 12px from the panel and from the top, like the panel from the box.
-	     On mobile the sidebar is a sheet, so the 12px comes from the inset itself. -->
-	<Sidebar.Inset class="flex-row items-center gap-2 self-start p-3 md:pl-0">
+	<!-- The trigger is chrome too: 12px from the panel and from the top. -->
+	<Sidebar.Inset class="flex-row items-center gap-2 self-start p-3">
 		<Sidebar.Trigger />
 		<span class="flex items-center gap-1 text-footnote text-muted-foreground">
 			<Kbd.Root>Ctrl</Kbd.Root><Kbd.Root>B</Kbd.Root>

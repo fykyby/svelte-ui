@@ -141,11 +141,11 @@ export const parts: DocPart[] = [
 					entry(
 						'header',
 						'Header',
-						'A glass bar with brand, links and actions. Floating or docked. NavMenu groups links into menus that open below the bar. On small screens everything moves into one panel, where menus fold open.',
+						'A glass bar with brand, links and actions. Docked or floating. NavMenu groups links into menus that open below the bar. On small screens everything moves into one panel, where menus fold open.',
 						true,
 						[
-							['header', 'Floating'],
-							['header-docked', 'Docked']
+							['header', 'Docked'],
+							['header-floating', 'Floating']
 						]
 					),
 					entry('heading', 'Heading', 'A heading whose level and look are set separately.'),
@@ -193,8 +193,8 @@ export const parts: DocPart[] = [
 						'App navigation that collapses to icons on desktop and slides in on mobile. Left or right side. Groups and rows can fold, MenuSub nests rows, MenuSkeleton stands in while items load, and Input adds a search field.',
 						true,
 						[
-							['sidebar', 'Floating'],
-							['sidebar-docked', 'Docked'],
+							['sidebar', 'Docked'],
+							['sidebar-floating', 'Floating'],
 							['sidebar-right', 'Right']
 						]
 					),

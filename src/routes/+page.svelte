@@ -97,8 +97,9 @@
 
 <!-- The docs use the kit's own Header and Sidebar. -->
 <!-- shortcut off: Ctrl+B is left to the Sidebar demo below. -->
-<!-- One shared max-width container, so the header bar and the sidebar use the same left edge. -->
-<Sidebar.Provider bind:open={sidebarOpen} class="mx-auto block max-w-screen-2xl" shortcut={false}>
+<!-- Docked chrome: the header spans the window, and the sidebar sits on the window's left edge
+     under it. The header's trigger sits 8px in, like the sidebar's rows below it. -->
+<Sidebar.Provider bind:open={sidebarOpen} class="block" shortcut={false}>
 	<Header.Root barClass="max-w-none pl-2">
 		<Sidebar.Trigger />
 		<Header.Brand href="#top">
@@ -111,14 +112,14 @@
 	</Header.Root>
 
 	<div class="flex">
-		<!-- Starts where the header ends (12px + 56px); its own 12px inset matches the header's. -->
+		<!-- Starts where the header ends: its 56px bar plus the 1px edge line under it. -->
 		<Sidebar.Root
 			collapsible="offcanvas"
 			label="Documentation"
-			class="top-17 h-[calc(100svh-4.25rem)]"
+			class="top-[calc(--spacing(14)+1px)] h-[calc(100svh-(--spacing(14)+1px))]"
 		>
 			<Sidebar.Header>
-				<Sidebar.Input bind:value={query} placeholder="Search docs" />
+				<Sidebar.Input bind:value={query} placeholder="Search" />
 			</Sidebar.Header>
 			<!-- Foundations, Components and Sections fold, each listed A–Z. While searching, nothing
 			     folds: every match shows. -->
@@ -152,58 +153,58 @@
 			</Sidebar.Content>
 		</Sidebar.Root>
 
-		<!-- The outer edges follow the header bar: 12px from the window, so with the sidebar
-		     closed the content spans exactly the bar's width. With it open, the content keeps a
-		     48px gutter from the sidebar panel (the sidebar's own 12px + 36px here). -->
-		<Sidebar.Inset
-			class={['px-3 py-24 transition-[padding] duration-500 ease-spring', sidebarOpen && 'md:pl-9']}
-		>
-			<!-- Vertical rhythm: 96px + a separator between top-level sections (and 96px above the first
+		<!-- Content keeps 48px from the docked sidebar and from the window's edges, and stops at the
+		     wide-layout width (--container-max), centered in the room left. On phones, where the
+		     sidebar is a sheet, 12px from the edges. -->
+		<Sidebar.Inset class="px-3 py-24 md:px-12">
+			<div class="mx-auto w-full max-w-(--container-max)">
+				<!-- Vertical rhythm: 96px + a separator between top-level sections (and 96px above the first
 			     and below the last), 48px from a section's
 			     heading to its content, 80px between blocks inside a section. -->
-			<!-- Text on the page is inset 8px (px-2) from the content edges, where cards sit: text lines
+				<!-- Text on the page is inset 8px (px-2) from the content edges, where cards sit: text lines
 			     up with the header bar's contents, surfaces with its edges. -->
-			<div class="max-w-2xl px-2">
-				<Heading.Root level={1} size="display">Component library</Heading.Root>
-				<Text.Root size="lead" muted class="mt-5">
-					A Svelte 5 UI kit for apps <em>and</em> websites, built on shadcn-svelte. {entryCount} live
-					examples, each with copy-pasteable code.
-				</Text.Root>
-			</div>
+				<div class="max-w-2xl px-2">
+					<Heading.Root level={1} size="display">Component library</Heading.Root>
+					<Text.Root size="lead" muted class="mt-5">
+						A Svelte 5 UI kit for apps <em>and</em> websites, built on shadcn-svelte. {entryCount} live
+						examples, each with copy-pasteable code.
+					</Text.Root>
+				</div>
 
-			<Separator.Root class="my-24" />
-			<section id="foundations" class="scroll-mt-24">
-				<Heading.Root level={2} class="px-2">Foundations</Heading.Root>
-				<Text.Root size="lead" muted class="mt-2 mb-12 px-2">
-					Design tokens shared by every component.
-				</Text.Root>
-				<Foundations />
-			</section>
-
-			{#each parts as part (part.id)}
 				<Separator.Root class="my-24" />
-				<section id={part.id} class="scroll-mt-24">
-					<Heading.Root level={2} class="px-2">{part.title}</Heading.Root>
-					<Text.Root size="lead" muted class="mt-2 mb-12 px-2">{part.description}</Text.Root>
-					<div class="grid grid-cols-1 gap-24">
-						{#each part.groups as group (group.id)}
-							<div id={group.id} class="grid scroll-mt-24 grid-cols-1 gap-20">
-								{#if group.title}
-									<Heading.Root
-										level={3}
-										class="-mb-8 px-2 text-subhead font-semibold tracking-wide text-muted-foreground uppercase"
-									>
-										{group.title}
-									</Heading.Root>
-								{/if}
-								{#each group.entries as entry (entry.slug)}
-									<ComponentPreview {entry} />
-								{/each}
-							</div>
-						{/each}
-					</div>
+				<section id="foundations" class="scroll-mt-24">
+					<Heading.Root level={2} class="px-2">Foundations</Heading.Root>
+					<Text.Root size="lead" muted class="mt-2 mb-12 px-2">
+						Design tokens shared by every component.
+					</Text.Root>
+					<Foundations />
 				</section>
-			{/each}
+
+				{#each parts as part (part.id)}
+					<Separator.Root class="my-24" />
+					<section id={part.id} class="scroll-mt-24">
+						<Heading.Root level={2} class="px-2">{part.title}</Heading.Root>
+						<Text.Root size="lead" muted class="mt-2 mb-12 px-2">{part.description}</Text.Root>
+						<div class="grid grid-cols-1 gap-24">
+							{#each part.groups as group (group.id)}
+								<div id={group.id} class="grid scroll-mt-24 grid-cols-1 gap-20">
+									{#if group.title}
+										<Heading.Root
+											level={3}
+											class="-mb-8 px-2 text-subhead font-semibold tracking-wide text-muted-foreground uppercase"
+										>
+											{group.title}
+										</Heading.Root>
+									{/if}
+									{#each group.entries as entry (entry.slug)}
+										<ComponentPreview {entry} />
+									{/each}
+								</div>
+							{/each}
+						</div>
+					</section>
+				{/each}
+			</div>
 		</Sidebar.Inset>
 	</div>
 </Sidebar.Provider>

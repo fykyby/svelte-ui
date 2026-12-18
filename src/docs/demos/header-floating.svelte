@@ -15,8 +15,8 @@
 
 <!-- sticky={false} here so it stays in the preview. In a site, leave it on. Tall so the menus fit. -->
 <div class="h-80">
-	<Header.Root floating={false} sticky={false}>
-		<Header.Brand href="#header-docked">
+	<Header.Root floating sticky={false}>
+		<Header.Brand href="#header">
 			<BoxesIcon />
 			Acme
 		</Header.Brand>
@@ -24,19 +24,19 @@
 		<Header.Nav>
 			<Header.NavMenu label="Products" class="w-80">
 				{#each products as p (p.title)}
-					<Header.NavMenuLink href="#header-docked" description={p.description}>
+					<Header.NavMenuLink href="#header" description={p.description}>
 						{p.title}
 					</Header.NavMenuLink>
 				{/each}
 			</Header.NavMenu>
 			<Header.NavMenu label="Resources" class="w-64">
 				{#each resources as r (r.title)}
-					<Header.NavMenuLink href="#header-docked" description={r.description}>
+					<Header.NavMenuLink href="#header" description={r.description}>
 						{r.title}
 					</Header.NavMenuLink>
 				{/each}
 			</Header.NavMenu>
-			<Header.NavLink href="#header-docked">Pricing</Header.NavLink>
+			<Header.NavLink href="#header">Pricing</Header.NavLink>
 		</Header.Nav>
 		<Header.Actions>
 			<ThemeToggle.Root />
