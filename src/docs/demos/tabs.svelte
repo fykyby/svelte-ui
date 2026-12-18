@@ -11,7 +11,7 @@
 	};
 </script>
 
-<div class="grid w-full max-w-md gap-10">
+<div class="grid w-full max-w-md grid-cols-1 gap-10">
 	<Tabs.Root value="overview">
 		<Tabs.List class="w-full">
 			<Tabs.Trigger value="overview">Overview</Tabs.Trigger>

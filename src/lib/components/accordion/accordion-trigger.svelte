@@ -19,7 +19,7 @@
 		data-slot="accordion-trigger"
 		bind:ref
 		class={cn(
-			'group/accordion-trigger relative flex flex-1 items-center justify-between gap-4 rounded-item py-5 text-left text-[15px] font-medium focus-ring transition-[color,background-color,box-shadow,transform,scale,translate,opacity] duration-200 ease-glass hover:text-foreground/75 disabled:pointer-events-none disabled:opacity-40 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground',
+			'group/accordion-trigger relative flex flex-1 items-center justify-between gap-4 rounded-item py-5 text-left text-callout font-medium focus-ring transition-[color,background-color,box-shadow,transform,scale,translate,opacity] duration-200 ease-glass hover:text-foreground/75 disabled:pointer-events-none disabled:opacity-40 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground',
 			className
 		)}
 		{...restProps}

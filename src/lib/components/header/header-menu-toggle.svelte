@@ -4,6 +4,7 @@
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { buttonVariants } from '#lib/components/button/variants.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
+	import IconSwap from '#lib/components/icon-swap/icon-swap.svelte';
 	import { useHeader } from './context.svelte.js';
 
 	let {
@@ -31,5 +32,8 @@
 	}}
 	{...restProps}
 >
-	{#if header.menuOpen}<XIcon />{:else}<MenuIcon />{/if}
+	<IconSwap active={header.menuOpen}>
+		{#snippet icon()}<MenuIcon />{/snippet}
+		{#snippet activeIcon()}<XIcon />{/snippet}
+	</IconSwap>
 </button>

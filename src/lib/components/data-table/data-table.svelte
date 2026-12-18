@@ -1,5 +1,6 @@
 <script lang="ts" generics="TData">
 	import {
+		type Column,
 		type ColumnDef,
 		type PaginationState,
 		type SortingState,
@@ -49,6 +50,13 @@
 	}: Props = $props();
 
 	let sorting = $state<SortingState>([]);
+
+	// Only the sorted column carries aria-sort. TanStack calls every data column sortable, even
+	// one with no sort button, so "none" on the rest would be misleading.
+	function ariaSort(column: Column<TData, unknown>) {
+		const dir = column.getIsSorted();
+		return dir === 'asc' ? 'ascending' : dir === 'desc' ? 'descending' : undefined;
+	}
 	let globalFilter = $state('');
 	let pagination = $state<PaginationState>({
 		pageIndex: 0,
@@ -113,7 +121,8 @@
 				{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 					<Table.Row>
 						{#each headerGroup.headers as header (header.id)}
-							<Table.Head colspan={header.colSpan}>
+							<!-- aria-sort tells screen readers which column is sorted, and which way. -->
+							<Table.Head colspan={header.colSpan} aria-sort={ariaSort(header.column)}>
 								{#if !header.isPlaceholder}
 									<FlexRender
 										content={header.column.columnDef.header}

@@ -3,6 +3,7 @@
 </script>
 
 <Cta.Root
+	card
 	title="Ready to ship?"
 	description="Install the kit and build your first page in minutes."
 >

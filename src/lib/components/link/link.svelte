@@ -21,14 +21,15 @@
 	};
 </script>
 
-<!-- Always underlined, so links don't rely on color alone. New-tab links get a safe rel. -->
+<!-- Always underlined, so links don't rely on color alone. The line is 1px at every size and
+     weight: left on auto, bold or large text gets a heavy underline. New-tab links get a safe rel. -->
 <a
 	bind:this={ref}
 	data-slot="link"
 	{target}
 	rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
 	class={cn(
-		'rounded-[0.25em] underline underline-offset-[0.2em] focus-ring transition-[text-decoration-color] duration-200 ease-glass',
+		'rounded-[0.25em] underline decoration-1 underline-offset-[0.2em] focus-ring transition-[text-decoration-color] duration-200 ease-glass',
 		variants[variant],
 		className
 	)}

@@ -87,7 +87,11 @@
 	/* Compact surfaces: alerts, toasts. Vertical, then horizontal. */
 	--panel-padding: 1rem 1.25rem;
 	--section-y: clamp(6rem, 12vw, 10rem);
+	/* Wide layouts: grids, splits, rows of cards. Section and Footer apply it. */
 	--container-max: 76rem;
+	/* A single centered column: section headers, Article, FAQ, a lone card. About 68 characters
+	   of body text. In rem, not ch, so it is the same width whatever the font size inside. */
+	--reading-width: 43rem;
 }
 
 /* ─── Dark ──────────────────────────────────────────────────────────────── */
@@ -130,170 +134,6 @@
 	--shadow-contact: oklch(0 0 0 / 0.4);
 	--shadow-ambient: oklch(0 0 0 / 0.5);
 	--overlay: oklch(0 0 0 / 0.55);
-}
-
-/* ─── Animatable color tokens ─────────────────────────────────────────────
-   Registering the color tokens as real colors lets the light/dark switch animate the ~30 token
-   values on <html> once, instead of thousands of per-element color transitions. */
-@property --background {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --foreground {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --card {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --popover {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --primary {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --primary-foreground {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --secondary {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --muted {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --muted-foreground {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --accent {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --destructive {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --success {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --warning {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --fill {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --fill-strong {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --border {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --input {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --ring {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --chart-1 {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --chart-2 {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --chart-3 {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --chart-4 {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --chart-5 {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --sidebar {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --glass-bg {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --glass-bg-thick {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --glass-bg-thin {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --glass-highlight {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --glass-edge {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --shadow-contact {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --shadow-ambient {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
-}
-@property --overlay {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: transparent;
 }
 
 /* ─── Elevation ───────────────────────────────────────────────────────────
@@ -572,7 +412,7 @@
    Built on the type scale and the theme colors. Use the Prose component or the `prose` class.
    Selectors use :where() so any utility class on an element inside still wins. */
 @utility prose {
-	max-width: 68ch;
+	max-width: var(--reading-width);
 	color: var(--foreground);
 	font-size: var(--text-body);
 	line-height: var(--text-body--line-height);
@@ -631,6 +471,7 @@
 		font-weight: 500;
 		text-decoration: underline;
 		text-decoration-color: color-mix(in oklab, var(--primary) 35%, transparent);
+		text-decoration-thickness: 1px; /* same as Link: auto gets heavy on bold or large text */
 		text-underline-offset: 0.2em;
 		transition: text-decoration-color 200ms var(--ease-glass);
 	}
@@ -895,10 +736,10 @@
    cubic-bezier(0.4,0.3,0.1,1)). Geometry: --thumb-w and --thumb-x, set on the switch per size. */
 @utility switch-thumb-motion {
 	&[data-state='checked'] {
-		animation: switch-thumb-right 380ms linear;
+		animation: switch-thumb-right 300ms linear;
 	}
 	&[data-state='unchecked'] {
-		animation: switch-thumb-left 380ms linear;
+		animation: switch-thumb-left 300ms linear;
 	}
 }
 
@@ -1036,25 +877,23 @@
 	}
 }
 
-/* Light/dark switch (see toggleTheme). While .theme-transition is on <html>, only the color
-   tokens above animate, on <html> itself; every element just reads the current values.
-   Element transitions are paused for that moment: otherwise each element would also start
-   its own color transition on every frame. */
-.theme-transition {
-	transition-property:
-		--background, --foreground, --card, --popover, --primary, --primary-foreground, --secondary,
-		--muted, --muted-foreground, --accent, --destructive, --success, --warning, --fill,
-		--fill-strong, --border, --input, --ring, --chart-1, --chart-2, --chart-3, --chart-4, --chart-5,
-		--sidebar, --glass-bg, --glass-bg-thick, --glass-bg-thin, --glass-highlight, --glass-edge,
-		--shadow-contact, --shadow-ambient, --overlay;
-	transition-duration: 250ms;
-	transition-timing-function: var(--ease-glass);
-}
-
-.theme-transition *,
-.theme-transition *::before,
-.theme-transition *::after {
+/* Light/dark switch (see toggleTheme): the page cross-fades as a view transition. Pause element
+   transitions until it ends, so nothing animates its own colors on top of the fade. IconSwap's
+   icons are the exception: the theme toggle's turn into each other while the page fades. */
+html:active-view-transition,
+html:active-view-transition :not([data-slot='icon-swap'] > *),
+html:active-view-transition *::before,
+html:active-view-transition *::after {
 	transition: none !important;
+}
+/* The clicked toggle's icons, named for the transition: show them live, without fading the old
+   picture of them over the new one. */
+::view-transition-old(theme-toggle-icons) {
+	animation: none;
+	opacity: 0;
+}
+::view-transition-new(theme-toggle-icons) {
+	animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

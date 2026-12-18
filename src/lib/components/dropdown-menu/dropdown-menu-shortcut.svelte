@@ -13,7 +13,7 @@
 <span
 	bind:this={ref}
 	data-slot="dropdown-menu-shortcut"
-	class={cn('ml-auto text-caption tracking-widest text-muted-foreground', className)}
+	class={cn('ml-auto text-caption text-muted-foreground', className)}
 	{...restProps}
 >
 	{@render children?.()}

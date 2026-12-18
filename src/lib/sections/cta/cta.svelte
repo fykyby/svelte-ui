@@ -1,47 +1,56 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Section from '../section/section.svelte';
-	import Heading from '#lib/components/heading/heading.svelte';
-	import Text from '#lib/components/text/text.svelte';
-	import { cn } from '#lib/utils.js';
+	import SectionHeader from '../section/section-header.svelte';
+	import { cn, type Content } from '#lib/utils.js';
 
 	type Props = {
-		/** `default`: centered text and actions. `card`: the same inside a glass panel. `banner`: full-width inverted band. */
-		variant?: 'default' | 'card' | 'banner';
-		title: string;
-		description?: string;
+		/** `default`: text and actions centered. `split`: text and actions left, media right. */
+		variant?: 'default' | 'split';
+		/** Put the call to action in a glass panel. */
+		card?: boolean;
+		/** Small label above the title. */
+		eyebrow?: Content;
+		title: Content;
+		description?: Content;
 		actions?: Snippet;
+		/** Image, screenshot or live component, beside the text in the `split` variant. */
+		media?: Snippet;
 		tone?: 'default' | 'muted' | 'inverted';
 		class?: string;
 	};
 
 	let {
 		variant = 'default',
+		card = false,
+		eyebrow,
 		title,
 		description,
 		actions,
-		tone = variant === 'banner' ? 'inverted' : 'default',
+		media,
+		tone,
 		class: className
 	}: Props = $props();
 </script>
 
-<Section {tone} class={className} data-slot="cta">
+<Section {tone} class={className} data-slot="cta" data-variant={variant}>
 	<div
 		class={cn(
-			'flex flex-col gap-8',
-			'items-center text-center',
-			variant === 'card' && 'rounded-dialog glass px-6 py-20 sm:px-16',
-			variant === 'default' && 'px-6 py-20 sm:px-16'
+			'px-6 py-20 sm:px-16',
+			variant === 'split'
+				? 'grid items-center gap-16 lg:grid-cols-2'
+				: 'flex flex-col items-center text-center',
+			card && 'rounded-dialog glass'
 		)}
 	>
-		<div class="flex max-w-2xl flex-col items-center gap-3">
-			<Heading level={2} size="title-1">{title}</Heading>
-			{#if description}
-				<Text size="lead" muted>{description}</Text>
+		<div class={cn('flex flex-col gap-8', variant === 'default' && 'items-center')}>
+			<SectionHeader {eyebrow} {title} {description} centered={variant === 'default'} />
+			{#if actions}
+				<div class="flex shrink-0 flex-wrap gap-3">{@render actions()}</div>
 			{/if}
 		</div>
-		{#if actions}
-			<div class="flex shrink-0 flex-wrap gap-3">{@render actions()}</div>
+		{#if media && variant === 'split'}
+			<div class="w-full min-w-0">{@render media()}</div>
 		{/if}
 	</div>
 </Section>

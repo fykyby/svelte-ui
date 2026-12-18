@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FeatureGrid, type Feature } from '#lib';
+	import { Features, type Feature } from '#lib';
 	import ZapIcon from '@lucide/svelte/icons/zap';
 	import AccessibilityIcon from '@lucide/svelte/icons/accessibility';
 	import PaletteIcon from '@lucide/svelte/icons/palette';
@@ -37,7 +37,8 @@
 	];
 </script>
 
-<FeatureGrid.Root
+<Features.Root
+	card
 	eyebrow="Features"
 	title="Everything you need, nothing you don't"
 	description="Composable building blocks that work the same in your app and on your landing page."

@@ -13,9 +13,10 @@
 	<title>svelte-ui: components</title>
 </svelte:head>
 
-<!-- toggleTheme() manages the color fade itself, so mode-watcher must not suppress transitions,
-     and must apply the class synchronously. -->
-<ModeWatcher disableTransitions={false} synchronousModeChanges />
+<!-- toggleTheme() cross-fades the page with a view transition: mode-watcher must apply the
+     class synchronously, inside the transition's callback. theme.css pauses transitions during the
+     fade itself, except the toggle's icons; mode-watcher's own pause would stop those too. -->
+<ModeWatcher synchronousModeChanges disableTransitions={false} />
 <Toast.Toaster />
 <Tooltip.Provider>
 	{@render children()}

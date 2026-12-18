@@ -41,7 +41,7 @@
 	<SwitchPrimitive.Thumb
 		data-slot="switch-thumb"
 		class={cn(
-			'pointer-events-none block h-full w-(--thumb-w) rounded-control bg-white shadow-[0_0_0_1px_var(--glass-edge),var(--elevation-sm)] transition-[translate] duration-350 ease-glass data-checked:translate-x-(--thumb-x)',
+			'pointer-events-none block h-full w-(--thumb-w) rounded-control bg-white shadow-[0_0_0_1px_var(--glass-edge),var(--elevation-sm)] transition-[translate] duration-300 ease-glass data-checked:translate-x-(--thumb-x)',
 			// When toggled, it slides at once while its leading edge stretches ahead (theme.css).
 			'group-data-animate/switch:switch-thumb-motion'
 		)}

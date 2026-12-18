@@ -4,7 +4,6 @@
 
 <Hero.Root
 	variant="split"
-	tone="muted"
 	eyebrow="Analytics"
 	title="Know your numbers"
 	description="Use the split variant to pair your pitch with a product shot, illustration or live component."

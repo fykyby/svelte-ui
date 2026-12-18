@@ -3,12 +3,13 @@
 // Theme: `@import 'svelte-ui/theme.css';` after `@import 'tailwindcss';`.
 // Grouped like the docs: components by what they do, then full-width page sections.
 
-export { cn, textStyles, type HeadingLevel, type TextStyle } from './utils.js';
+export { cn, textStyles, type Content, type HeadingLevel, type TextStyle } from './utils.js';
 export { toggleTheme, setTheme } from './theme-mode.js';
 
 // ── Components: actions ──────────────────────────────────────────────────────
 export * as Button from './components/button/index.js';
 export * as ThemeToggle from './components/theme-toggle/index.js';
+export * as IconSwap from './components/icon-swap/index.js';
 
 // ── Components: typography ───────────────────────────────────────────────────
 export * as Heading from './components/heading/index.js';
@@ -50,10 +51,12 @@ export * as Tree from './components/tree/index.js';
 export * as Dialog from './components/dialog/index.js';
 export * as DropdownMenu from './components/dropdown-menu/index.js';
 export * as Menubar from './components/menubar/index.js';
+export * as Popover from './components/popover/index.js';
 export * as Tooltip from './components/tooltip/index.js';
 
 // ── Components: feedback ─────────────────────────────────────────────────────
 export * as Alert from './components/alert/index.js';
+export * as Banner from './components/banner/index.js';
 export * as Toast from './components/sonner/index.js';
 export { toast } from 'svelte-sonner';
 export * as Progress from './components/progress/index.js';
@@ -73,8 +76,20 @@ export type { TrendSeries } from './components/trend-chart/index.js';
 // ── Sections (full-width page sections) ──────────────────────────────────────
 export * as Section from './sections/section/index.js';
 export * as Hero from './sections/hero/index.js';
-export * as FeatureGrid from './sections/feature-grid/index.js';
-export type { Feature } from './sections/feature-grid/index.js';
+export * as Features from './sections/features/index.js';
+export type { Feature } from './sections/features/index.js';
+export * as Stats from './sections/stats/index.js';
+export type { Stat } from './sections/stats/index.js';
+export * as Testimonials from './sections/testimonials/index.js';
+export type { Testimonial } from './sections/testimonials/index.js';
+export * as Pricing from './sections/pricing/index.js';
+export * as Posts from './sections/posts/index.js';
+export type { Post } from './sections/posts/index.js';
+export * as Article from './sections/article/index.js';
+export * as Faq from './sections/faq/index.js';
+export type { Question } from './sections/faq/index.js';
+export type { Plan } from './sections/pricing/index.js';
 export * as Cta from './sections/cta/index.js';
+export * as Newsletter from './sections/newsletter/index.js';
 export * as Footer from './sections/footer/index.js';
 export type { FooterColumn } from './sections/footer/index.js';

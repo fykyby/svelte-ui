@@ -70,7 +70,12 @@
 		['--card-padding', '28px', 'Large surfaces: cards, dialogs, feature cards'],
 		['--panel-padding', '16 × 20px', 'Compact surfaces: alerts, toasts'],
 		['--section-y', '96–160px', 'Vertical padding of page sections (scales with width)'],
-		['--container-max', '1216px', 'Maximum content width of sections']
+		['--container-max', '1216px', 'Width of wide layouts: grids, splits, rows of cards'],
+		[
+			'--reading-width',
+			'688px',
+			'Width of a single centered column: section headers, Article, FAQ, a lone card, Prose'
+		]
 	];
 	const radii = [
 		['rounded-check', 'Checkbox'],

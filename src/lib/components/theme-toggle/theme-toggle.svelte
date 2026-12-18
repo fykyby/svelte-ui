@@ -9,6 +9,7 @@
 	} from '#lib/components/button/variants.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import { toggleTheme } from '#lib/theme-mode.js';
+	import IconSwap from '#lib/components/icon-swap/icon-swap.svelte';
 
 	type Props = Omit<WithElementRef<HTMLButtonAttributes, HTMLButtonElement>, 'children'> & {
 		variant?: ButtonVariant;
@@ -26,11 +27,13 @@
 		onclick,
 		...restProps
 	}: Props = $props();
+
+	let icons = $state<HTMLElement | null>(null);
 </script>
 
 <!--
-	Switches between light and dark with the theme's color fade (see toggleTheme).
-	Needs <ModeWatcher disableTransitions={false} synchronousModeChanges /> in the app's layout.
+	Switches between light and dark with a page cross-fade (see toggleTheme).
+	Needs <ModeWatcher synchronousModeChanges disableTransitions={false} /> in the app's layout.
 	Call event.preventDefault() in your own onclick to stop the switch.
 -->
 <button
@@ -39,17 +42,17 @@
 	data-slot="theme-toggle"
 	aria-label={label}
 	title={label}
-	class={cn(buttonVariants({ variant, size }), 'relative', className)}
+	class={cn(buttonVariants({ variant, size }), className)}
 	onclick={(event) => {
 		onclick?.(event);
-		if (!event.defaultPrevented) toggleTheme();
+		if (!event.defaultPrevented) toggleTheme(icons);
 	}}
 	{...restProps}
 >
-	<SunIcon
-		class="scale-100 rotate-0 transition-[scale,rotate] duration-500 ease-spring dark:scale-0 dark:-rotate-90"
-	/>
-	<MoonIcon
-		class="absolute scale-0 rotate-90 transition-[scale,rotate] duration-500 ease-spring dark:scale-100 dark:rotate-0"
-	/>
+	<!-- Follows the dark class in CSS, so the right icon shows before any script runs. The icons
+	     keep animating through the page's cross-fade (see toggleTheme). -->
+	<IconSwap bind:ref={icons} active="dark">
+		{#snippet icon()}<SunIcon />{/snippet}
+		{#snippet activeIcon()}<MoonIcon />{/snippet}
+	</IconSwap>
 </button>

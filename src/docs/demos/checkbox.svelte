@@ -8,8 +8,8 @@
 		<Label.Root for="terms">Accept terms and conditions</Label.Root>
 	</div>
 	<div class="flex items-center gap-2">
-		<Checkbox.Root id="newsletter" checked />
-		<Label.Root for="newsletter">Subscribe to the newsletter</Label.Root>
+		<Checkbox.Root id="checkbox-newsletter" checked />
+		<Label.Root for="checkbox-newsletter">Subscribe to the newsletter</Label.Root>
 	</div>
 	<div class="flex items-center gap-2">
 		<Checkbox.Root id="locked" disabled />

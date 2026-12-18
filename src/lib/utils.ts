@@ -1,3 +1,4 @@
+import type { Snippet } from 'svelte';
 import { createCn } from 'cn/config';
 import { createTV } from 'tailwind-variants';
 
@@ -39,3 +40,9 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?:
 
 /** Heading level for title parts (`level={2}` renders an <h2>). */
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
+/**
+ * Text a section shows: a plain string, or a snippet for anything richer (a badge, a link,
+ * emphasis). Every section's eyebrow, title and description take this.
+ */
+export type Content = string | Snippet;

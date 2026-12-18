@@ -9,7 +9,8 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import Link from '#lib/components/link/link.svelte';
-	import { cn, type HeadingLevel } from '#lib/utils.js';
+	import ContentView from '#lib/internal/content.svelte';
+	import { cn, type Content, type HeadingLevel } from '#lib/utils.js';
 
 	let {
 		columns = [],
@@ -25,7 +26,7 @@
 		/** Logo, name and a line about the site, on the left. */
 		brand?: Snippet;
 		/** The legal line at the bottom, e.g. "© 2026 Acme, Inc." */
-		copyright?: string;
+		copyright?: Content;
 		/** At the bottom right: social links, a theme toggle… */
 		actions?: Snippet;
 		/** Heading level of the column titles. */
@@ -75,7 +76,7 @@
 			<div
 				class="flex flex-col-reverse gap-4 border-t border-glass-edge pt-8 text-footnote text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
 			>
-				{#if copyright}<p>{copyright}</p>{/if}
+				{#if copyright}<p><ContentView value={copyright} /></p>{/if}
 				{#if actions}<div class="flex items-center gap-2">{@render actions()}</div>{/if}
 			</div>
 		{/if}

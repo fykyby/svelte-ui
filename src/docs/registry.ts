@@ -94,7 +94,12 @@ export const parts: DocPart[] = [
 					entry(
 						'theme-toggle',
 						'Theme toggle',
-						'Switches light and dark with a smooth color fade. Takes the same variant and size props as Button.'
+						'Switches light and dark with a cross-fade of the page. Takes the same variant and size props as Button.'
+					),
+					entry(
+						'icon-swap',
+						'Icon swap',
+						'Two icons in one spot that turn into each other, for a button whose icon changes: menu and close, copy and copied. Theme toggle and Header use it.'
 					)
 				]
 			},
@@ -210,6 +215,11 @@ export const parts: DocPart[] = [
 						'Menu bar',
 						'A row of menus, like File, Edit and View. Uses Dropdown menu items.'
 					),
+					entry(
+						'popover',
+						'Popover',
+						'A panel that opens from a button, for a short form, details or settings. Add Header, Title and Description for a heading.'
+					),
 					entry('tooltip', 'Tooltip', 'A short hint on hover or focus.')
 				]
 			},
@@ -218,6 +228,16 @@ export const parts: DocPart[] = [
 				title: 'Feedback',
 				entries: [
 					entry('alert', 'Alert', 'An inline message that needs attention.'),
+					entry(
+						'banner',
+						'Banner',
+						'An announcement or notice across the page, as a bar docked to the top or a floating panel. Place a floating one yourself, e.g. fixed at the bottom of the window.',
+						true,
+						[
+							['banner', 'Bar'],
+							['banner-floating', 'Floating']
+						]
+					),
 					entry('toast', 'Toast', 'Brief notifications that stack in the corner.'),
 					entry('progress', 'Progress', 'How far along a task is.'),
 					entry('skeleton', 'Skeleton', 'A shimmering placeholder while content loads.')
@@ -264,15 +284,94 @@ export const parts: DocPart[] = [
 						]
 					),
 					entry(
-						'feature-grid',
-						'Feature grid',
-						'Icon + title + description cards in 2–4 columns.',
+						'features',
+						'Features',
+						'Features with an icon, title and description. Pick a layout, then add card to put each feature on a glass card, and icon="inline" to move icons beside the titles.',
+						true,
+						[
+							['features', 'Grid'],
+							['features-media', 'Media'],
+							['features-side', 'Side']
+						]
+					),
+					entry(
+						'stats',
+						'Stats',
+						'Key figures with short labels, in a row or beside media. Add card to put each one on a glass card.',
+						true,
+						[
+							['stats', 'Default'],
+							['stats-split', 'Split']
+						]
+					),
+					entry(
+						'testimonials',
+						'Testimonials',
+						'Quotes from customers with their name, role and photo, and an optional star rating. Add card to put each one on a glass card.',
+						true,
+						[
+							['testimonials', 'Grid'],
+							['testimonials-single', 'Single']
+						]
+					),
+					entry(
+						'pricing',
+						'Pricing',
+						'Plans side by side, each with a price, features and a button. The featured plan gets the primary button and a badge, not a bigger card.',
 						true
 					),
-					entry('cta', 'CTA', 'A centered call to action, on its own or in a glass panel.', true, [
-						['cta', 'Default'],
-						['cta-card', 'Card']
-					]),
+					entry(
+						'posts',
+						'Posts',
+						'Linked posts: articles, case studies, job openings or releases. The whole post is clickable. Add card to put each one on a glass card.',
+						true,
+						[
+							['posts', 'Grid'],
+							['posts-cover', 'Cover'],
+							['posts-list', 'List']
+						]
+					),
+					entry(
+						'article',
+						'Article',
+						'Long-form text with an optional header, actions and media. Write the body as plain HTML; Prose styles it. Add reverse to put the media on the left in Split.',
+						true,
+						[
+							['article', 'Default'],
+							['article-split', 'Split'],
+							['article-columns', 'Columns']
+						]
+					),
+					entry(
+						'faq',
+						'FAQ',
+						'Questions and answers in an accordion. Add expanded to show every answer at once, for a few short ones.',
+						true,
+						[
+							['faq', 'Default'],
+							['faq-split', 'Split']
+						]
+					),
+					entry(
+						'cta',
+						'CTA',
+						'A call to action, centered or beside media. Add card to put it in a glass panel.',
+						true,
+						[
+							['cta', 'Default'],
+							['cta-split', 'Split']
+						]
+					),
+					entry(
+						'newsletter',
+						'Newsletter',
+						'An email sign-up, centered or beside its text. Add card to put it in a glass panel.',
+						true,
+						[
+							['newsletter', 'Default'],
+							['newsletter-split', 'Split']
+						]
+					),
 					entry(
 						'footer',
 						'Footer',
