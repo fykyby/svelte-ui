@@ -169,34 +169,66 @@
 		</div>
 	</div>
 
-	<div id="typography" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Typography</Heading.Root>
+	<div id="motion" class="scroll-mt-24">
+		<Heading.Root level={3} class="mb-1 px-2">Motion</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
-			San Francisco on Apple devices, Inter everywhere else. Each named style sets size, line height
-			and letter spacing (and weight for headings), so one class is enough: <Code.Root>
-				text-title-2
-			</Code.Root>. Letter spacing tightens as text gets bigger. Headings balance their lines and
-			paragraphs avoid a lone last word.
+			Two curves cover everything. Entrances take 300–500ms, exits 150–200ms. Motion is turned off
+			for <Code.Root>prefers-reduced-motion</Code.Root>.
 		</Text.Root>
-		<div class="divide-y overflow-hidden rounded-card glass">
-			{#each type as [cls, label, sample, use], i (cls)}
-				<div class="grid gap-x-6 gap-y-2 px-6 py-5 md:grid-cols-[10rem_1fr_9rem] md:items-center">
-					<div class="flex flex-col gap-0.5">
-						<Text.Root as="span" size="subhead" class="font-medium">{label}</Text.Root>
-						<Text.Root as="span" size="caption" muted class="font-mono">.{cls}</Text.Root>
+		<div class="grid gap-5 rounded-card glass p-(--card-padding)">
+			{#each easings as [ease, use] (ease)}
+				<div class="grid gap-2">
+					<div class="flex items-baseline justify-between gap-4">
+						<Text.Root as="span" size="subhead" class="font-mono">{ease}</Text.Root>
+						<Text.Root as="span" size="subhead" muted>{use}</Text.Root>
 					</div>
-					<div class="flex min-w-0 flex-col gap-1">
-						<span bind:this={samples[i]} class="{cls} break-words">{sample}</span>
-						<Text.Root as="span" size="footnote" muted>{use}</Text.Root>
+					<div class="relative h-10 rounded-control bg-fill">
+						<div
+							class="absolute top-1 left-1 size-8 rounded-control bg-primary shadow-sm transition-[left] duration-700 {ease}"
+							style="left: {moved ? 'calc(100% - 2.25rem)' : '0.25rem'}"
+						></div>
 					</div>
-					<dl
-						class="grid grid-cols-[auto_1fr] gap-x-3 font-mono text-caption text-muted-foreground tabular-nums"
-					>
-						{#each ['Size', 'Line', 'Track', 'Weight'] as name, j (name)}
-							<dt>{name}</dt>
-							<dd class="text-foreground">{specs[i]?.[j] ?? '–'}</dd>
-						{/each}
-					</dl>
+				</div>
+			{/each}
+			<Button.Root variant="secondary" class="justify-self-start" onclick={() => (moved = !moved)}>
+				Play
+			</Button.Root>
+		</div>
+	</div>
+
+	<div id="radius" class="scroll-mt-24">
+		<Heading.Root level={3} class="mb-1 px-2">Radius</Heading.Root>
+		<Text.Root muted class="mb-6 px-2">
+			Semantic radii derived from one <Code.Root>--radius</Code.Root>
+			token. Nested surfaces follow <em>inner = outer − padding</em>, and rows inside a container
+			(menu items, sidebar rows, tabs) are pills.
+		</Text.Root>
+		<!-- Smallest to largest, in an even grid so no tile ends up alone on a row. -->
+		<div class="grid grid-cols-3 justify-items-center gap-6 sm:grid-cols-5">
+			{#each radii as [r, use] (r)}
+				<div class="flex flex-col items-center gap-2">
+					<div class="size-20 glass {r}"></div>
+					<Text.Root as="span" size="caption" class="font-mono">{r}</Text.Root>
+					<Text.Root as="span" size="caption" muted>{use}</Text.Root>
+				</div>
+			{/each}
+		</div>
+	</div>
+
+	<div id="shadows" class="scroll-mt-24">
+		<Heading.Root level={3} class="mb-1 px-2">Shadows</Heading.Root>
+		<Text.Root muted class="mb-6 px-2">
+			One elevation scale. Each step pairs a tight contact shadow with a soft ambient one, and both
+			get stronger in dark mode. Filled and outline buttons use <Code.Root>raised</Code.Root>: a
+			light top edge, a hairline outline and <Code.Root>shadow-xs</Code.Root>, the same depth as an
+			input.
+		</Text.Root>
+		<div class="flex flex-wrap gap-8">
+			{#each elevations as [cls, use] (cls)}
+				<div class="flex flex-col items-center gap-2">
+					<div class="size-20 rounded-card bg-background {cls}"></div>
+					<Text.Root as="span" size="caption" class="font-mono">{cls}</Text.Root>
+					<Text.Root as="span" size="caption" muted class="max-w-28 text-center">{use}</Text.Root>
 				</div>
 			{/each}
 		</div>
@@ -262,68 +294,36 @@
 		</div>
 	</div>
 
-	<div id="radius" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Radius</Heading.Root>
+	<div id="typography" class="scroll-mt-24">
+		<Heading.Root level={3} class="mb-1 px-2">Typography</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
-			Semantic radii derived from one <Code.Root>--radius</Code.Root>
-			token. Nested surfaces follow <em>inner = outer − padding</em>, and rows inside a container
-			(menu items, sidebar rows, tabs) are pills.
+			San Francisco on Apple devices, Inter everywhere else. Each named style sets size, line height
+			and letter spacing (and weight for headings), so one class is enough: <Code.Root>
+				text-title-2
+			</Code.Root>. Letter spacing tightens as text gets bigger. Headings balance their lines and
+			paragraphs avoid a lone last word.
 		</Text.Root>
-		<!-- Smallest to largest, in an even grid so no tile ends up alone on a row. -->
-		<div class="grid grid-cols-3 justify-items-center gap-6 sm:grid-cols-5">
-			{#each radii as [r, use] (r)}
-				<div class="flex flex-col items-center gap-2">
-					<div class="size-20 glass {r}"></div>
-					<Text.Root as="span" size="caption" class="font-mono">{r}</Text.Root>
-					<Text.Root as="span" size="caption" muted>{use}</Text.Root>
-				</div>
-			{/each}
-		</div>
-	</div>
-
-	<div id="shadows" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Shadows</Heading.Root>
-		<Text.Root muted class="mb-6 px-2">
-			One elevation scale. Each step pairs a tight contact shadow with a soft ambient one, and both
-			get stronger in dark mode. Filled and outline buttons use <Code.Root>raised</Code.Root>: a
-			light top edge, a hairline outline and <Code.Root>shadow-xs</Code.Root>, the same depth as an
-			input.
-		</Text.Root>
-		<div class="flex flex-wrap gap-8">
-			{#each elevations as [cls, use] (cls)}
-				<div class="flex flex-col items-center gap-2">
-					<div class="size-20 rounded-card bg-background {cls}"></div>
-					<Text.Root as="span" size="caption" class="font-mono">{cls}</Text.Root>
-					<Text.Root as="span" size="caption" muted class="max-w-28 text-center">{use}</Text.Root>
-				</div>
-			{/each}
-		</div>
-	</div>
-
-	<div id="motion" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Motion</Heading.Root>
-		<Text.Root muted class="mb-6 px-2">
-			Two curves cover everything. Entrances take 300–500ms, exits 150–200ms. Motion is turned off
-			for <Code.Root>prefers-reduced-motion</Code.Root>.
-		</Text.Root>
-		<div class="grid gap-5 rounded-card glass p-(--card-padding)">
-			{#each easings as [ease, use] (ease)}
-				<div class="grid gap-2">
-					<div class="flex items-baseline justify-between gap-4">
-						<Text.Root as="span" size="subhead" class="font-mono">{ease}</Text.Root>
-						<Text.Root as="span" size="subhead" muted>{use}</Text.Root>
+		<div class="divide-y overflow-hidden rounded-card glass">
+			{#each type as [cls, label, sample, use], i (cls)}
+				<div class="grid gap-x-6 gap-y-2 px-6 py-5 md:grid-cols-[10rem_1fr_9rem] md:items-center">
+					<div class="flex flex-col gap-0.5">
+						<Text.Root as="span" size="subhead" class="font-medium">{label}</Text.Root>
+						<Text.Root as="span" size="caption" muted class="font-mono">.{cls}</Text.Root>
 					</div>
-					<div class="relative h-10 rounded-control bg-fill">
-						<div
-							class="absolute top-1 left-1 size-8 rounded-control bg-primary shadow-sm transition-[left] duration-700 {ease}"
-							style="left: {moved ? 'calc(100% - 2.25rem)' : '0.25rem'}"
-						></div>
+					<div class="flex min-w-0 flex-col gap-1">
+						<span bind:this={samples[i]} class="{cls} break-words">{sample}</span>
+						<Text.Root as="span" size="footnote" muted>{use}</Text.Root>
 					</div>
+					<dl
+						class="grid grid-cols-[auto_1fr] gap-x-3 font-mono text-caption text-muted-foreground tabular-nums"
+					>
+						{#each ['Size', 'Line', 'Track', 'Weight'] as name, j (name)}
+							<dt>{name}</dt>
+							<dd class="text-foreground">{specs[i]?.[j] ?? '–'}</dd>
+						{/each}
+					</dl>
 				</div>
 			{/each}
-			<Button.Root variant="secondary" class="justify-self-start" onclick={() => (moved = !moved)}>
-				Play
-			</Button.Root>
 		</div>
 	</div>
 </div>

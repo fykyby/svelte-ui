@@ -24,7 +24,7 @@
 		<li>Update the package.</li>
 		<li>Replace <code>text-sm</code> with <code>text-subhead</code> where you like.</li>
 	</ol>
-	<pre><code>npm i svelte-ui@latest</code></pre>
+	<pre><code>npm i @fykyby/svelte-ui@latest</code></pre>
 	<table>
 		<thead><tr><th>Style</th><th>Size</th><th>Use</th></tr></thead>
 		<tbody>

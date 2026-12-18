@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	export type TrendSeries = {
+	export type ChartSeries = {
 		/** Key in each data row holding the value. */
 		key: string;
 		label: string;
@@ -12,7 +12,9 @@
 	import { scaleBand, scaleUtc } from 'd3-scale';
 	import { curveNatural } from 'd3-shape';
 	import { AreaChart, BarChart, LineChart } from 'layerchart';
-	import * as Chart from '#lib/components/chart/index.js';
+	import ChartContainer from './chart-container.svelte';
+	import ChartTooltip from './chart-tooltip.svelte';
+	import type { ChartConfig } from './chart-utils.js';
 	import { cn } from '#lib/utils.js';
 
 	type Props = {
@@ -20,7 +22,7 @@
 		data: Record<string, unknown>[];
 		/** Key for the x axis. Dates use a time scale (area/line); strings use a band scale (bar). */
 		x: string;
-		series: TrendSeries[];
+		series: ChartSeries[];
 		/** Stack multiple series (area and bar only). */
 		stacked?: boolean;
 		/** Format x-axis tick labels. */
@@ -49,7 +51,7 @@
 	const config = $derived(
 		Object.fromEntries(
 			resolved.map((s) => [s.key, { label: s.label, color: s.color }])
-		) satisfies Chart.ChartConfig
+		) satisfies ChartConfig
 	);
 	const isTime = $derived(data[0]?.[x] instanceof Date);
 	const seriesLayout = $derived(stacked ? 'stack' : 'overlap');
@@ -64,7 +66,7 @@
 	}
 </script>
 
-<Chart.Container {config} class={cn('aspect-auto h-64 w-full', className)}>
+<ChartContainer {config} class={cn('aspect-auto h-64 w-full', className)}>
 	{#if type === 'bar'}
 		<BarChart
 			{data}
@@ -81,7 +83,7 @@
 			}}
 		>
 			{#snippet tooltip()}
-				<Chart.Tooltip labelFormatter={tooltipLabel} />
+				<ChartTooltip labelFormatter={tooltipLabel} />
 			{/snippet}
 		</BarChart>
 	{:else if type === 'line'}
@@ -98,7 +100,7 @@
 			}}
 		>
 			{#snippet tooltip()}
-				<Chart.Tooltip indicator="line" labelFormatter={tooltipLabel} />
+				<ChartTooltip indicator="line" labelFormatter={tooltipLabel} />
 			{/snippet}
 		</LineChart>
 	{:else}
@@ -116,8 +118,8 @@
 			}}
 		>
 			{#snippet tooltip()}
-				<Chart.Tooltip indicator="line" labelFormatter={tooltipLabel} />
+				<ChartTooltip indicator="line" labelFormatter={tooltipLabel} />
 			{/snippet}
 		</AreaChart>
 	{/if}
-</Chart.Container>
+</ChartContainer>

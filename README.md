@@ -10,18 +10,27 @@ The kit needs Svelte 5 and Tailwind CSS v4. Import the theme in your app's CSS:
 
 ```css
 @import 'tailwindcss';
-@import 'svelte-ui/theme.css';
+@import '@fykyby/svelte-ui/theme.css';
 ```
 
 Then use the components:
 
 ```svelte
 <script>
-	import { Button } from 'svelte-ui';
+	import { Button } from '@fykyby/svelte-ui';
 </script>
 
 <Button.Root>Save</Button.Root>
 ```
+
+## Guides
+
+Two guides ship with the package, for people and AI agents building with it:
+
+- [`DESIGN.md`](src/lib/DESIGN.md): the design rules (tokens, spacing, radius, surfaces, layout) that keep your own UI consistent with the kit.
+- `USAGE.md`: setup, how the components and sections take their props, and an index of everything with a working example for each. It's generated when the package is built.
+
+In an app, find them in `node_modules/@fykyby/svelte-ui/dist/`.
 
 ## Development
 

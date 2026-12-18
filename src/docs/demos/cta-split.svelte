@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Button, CodeBlock, Cta } from '#lib';
 
-	const setup = `npm install svelte-ui
+	const setup = `npm install @fykyby/svelte-ui
 
 # src/app.css
 @import 'tailwindcss';
-@import 'svelte-ui/theme.css';`;
+@import '@fykyby/svelte-ui/theme.css';`;
 </script>
 
 <Cta.Root

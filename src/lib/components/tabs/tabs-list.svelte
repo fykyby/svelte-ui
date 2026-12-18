@@ -17,6 +17,8 @@
 	let rect = $state<Rect | null>(null);
 	// Only animate after the first measurement, so the indicator doesn't slide in on page load.
 	let animate = $state(false);
+	// The tabs are wider than the room the list has, so the row scrolls (see variants.ts).
+	let overflowing = $state(false);
 
 	function findActive(list: HTMLElement) {
 		for (const el of list.querySelectorAll<HTMLElement>(
@@ -32,6 +34,15 @@
 		if (!list) return;
 
 		const measure = () => {
+			// Measured from the tabs, not scrollWidth, which also counts the indicator mid-slide.
+			let end = 0;
+			for (const el of list.querySelectorAll<HTMLElement>('[data-slot="tabs-trigger"]')) {
+				if (el.closest('[data-slot="tabs-list"]') === list) {
+					end = Math.max(end, el.offsetLeft + el.offsetWidth);
+				}
+			}
+			overflowing = end + parseFloat(getComputedStyle(list).paddingRight) > list.clientWidth + 1;
+
 			const active = findActive(list);
 			rect = active
 				? {
@@ -77,6 +88,7 @@
 	data-slot="tabs-list"
 	data-variant={variant}
 	data-ready={rect ? '' : undefined}
+	data-overflowing={overflowing ? '' : undefined}
 	class={cn(tabsListVariants({ variant }), className)}
 	{...restProps}
 >
@@ -87,7 +99,12 @@
 			class={cn(
 				'pointer-events-none absolute top-0 left-0 -z-10 rounded-control',
 				variant === 'line' ? 'bg-foreground' : tabsPillClass,
-				animate && 'transition-[translate,width,height] duration-500 ease-spring'
+				// In a scrolling row the spring's overshoot would be clipped at the edge, so glide instead.
+				animate &&
+					cn(
+						'transition-[translate,width,height] duration-500',
+						overflowing ? 'ease-glass' : 'ease-spring'
+					)
 			)}
 			style={indicatorStyle}
 		></span>

@@ -21,11 +21,17 @@
 	let windowWidth = $state(0);
 	let glide = $state(false);
 	let panelWidth = $state(0);
+	let panelHeight = $state(0);
 	// From the trigger's bottom to the root's: 0 on its own, more when the root is taller than its
 	// triggers (in Header, it fills the bar, so the panel opens below the bar).
 	let offset = $state(0);
-	// Where the panel starts, from the open trigger's left edge: the hover bridge lines up with it.
+	// The hover bridge under the open trigger covers the gap and the whole panel where it's heading,
+	// from the trigger's left edge. Moving between menus, the panel takes 500ms to glide there; the
+	// bridge is there at once, so a pointer that heads down early still has something to stay on.
+	// The panel sits above it, so once the panel arrives, its links get the hover and clicks.
 	let bridgeLeft = $state(0);
+	let bridgeWidth = $state(0);
+	let bridgeHeight = $state(0);
 	let previous = '';
 
 	// The panel mounts at 0×0 and gets its size a frame later. If its open animation starts at 0×0,
@@ -48,6 +54,7 @@
 		const open = value;
 		void windowWidth;
 		const measured = panelWidth;
+		const measuredHeight = panelHeight;
 		const trigger = open
 			? ref?.querySelector<HTMLElement>(
 					`[data-slot="navigation-menu-trigger"][data-value="${CSS.escape(open)}"]`
@@ -61,6 +68,10 @@
 				parseFloat(
 					viewport?.style.getPropertyValue('--bits-navigation-menu-viewport-width') ?? ''
 				) || measured;
+			const height =
+				parseFloat(
+					viewport?.style.getPropertyValue('--bits-navigation-menu-viewport-height') ?? ''
+				) || measuredHeight;
 			const room = document.documentElement.clientWidth;
 			const centered = t.left + t.width / 2 - width / 2;
 			const onScreen = Math.max(
@@ -69,6 +80,8 @@
 			);
 			left = onScreen - r.left;
 			bridgeLeft = onScreen - t.left;
+			bridgeWidth = width;
+			bridgeHeight = height;
 			offset = r.bottom - t.bottom;
 		}
 		// Glide only when moving between menus, not when the first size comes in.
@@ -89,7 +102,7 @@
 	data-slot="navigation-menu"
 	aria-label={ariaLabel}
 	class={cn('relative z-10 flex max-w-max items-center', className)}
-	style="--navigation-menu-panel-width: {panelWidth}px; --navigation-menu-offset: {offset}px; --navigation-menu-bridge-left: {bridgeLeft}px"
+	style="--navigation-menu-offset: {offset}px; --navigation-menu-bridge-left: {bridgeLeft}px; --navigation-menu-bridge-width: {bridgeWidth}px; --navigation-menu-bridge-height: {bridgeHeight}px"
 	{...restProps}
 >
 	{@render children?.()}
@@ -102,6 +115,7 @@
 		)}
 		style:left="{left}px"
 		bind:clientWidth={panelWidth}
+		bind:clientHeight={panelHeight}
 	>
 		<NavigationMenuPrimitive.Viewport
 			bind:ref={viewport}

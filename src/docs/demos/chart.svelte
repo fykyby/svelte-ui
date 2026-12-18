@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Card, TrendChart } from '#lib';
+	import { Card, Chart } from '#lib';
 
 	const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 	const visitors = months.map((m, i) => ({
@@ -23,7 +23,7 @@
 			<Card.Description>Stacked area, last 6 months</Card.Description>
 		</Card.Header>
 		<Card.Content>
-			<TrendChart.Root
+			<Chart.Root
 				type="area"
 				data={visitors}
 				x="date"
@@ -40,7 +40,7 @@
 			<Card.Description>Bar chart, $k per month</Card.Description>
 		</Card.Header>
 		<Card.Content>
-			<TrendChart.Root
+			<Chart.Root
 				type="bar"
 				data={revenue}
 				x="month"

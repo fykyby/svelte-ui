@@ -2,7 +2,7 @@
 	import { Button, Input, Popover, toast } from '#lib';
 	import Share2Icon from '@lucide/svelte/icons/share-2';
 
-	const url = 'https://svelte-ui.dev/docs/popover';
+	const url = 'https://example.com/docs/popover';
 	let open = $state(false);
 
 	async function copy() {

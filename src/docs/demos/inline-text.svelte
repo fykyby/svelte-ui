@@ -4,7 +4,7 @@
 
 <div class="grid w-full max-w-xl gap-4">
 	<Text.Root>
-		Install with <Code.Root>npm i svelte-ui</Code.Root>, then import <Code.Root>
+		Install with <Code.Root>npm i @fykyby/svelte-ui</Code.Root>, then import <Code.Root>
 			theme.css
 		</Code.Root>
 		after Tailwind.

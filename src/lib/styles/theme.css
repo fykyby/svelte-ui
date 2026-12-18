@@ -1,7 +1,7 @@
 /*
  * svelte-ui theme: "glass" design language.
  *
- * Consumers: `@import "tailwindcss"; @import "svelte-ui/theme.css";`
+ * Consumers: `@import "tailwindcss"; @import "@fykyby/svelte-ui/theme.css";`
  *
  * Everything visual is driven from the tokens below, so components stay consistent:
  *   - Color     semantic colors + translucent "fill" colors
@@ -15,8 +15,10 @@
 @import 'shadcn-svelte/tailwind.css';
 @import '@fontsource-variable/inter';
 
-/* Let Tailwind scan this library's components for class names. */
+/* Let Tailwind scan this library's components for class names. The usage guide's examples
+   (dist/examples) are only for reading, so apps don't get CSS for them. */
 @source '../';
+@source not '../examples';
 
 /* Matches the .dark element itself too, so a `dark` section inverts its own colors. */
 @custom-variant dark (&:where(.dark, .dark *));

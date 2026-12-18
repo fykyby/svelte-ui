@@ -1,7 +1,7 @@
 // svelte-ui public API.
 // Components are exported as namespaces, e.g. `<Card.Root>`, `<Button.Root>`.
-// Theme: `@import 'svelte-ui/theme.css';` after `@import 'tailwindcss';`.
-// Grouped like the docs: components by what they do, then full-width page sections.
+// Theme: `@import '@fykyby/svelte-ui/theme.css';` after `@import 'tailwindcss';`.
+// Components grouped by what they do, then full-width page sections. (The docs list them A–Z.)
 
 export { cn, textStyles, type Content, type HeadingLevel, type TextStyle } from './utils.js';
 export { toggleTheme, setTheme } from './theme-mode.js';
@@ -70,8 +70,7 @@ export * as DataTable from './components/data-table/index.js';
 export type { ColumnDef } from '@tanstack/table-core';
 export * as StatCard from './components/stat-card/index.js';
 export * as Chart from './components/chart/index.js';
-export * as TrendChart from './components/trend-chart/index.js';
-export type { TrendSeries } from './components/trend-chart/index.js';
+export type { ChartSeries } from './components/chart/index.js';
 
 // ── Sections (full-width page sections) ──────────────────────────────────────
 export * as Section from './sections/section/index.js';

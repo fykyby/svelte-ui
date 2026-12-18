@@ -8,7 +8,7 @@
 
 	async function copy() {
 		try {
-			await navigator.clipboard.writeText('npm install svelte-ui');
+			await navigator.clipboard.writeText('npm install @fykyby/svelte-ui');
 		} catch {
 			toast.error("Couldn't copy");
 			return;

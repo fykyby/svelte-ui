@@ -4,10 +4,12 @@
 	import BlocksIcon from '@lucide/svelte/icons/blocks';
 	import PanelsTopLeftIcon from '@lucide/svelte/icons/panels-top-left';
 	import { entryCount, parts } from '../docs/registry.js';
+	// The header shows the package's version, so it changes with each release.
+	import { version } from '../../package.json';
 	import Foundations from '../docs/foundations.svelte';
 	import ComponentPreview from '../docs/component-preview.svelte';
 
-	// Only the three sections get icons, so they stand apart from categories and links.
+	// Only the three sections get icons, so they stand apart from the links.
 	const partIcons = {
 		foundations: PaletteIcon,
 		components: BlocksIcon,
@@ -17,14 +19,14 @@
 	const foundations = [
 		{ slug: 'colors', title: 'Color' },
 		{ slug: 'glass', title: 'Glass' },
-		{ slug: 'typography', title: 'Typography' },
-		{ slug: 'spacing', title: 'Spacing' },
+		{ slug: 'motion', title: 'Motion' },
 		{ slug: 'radius', title: 'Radius' },
 		{ slug: 'shadows', title: 'Shadows' },
-		{ slug: 'motion', title: 'Motion' }
+		{ slug: 'spacing', title: 'Spacing' },
+		{ slug: 'typography', title: 'Typography' }
 	];
 
-	// Sidebar search. Foundations is shaped like a part (one untitled category), so every section
+	// Sidebar search. Foundations is shaped like a part (one untitled group), so every section
 	// renders the same way.
 	let query = $state('');
 	const sections = $derived.by(() => {
@@ -101,7 +103,7 @@
 		<Sidebar.Trigger />
 		<Header.Brand href="#top">
 			svelte-ui
-			<Badge.Root variant="secondary">v0.0.1</Badge.Root>
+			<Badge.Root variant="secondary">v{version}</Badge.Root>
 		</Header.Brand>
 		<Header.Actions>
 			<ThemeToggle.Root />
@@ -118,8 +120,8 @@
 			<Sidebar.Header>
 				<Sidebar.Input bind:value={query} placeholder="Search docs" />
 			</Sidebar.Header>
-			<!-- Foundations, Components and Sections fold; the categories inside them don't. While
-			     searching, nothing folds: every match shows. -->
+			<!-- Foundations, Components and Sections fold, each listed A–Z. While searching, nothing
+			     folds: every match shows. -->
 			<Sidebar.Content>
 				{#each sections as section (section.id)}
 					{@const Icon = partIcons[section.id as keyof typeof partIcons]}
@@ -158,7 +160,7 @@
 		>
 			<!-- Vertical rhythm: 96px + a separator between top-level sections (and 96px above the first
 			     and below the last), 48px from a section's
-			     (or category's) heading to its content, 80px between blocks inside a section. -->
+			     heading to its content, 80px between blocks inside a section. -->
 			<!-- Text on the page is inset 8px (px-2) from the content edges, where cards sit: text lines
 			     up with the header bar's contents, surfaces with its edges. -->
 			<div class="max-w-2xl px-2">

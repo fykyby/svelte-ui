@@ -35,7 +35,7 @@ function demo(slug: string) {
 	return {
 		demo: components[path],
 		// Show consumer-facing imports in the code panel.
-		code: (sources[path] ?? '').replaceAll("'#lib'", "'svelte-ui'").trim()
+		code: (sources[path] ?? '').replaceAll("'#lib'", "'@fykyby/svelte-ui'").trim()
 	};
 }
 
@@ -64,60 +64,58 @@ export const parts: DocPart[] = [
 	{
 		id: 'components',
 		title: 'Components',
-		description:
-			'Reusable pieces for apps and websites alike, grouped by what they do. Built on shadcn-svelte and Bits UI.',
+		description: 'Reusable pieces for apps and websites alike, built on shadcn-svelte and Bits UI.',
 		groups: [
 			{
-				id: 'typography-components',
-				title: 'Typography',
+				id: 'components-all',
 				entries: [
-					entry('heading', 'Heading', 'A heading whose level and look are set separately.'),
-					entry('text', 'Text', 'Paragraphs and smaller text in the named styles.'),
-					entry('inline-text', 'Code, Kbd & Link', 'Inline code, keyboard keys and links.'),
-					entry('prose', 'Prose', 'Styles plain HTML such as rendered Markdown, posts and docs.'),
+					entry('accordion', 'Accordion', 'Collapsible sections, great for FAQs.'),
+					entry('alert', 'Alert', 'An inline message that needs attention.'),
+					entry('avatar', 'Avatar', 'A user image or initials, in three sizes and as a group.'),
+					entry('badge', 'Badge', 'Small status labels.'),
 					entry(
-						'code-block',
-						'Code block',
-						'Code or text in a dark panel with a copy button. An optional title shows a file name.'
-					)
-				]
-			},
-			{
-				id: 'actions',
-				title: 'Actions',
-				entries: [
+						'banner',
+						'Banner',
+						'An announcement or notice across the page, as a bar docked to the top or a floating panel. Place a floating one yourself, e.g. fixed at the bottom of the window.',
+						true,
+						[
+							['banner', 'Bar'],
+							['banner-floating', 'Floating']
+						]
+					),
+					entry(
+						'breadcrumb',
+						'Breadcrumb',
+						'Where the current page sits, with links to each step up.'
+					),
 					entry(
 						'button',
 						'Button',
 						'Variants for every level of emphasis, plus sizes and icon buttons.'
 					),
+					entry('card', 'Card', 'A container with header, content and footer slots.'),
 					entry(
-						'theme-toggle',
-						'Theme toggle',
-						'Switches light and dark with a cross-fade of the page. Takes the same variant and size props as Button.'
+						'chart',
+						'Chart',
+						'Area, line and bar charts in the theme chart colors. Container and Tooltip style your own LayerChart charts the same way.'
 					),
+					entry('checkbox', 'Checkbox', 'Toggle an option on or off in a form.'),
 					entry(
-						'icon-swap',
-						'Icon swap',
-						'Two icons in one spot that turn into each other, for a button whose icon changes: menu and close, copy and copied. Theme toggle and Header use it.'
-					)
-				]
-			},
-			{
-				id: 'forms',
-				title: 'Forms',
-				entries: [
-					entry(
-						'input',
-						'Input',
-						'Single-line text field, with label, disabled and invalid states.'
+						'code-block',
+						'Code block',
+						'Code or text in a dark panel with a copy button. An optional title shows a file name.'
 					),
-					entry('textarea', 'Textarea', 'Multi-line text field.'),
-					entry('select', 'Select', 'Pick one option from a list.'),
+					entry('inline-text', 'Code, Kbd & Link', 'Inline code, keyboard keys and links.'),
+					entry('collapsible', 'Collapsible', 'One section that shows and hides with any trigger.'),
 					entry(
 						'combobox',
 						'Combobox',
 						'Pick from a list by typing to narrow it. You filter the items from what is typed.'
+					),
+					entry(
+						'data-table',
+						'Data table',
+						'Search, sorting and pagination on TanStack Table. Columns can render any component.'
 					),
 					entry(
 						'date-input',
@@ -129,44 +127,16 @@ export const parts: DocPart[] = [
 							['date-input-range', 'Range']
 						]
 					),
+					entry('dialog', 'Dialog', 'A modal window for focused tasks.'),
 					entry(
-						'otp-input',
-						'OTP input',
-						'A one-time code in separate boxes. Pasting and autofill work like any input.'
+						'dropdown-menu',
+						'Dropdown menu',
+						'A menu of actions, with shortcuts and checkable items.'
 					),
-					entry('checkbox', 'Checkbox', 'Toggle an option on or off in a form.'),
-					entry('switch', 'Switch', 'An instant on/off setting, in two sizes.'),
 					entry(
 						'field',
 						'Field',
 						'Label, hint and error messages for any control. Errors mark the control invalid.'
-					)
-				]
-			},
-			{
-				id: 'layout',
-				title: 'Layout',
-				entries: [
-					entry('card', 'Card', 'A container with header, content and footer slots.'),
-					entry('tabs', 'Tabs', 'Switch between related views.'),
-					entry('accordion', 'Accordion', 'Collapsible sections, great for FAQs.'),
-					entry('collapsible', 'Collapsible', 'One section that shows and hides with any trigger.')
-				]
-			},
-			{
-				id: 'navigation',
-				title: 'Navigation',
-				entries: [
-					entry(
-						'sidebar',
-						'Sidebar',
-						'App navigation that collapses to icons on desktop and slides in on mobile. Left or right side. Groups and rows can fold, MenuSub nests rows, MenuSkeleton stands in while items load, and Input adds a search field.',
-						true,
-						[
-							['sidebar', 'Floating'],
-							['sidebar-docked', 'Docked'],
-							['sidebar-right', 'Right']
-						]
 					),
 					entry(
 						'header',
@@ -178,37 +148,16 @@ export const parts: DocPart[] = [
 							['header-docked', 'Docked']
 						]
 					),
+					entry('heading', 'Heading', 'A heading whose level and look are set separately.'),
 					entry(
-						'navigation-menu',
-						'Navigation menu',
-						'Site links with menus that open in one shared panel. It resizes as you move between menus. In a site header, use Header.NavMenu, which also works on small screens.'
+						'icon-swap',
+						'Icon swap',
+						'Two icons in one spot that turn into each other, for a button whose icon changes: menu and close, copy and copied. Theme toggle and Header use it.'
 					),
 					entry(
-						'breadcrumb',
-						'Breadcrumb',
-						'Where the current page sits, with links to each step up.'
-					),
-					entry(
-						'pagination',
-						'Pagination',
-						'Move through pages of results. Long runs of pages collapse to an ellipsis.'
-					),
-					entry(
-						'tree',
-						'Tree',
-						'A hierarchy of items that open and close, like files in folders. Fully keyboard operable.'
-					)
-				]
-			},
-			{
-				id: 'overlays',
-				title: 'Overlays',
-				entries: [
-					entry('dialog', 'Dialog', 'A modal window for focused tasks.'),
-					entry(
-						'dropdown-menu',
-						'Dropdown menu',
-						'A menu of actions, with shortcuts and checkable items.'
+						'input',
+						'Input',
+						'Single-line text field, with label, disabled and invalid states.'
 					),
 					entry(
 						'menubar',
@@ -216,50 +165,57 @@ export const parts: DocPart[] = [
 						'A row of menus, like File, Edit and View. Uses Dropdown menu items.'
 					),
 					entry(
+						'navigation-menu',
+						'Navigation menu',
+						'Site links with menus that open in one shared panel. It resizes as you move between menus. In a site header, use Header.NavMenu, which also works on small screens.'
+					),
+					entry(
+						'otp-input',
+						'OTP input',
+						'A one-time code in separate boxes. Pasting and autofill work like any input.'
+					),
+					entry(
+						'pagination',
+						'Pagination',
+						'Move through pages of results. Long runs of pages collapse to an ellipsis.'
+					),
+					entry(
 						'popover',
 						'Popover',
 						'A panel that opens from a button, for a short form, details or settings. Add Header, Title and Description for a heading.'
 					),
-					entry('tooltip', 'Tooltip', 'A short hint on hover or focus.')
-				]
-			},
-			{
-				id: 'feedback',
-				title: 'Feedback',
-				entries: [
-					entry('alert', 'Alert', 'An inline message that needs attention.'),
+					entry('progress', 'Progress', 'How far along a task is.'),
+					entry('prose', 'Prose', 'Styles plain HTML such as rendered Markdown, posts and docs.'),
+					entry('select', 'Select', 'Pick one option from a list.'),
 					entry(
-						'banner',
-						'Banner',
-						'An announcement or notice across the page, as a bar docked to the top or a floating panel. Place a floating one yourself, e.g. fixed at the bottom of the window.',
+						'sidebar',
+						'Sidebar',
+						'App navigation that collapses to icons on desktop and slides in on mobile. Left or right side. Groups and rows can fold, MenuSub nests rows, MenuSkeleton stands in while items load, and Input adds a search field.',
 						true,
 						[
-							['banner', 'Bar'],
-							['banner-floating', 'Floating']
+							['sidebar', 'Floating'],
+							['sidebar-docked', 'Docked'],
+							['sidebar-right', 'Right']
 						]
 					),
-					entry('toast', 'Toast', 'Brief notifications that stack in the corner.'),
-					entry('progress', 'Progress', 'How far along a task is.'),
-					entry('skeleton', 'Skeleton', 'A shimmering placeholder while content loads.')
-				]
-			},
-			{
-				id: 'data',
-				title: 'Data',
-				entries: [
-					entry('badge', 'Badge', 'Small status labels.'),
-					entry('avatar', 'Avatar', 'A user image or initials, in three sizes and as a group.'),
-					entry('table', 'Table', 'Plain, styled table markup for simple lists.'),
-					entry(
-						'data-table',
-						'Data table',
-						'Search, sorting and pagination on TanStack Table. Columns can render any component.'
-					),
+					entry('skeleton', 'Skeleton', 'A shimmering placeholder while content loads.'),
 					entry('stat-card', 'Stat card', 'A KPI with label, value, change and optional icon.'),
+					entry('switch', 'Switch', 'An instant on/off setting, in two sizes.'),
+					entry('table', 'Table', 'Plain, styled table markup for simple lists.'),
+					entry('tabs', 'Tabs', 'Switch between related views.'),
+					entry('text', 'Text', 'Paragraphs and smaller text in the named styles.'),
+					entry('textarea', 'Textarea', 'Multi-line text field.'),
 					entry(
-						'trend-chart',
-						'Trend chart',
-						'Area, line and bar charts using the theme chart colors (LayerChart).'
+						'theme-toggle',
+						'Theme toggle',
+						'Switches light and dark with a cross-fade of the page. Takes the same variant and size props as Button.'
+					),
+					entry('toast', 'Toast', 'Brief notifications that stack in the corner.'),
+					entry('tooltip', 'Tooltip', 'A short hint on hover or focus.'),
+					entry(
+						'tree',
+						'Tree',
+						'A hierarchy of items that open and close, like files in folders. Fully keyboard operable.'
 					)
 				]
 			}
@@ -274,13 +230,34 @@ export const parts: DocPart[] = [
 				id: 'sections-all',
 				entries: [
 					entry(
-						'hero',
-						'Hero',
-						'Eyebrow, title, description, actions and media. Every slot accepts a string or snippet.',
+						'article',
+						'Article',
+						'Long-form text with an optional header, actions and media. Write the body as plain HTML; Prose styles it. Add reverse to put the media on the left in Split.',
 						true,
 						[
-							['hero', 'Default'],
-							['hero-split', 'Split']
+							['article', 'Default'],
+							['article-split', 'Split'],
+							['article-columns', 'Columns']
+						]
+					),
+					entry(
+						'cta',
+						'CTA',
+						'A call to action, centered or beside media. Add card to put it in a glass panel.',
+						true,
+						[
+							['cta', 'Default'],
+							['cta-split', 'Split']
+						]
+					),
+					entry(
+						'faq',
+						'FAQ',
+						'Questions and answers in an accordion. Add expanded to show every answer at once, for a few short ones.',
+						true,
+						[
+							['faq', 'Default'],
+							['faq-split', 'Split']
 						]
 					),
 					entry(
@@ -293,6 +270,49 @@ export const parts: DocPart[] = [
 							['features-media', 'Media'],
 							['features-side', 'Side']
 						]
+					),
+					entry(
+						'footer',
+						'Footer',
+						'Brand, columns of links and a legal line, at the bottom of a site.',
+						true
+					),
+					entry(
+						'hero',
+						'Hero',
+						'Eyebrow, title, description, actions and media. Every slot accepts a string or snippet.',
+						true,
+						[
+							['hero', 'Default'],
+							['hero-split', 'Split']
+						]
+					),
+					entry(
+						'newsletter',
+						'Newsletter',
+						'An email sign-up, centered or beside its text. Add card to put it in a glass panel.',
+						true,
+						[
+							['newsletter', 'Default'],
+							['newsletter-split', 'Split']
+						]
+					),
+					entry(
+						'posts',
+						'Posts',
+						'Linked posts: articles, case studies, job openings or releases. The whole post is clickable. Add card to put each one on a glass card.',
+						true,
+						[
+							['posts', 'Grid'],
+							['posts-cover', 'Cover'],
+							['posts-list', 'List']
+						]
+					),
+					entry(
+						'pricing',
+						'Pricing',
+						'Plans side by side, each with a price, features and a button. The featured plan gets the primary button and a badge, not a bigger card.',
+						true
 					),
 					entry(
 						'stats',
@@ -313,70 +333,6 @@ export const parts: DocPart[] = [
 							['testimonials', 'Grid'],
 							['testimonials-single', 'Single']
 						]
-					),
-					entry(
-						'pricing',
-						'Pricing',
-						'Plans side by side, each with a price, features and a button. The featured plan gets the primary button and a badge, not a bigger card.',
-						true
-					),
-					entry(
-						'posts',
-						'Posts',
-						'Linked posts: articles, case studies, job openings or releases. The whole post is clickable. Add card to put each one on a glass card.',
-						true,
-						[
-							['posts', 'Grid'],
-							['posts-cover', 'Cover'],
-							['posts-list', 'List']
-						]
-					),
-					entry(
-						'article',
-						'Article',
-						'Long-form text with an optional header, actions and media. Write the body as plain HTML; Prose styles it. Add reverse to put the media on the left in Split.',
-						true,
-						[
-							['article', 'Default'],
-							['article-split', 'Split'],
-							['article-columns', 'Columns']
-						]
-					),
-					entry(
-						'faq',
-						'FAQ',
-						'Questions and answers in an accordion. Add expanded to show every answer at once, for a few short ones.',
-						true,
-						[
-							['faq', 'Default'],
-							['faq-split', 'Split']
-						]
-					),
-					entry(
-						'cta',
-						'CTA',
-						'A call to action, centered or beside media. Add card to put it in a glass panel.',
-						true,
-						[
-							['cta', 'Default'],
-							['cta-split', 'Split']
-						]
-					),
-					entry(
-						'newsletter',
-						'Newsletter',
-						'An email sign-up, centered or beside its text. Add card to put it in a glass panel.',
-						true,
-						[
-							['newsletter', 'Default'],
-							['newsletter-split', 'Split']
-						]
-					),
-					entry(
-						'footer',
-						'Footer',
-						'Brand, columns of links and a legal line, at the bottom of a site.',
-						true
 					)
 				]
 			}

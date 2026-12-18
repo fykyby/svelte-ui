@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Card, Stats, TrendChart, type Stat } from '#lib';
+	import { Card, Stats, Chart, type Stat } from '#lib';
 
 	const stats: Stat[] = [
 		{ value: '8,000+', label: 'Teams building with it' },
@@ -28,7 +28,7 @@
 				<Card.Description>Total, $M</Card.Description>
 			</Card.Header>
 			<Card.Content>
-				<TrendChart.Root
+				<Chart.Root
 					type="area"
 					data={payouts}
 					x="month"

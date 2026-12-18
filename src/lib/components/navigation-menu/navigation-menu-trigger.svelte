@@ -17,10 +17,10 @@
 	data-slot="navigation-menu-trigger"
 	class={cn(
 		triggerVariants(),
-		// While open, an invisible strip fills the gap down to the panel, as wide as the panel
-		// and lined up with it. Moving the pointer across the gap stays on the trigger, so the menu
-		// doesn't close on the way to its links.
-		'relative after:absolute after:top-full after:left-(--navigation-menu-bridge-left) after:hidden after:h-[calc(var(--navigation-menu-offset)+--spacing(1))] after:w-(--navigation-menu-panel-width) after:cursor-default data-[state=open]:after:block',
+		// While open, an invisible bridge fills the gap down to the panel and the panel's own area
+		// (sized in navigation-menu.svelte), with the panel's corners. The pointer stays on the
+		// trigger on its way to the links, even while the panel is still gliding into place.
+		'relative after:absolute after:top-full after:left-(--navigation-menu-bridge-left) after:hidden after:h-[calc(var(--navigation-menu-offset)+--spacing(1)+var(--navigation-menu-bridge-height))] after:w-(--navigation-menu-bridge-width) after:cursor-default after:rounded-b-panel data-[state=open]:after:block',
 		className
 	)}
 	{...restProps}
