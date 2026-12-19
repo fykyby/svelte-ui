@@ -3,6 +3,12 @@
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import UploadIcon from '@lucide/svelte/icons/upload';
+
+	let saving = $state(false);
+	function save() {
+		saving = true;
+		setTimeout(() => (saving = false), 2000);
+	}
 </script>
 
 <div class="flex flex-wrap items-center gap-3">
@@ -18,6 +24,8 @@
 	<Button.Root size="lg">Large <ArrowRightIcon data-icon="inline-end" /></Button.Root>
 	<Button.Root size="icon" variant="outline" aria-label="Add"><PlusIcon /></Button.Root>
 	<Button.Root disabled>Disabled</Button.Root>
+	<!-- loading: disabled, with a spinner in place of the label. -->
+	<Button.Root loading={saving} onclick={save}>Save changes</Button.Root>
 </div>
 <div class="mt-4 flex flex-wrap items-center gap-3">
 	<Button.Root href="#button" variant="secondary">Link styled as a button</Button.Root>

@@ -71,6 +71,11 @@ export const parts: DocPart[] = [
 				entries: [
 					entry('accordion', 'Accordion', 'Collapsible sections, great for FAQs.'),
 					entry('alert', 'Alert', 'An inline message that needs attention.'),
+					entry(
+						'alert-dialog',
+						'Alert dialog',
+						'A confirmation that needs an answer. It doesn’t close on a click outside, and focus starts on Cancel.'
+					),
 					entry('avatar', 'Avatar', 'A user image or initials, in three sizes and as a group.'),
 					entry('badge', 'Badge', 'Small status labels.'),
 					entry(
@@ -144,6 +149,11 @@ export const parts: DocPart[] = [
 						'Label, hint and error messages for any control. Errors mark the control invalid.'
 					),
 					entry(
+						'file-upload',
+						'File upload',
+						'A drop area that opens the file picker on click, with the chosen files listed under it.'
+					),
+					entry(
 						'header',
 						'Header',
 						'A glass bar with brand, links and actions. Docked or floating. NavMenu groups links into menus that open below the bar. On small screens everything moves into one panel, where menus fold open.',
@@ -191,7 +201,20 @@ export const parts: DocPart[] = [
 					),
 					entry('progress', 'Progress', 'How far along a task is.'),
 					entry('prose', 'Prose', 'Styles plain HTML such as rendered Markdown, posts and docs.'),
+					entry('radio-group', 'Radio group', 'Pick one of a few options, all visible at once.'),
 					entry('select', 'Select', 'Pick one option from a list.'),
+					entry(
+						'sheet',
+						'Sheet',
+						'A panel that slides in from an edge of the window, for filters, settings or details. Docked or floating.',
+						false,
+						[
+							['sheet', 'Right'],
+							['sheet-left', 'Left'],
+							['sheet-bottom', 'Bottom'],
+							['sheet-floating', 'Floating']
+						]
+					),
 					entry(
 						'sidebar',
 						'Sidebar',
@@ -204,6 +227,16 @@ export const parts: DocPart[] = [
 						]
 					),
 					entry('skeleton', 'Skeleton', 'A shimmering placeholder while content loads.'),
+					entry(
+						'slider',
+						'Slider',
+						'Pick a value, or a range with two thumbs, by dragging along a track.'
+					),
+					entry(
+						'spinner',
+						'Spinner',
+						'Shows something is happening when there is no layout to hold, like in a button.'
+					),
 					entry('stat-card', 'Stat card', 'A KPI with label, value, change and optional icon.'),
 					entry('switch', 'Switch', 'An instant on/off setting, in two sizes.'),
 					entry('table', 'Table', 'Plain, styled table markup for simple lists.'),
@@ -244,6 +277,12 @@ export const parts: DocPart[] = [
 							['article-split', 'Split'],
 							['article-columns', 'Columns']
 						]
+					),
+					entry(
+						'comparison-table',
+						'Comparison table',
+						'Products, plans or versions against features, with checks, dashes or short values. A column needs only a name; add a price and a button to compare plans. Features can be grouped under headings.',
+						true
 					),
 					entry(
 						'cta',
@@ -299,6 +338,12 @@ export const parts: DocPart[] = [
 						]
 					),
 					entry(
+						'logo-cloud',
+						'Logo cloud',
+						'Logos of customers or partners, usually under the hero. They are drawn in one muted color that follows the theme; turn off monochrome to keep their own colors.',
+						true
+					),
+					entry(
 						'newsletter',
 						'Newsletter',
 						'An email sign-up, centered or beside its text. Add card to put it in a glass panel.',
@@ -336,6 +381,12 @@ export const parts: DocPart[] = [
 						]
 					),
 					entry(
+						'steps',
+						'Steps',
+						'Numbered steps in a row, for how something works. Each can have an image. Add card to put each one on a glass card.',
+						true
+					),
+					entry(
 						'testimonials',
 						'Testimonials',
 						'Quotes from customers with their name, role and photo, and an optional star rating. Add card to put each one on a glass card.',
@@ -344,6 +395,12 @@ export const parts: DocPart[] = [
 							['testimonials', 'Grid'],
 							['testimonials-single', 'Single']
 						]
+					),
+					entry(
+						'timeline',
+						'Timeline',
+						'Dated entries on a line: a changelog, a history or a roadmap. Each can have a badge, like a version, and a link.',
+						true
 					)
 				]
 			}

@@ -8,6 +8,9 @@ const KEY = Symbol('svelte-ui-field');
  */
 export class FieldState {
 	readonly id: string;
+	/** On Field.Label. Controls that aren't an input (Radio group, Slider) point to it with
+	 * aria-labelledby, since a label's for only works on inputs. */
+	readonly labelId: string;
 	readonly descriptionId: string;
 	readonly errorId: string;
 	descriptions = $state(0);
@@ -16,6 +19,7 @@ export class FieldState {
 
 	constructor(id: string, invalid: () => boolean) {
 		this.id = id;
+		this.labelId = `${id}-label`;
 		this.descriptionId = `${id}-description`;
 		this.errorId = `${id}-error`;
 		this.#invalid = invalid;

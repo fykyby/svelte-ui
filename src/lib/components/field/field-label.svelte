@@ -7,4 +7,4 @@
 	const field = getField();
 </script>
 
-<Label for={field?.id} data-slot="field-label" {...restProps} />
+<Label for={field?.id} id={field?.labelId} data-slot="field-label" {...restProps} />

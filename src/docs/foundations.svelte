@@ -75,7 +75,8 @@
 			'--reading-width',
 			'688px',
 			'Width of a single centered column: section headers, Article, FAQ, a lone card, Prose'
-		]
+		],
+		['--sheet-width', '384px', 'Width of a Sheet that slides in from the left or right']
 	];
 	const radii = [
 		['rounded-check', 'Checkbox'],

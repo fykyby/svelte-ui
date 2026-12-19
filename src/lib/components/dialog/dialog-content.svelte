@@ -5,6 +5,7 @@
 	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
 	import DialogOverlay from './dialog-overlay.svelte';
 	import DialogPortal from './dialog-portal.svelte';
+	import { dialogPanel } from './variants.js';
 	import type { Snippet } from 'svelte';
 	import type { ComponentProps } from 'svelte';
 
@@ -27,10 +28,7 @@
 	<DialogPrimitive.Content
 		bind:ref
 		data-slot="dialog-content"
-		class={cn(
-			'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-(--card-padding) rounded-dialog glass-thick p-(--card-padding) text-subhead text-popover-foreground outline-none sm:max-w-md data-open:animate-in data-open:duration-500 data-open:ease-spring data-open:fade-in-0 data-open:zoom-in-90 data-open:slide-in-from-bottom-4 data-closed:animate-out data-closed:duration-200 data-closed:ease-glass data-closed:fade-out-0 data-closed:zoom-out-95',
-			className
-		)}
+		class={cn(dialogPanel, className)}
 		{...restProps}
 	>
 		{@render children?.()}

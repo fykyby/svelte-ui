@@ -29,6 +29,9 @@ export * as DateInput from './components/date-input/index.js';
 export * as OtpInput from './components/otp-input/index.js';
 export * as Checkbox from './components/checkbox/index.js';
 export * as Switch from './components/switch/index.js';
+export * as RadioGroup from './components/radio-group/index.js';
+export * as Slider from './components/slider/index.js';
+export * as FileUpload from './components/file-upload/index.js';
 export * as Label from './components/label/index.js';
 export * as Field from './components/field/index.js';
 
@@ -51,6 +54,8 @@ export * as Tree from './components/tree/index.js';
 
 // ── Components: overlays ─────────────────────────────────────────────────────
 export * as Dialog from './components/dialog/index.js';
+export * as AlertDialog from './components/alert-dialog/index.js';
+export * as Sheet from './components/sheet/index.js';
 export * as DropdownMenu from './components/dropdown-menu/index.js';
 export * as Menubar from './components/menubar/index.js';
 export * as Popover from './components/popover/index.js';
@@ -63,6 +68,7 @@ export * as Toast from './components/sonner/index.js';
 export { toast } from 'svelte-sonner';
 export * as Progress from './components/progress/index.js';
 export * as Skeleton from './components/skeleton/index.js';
+export * as Spinner from './components/spinner/index.js';
 
 // ── Components: data ─────────────────────────────────────────────────────────
 export * as Badge from './components/badge/index.js';
@@ -77,15 +83,23 @@ export type { ChartSeries } from './components/chart/index.js';
 // ── Sections (full-width page sections) ──────────────────────────────────────
 export * as Section from './sections/section/index.js';
 export * as Hero from './sections/hero/index.js';
+export * as LogoCloud from './sections/logo-cloud/index.js';
+export type { Logo } from './sections/logo-cloud/index.js';
 export * as Features from './sections/features/index.js';
 export type { Feature } from './sections/features/index.js';
+export * as Steps from './sections/steps/index.js';
+export type { Step } from './sections/steps/index.js';
 export * as Stats from './sections/stats/index.js';
 export type { Stat } from './sections/stats/index.js';
 export * as Testimonials from './sections/testimonials/index.js';
 export type { Testimonial } from './sections/testimonials/index.js';
 export * as Pricing from './sections/pricing/index.js';
+export * as ComparisonTable from './sections/comparison-table/index.js';
+export type { ComparisonColumn, ComparisonFeature } from './sections/comparison-table/index.js';
 export * as Posts from './sections/posts/index.js';
 export type { Post } from './sections/posts/index.js';
+export * as Timeline from './sections/timeline/index.js';
+export type { TimelineEntry } from './sections/timeline/index.js';
 export * as Gallery from './sections/gallery/index.js';
 export type { GalleryImage } from './sections/gallery/index.js';
 export * as Article from './sections/article/index.js';

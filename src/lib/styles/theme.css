@@ -94,6 +94,8 @@
 	/* A single centered column: section headers, Article, FAQ, a lone card. About 68 characters
 	   of body text. In rem, not ch, so it is the same width whatever the font size inside. */
 	--reading-width: 43rem;
+	/* A Sheet that slides in from the left or right. */
+	--sheet-width: 24rem;
 }
 
 /* ─── Dark ──────────────────────────────────────────────────────────────── */

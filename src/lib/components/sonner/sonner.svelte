@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { mode } from 'mode-watcher';
 	import { Toaster as Sonner, type ToasterProps as SonnerProps } from 'svelte-sonner';
-	import Loader2Icon from '@lucide/svelte/icons/loader-2';
+	import Spinner from '#lib/components/spinner/spinner.svelte';
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import OctagonXIcon from '@lucide/svelte/icons/octagon-x';
 	import InfoIcon from '@lucide/svelte/icons/info';
@@ -45,7 +45,8 @@
 	{...restProps}
 >
 	{#snippet loadingIcon()}
-		<Loader2Icon class="animate-spin" />
+		<!-- The toast's message says what's loading. -->
+		<Spinner label="" />
 	{/snippet}
 	{#snippet successIcon()}
 		<CircleCheckIcon />
