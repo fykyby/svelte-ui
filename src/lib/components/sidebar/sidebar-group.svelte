@@ -36,7 +36,7 @@
 	bind:this={ref}
 	data-slot="sidebar-group"
 	data-state={collapsible ? (open ? 'open' : 'closed') : undefined}
-	class={cn('relative flex min-w-0 flex-col gap-1', className)}
+	class={cn('relative flex min-w-0 flex-col', className)}
 	{...restProps}
 >
 	{@render children?.()}

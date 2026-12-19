@@ -20,14 +20,15 @@
 
 	const sidebar = useSidebar();
 	const group = useSidebarGroup();
-	// On the icon rail the label slides up out of view: a negative margin of its height plus the gap.
+	// On the icon rail the label slides up out of view: a negative margin of its height plus the 2px
+	// the rows keep under it, so groups on the rail sit 16px apart, as they do when it's open.
 	const base = $derived(
 		cn(
 			'flex shrink-0 items-center px-3 whitespace-nowrap transition-[margin,opacity,color,background-color] duration-300 ease-glass group-data-[collapsible=icon]/sidebar:opacity-0',
 			size === 'lg'
 				? // Icons and gap as in a MenuButton, so its icon and text line up with the rows'.
-					'h-10 gap-2.5 text-subhead font-semibold text-foreground group-data-[collapsible=icon]/sidebar:-mt-11 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground'
-				: 'h-8 gap-2 text-caption font-medium text-muted-foreground group-data-[collapsible=icon]/sidebar:-mt-9'
+					'h-10 gap-2.5 text-subhead font-semibold text-foreground group-data-[collapsible=icon]/sidebar:-mt-10.5 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground'
+				: 'h-8 gap-2 text-caption font-medium text-muted-foreground group-data-[collapsible=icon]/sidebar:-mt-8.5'
 		)
 	);
 </script>

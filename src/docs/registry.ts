@@ -95,6 +95,11 @@ export const parts: DocPart[] = [
 					),
 					entry('card', 'Card', 'A container with header, content and footer slots.'),
 					entry(
+						'carousel',
+						'Carousel',
+						'A row of slides that moves by swipe, drag, arrow keys or buttons. Set a basis on Item to show several at once.'
+					),
+					entry(
 						'chart',
 						'Chart',
 						'Area, line and bar charts in the theme chart colors. Container and Tooltip style your own LayerChart charts the same way.'
@@ -275,6 +280,12 @@ export const parts: DocPart[] = [
 						'footer',
 						'Footer',
 						'Brand, columns of links and a legal line, at the bottom of a site.',
+						true
+					),
+					entry(
+						'gallery',
+						'Gallery',
+						'A grid of thumbnails. Clicking one opens the images in a viewer, where the arrows move between them.',
 						true
 					),
 					entry(

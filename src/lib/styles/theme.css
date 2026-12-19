@@ -602,7 +602,13 @@
 
 /* Hover/press tint: darkens (light) or lightens (dark) the element's own surface.
    It is a background-color change, so it animates. Surfaces declare their color in --tint-base
-   (the glass utilities and bg-fill/bg-fill-strong do this). */
+   (the glass utilities and bg-fill/bg-fill-strong do this). Not inherited: an element with no
+   surface of its own (an overlay on an image) gets a 7% wash, not the opaque color of the glass
+   it sits in. */
+@property --tint-base {
+	syntax: '*';
+	inherits: false;
+}
 @utility tint {
 	background-color: color-mix(in oklch, var(--tint-base, transparent), var(--foreground) 7%);
 }

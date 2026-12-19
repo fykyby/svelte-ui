@@ -51,10 +51,13 @@
 	}}
 	{...restProps}
 >
-	<!-- gap-4: Groups inside stack like Groups in Sidebar.Content. -->
+	<!-- gap-4: Groups inside stack like Groups in Sidebar.Content. Under a label, the first child
+	     sits 2px down: the menu's row gap, inside the part that clips, so it folds away with the
+	     rows and a folded Group is just its label. (A margin on this element itself would stay:
+	     a grid row folded to 0fr still counts its item's margin.) -->
 	<div
 		class={cn(
-			'flex min-h-0 flex-col gap-4',
+			'flex min-h-0 flex-col gap-4 [[data-slot=sidebar-group-label]~*>&>:first-child]:mt-0.5',
 			// Line at 20px: the center of a 16px icon 12px into the label. Then the same 8px gap as
 			// on the right (Sidebar.Content's padding), so a highlighted row sits evenly between.
 			nested &&

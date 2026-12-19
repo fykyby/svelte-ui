@@ -37,6 +37,8 @@ export * as Card from './components/card/index.js';
 export * as Tabs from './components/tabs/index.js';
 export * as Accordion from './components/accordion/index.js';
 export * as Collapsible from './components/collapsible/index.js';
+export * as Carousel from './components/carousel/index.js';
+export type { CarouselApi } from './components/carousel/index.js';
 export * as Separator from './components/separator/index.js';
 
 // ── Components: navigation ───────────────────────────────────────────────────
@@ -84,6 +86,8 @@ export type { Testimonial } from './sections/testimonials/index.js';
 export * as Pricing from './sections/pricing/index.js';
 export * as Posts from './sections/posts/index.js';
 export type { Post } from './sections/posts/index.js';
+export * as Gallery from './sections/gallery/index.js';
+export type { GalleryImage } from './sections/gallery/index.js';
 export * as Article from './sections/article/index.js';
 export * as Faq from './sections/faq/index.js';
 export type { Question } from './sections/faq/index.js';
