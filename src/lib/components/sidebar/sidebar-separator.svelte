@@ -8,6 +8,6 @@
 <div
 	role="separator"
 	data-slot="sidebar-separator"
-	class={cn('mx-3 h-px shrink-0 bg-border', className)}
+	class={cn('mx-3 h-px shrink-0 bg-sidebar-border', className)}
 	{...restProps}
 ></div>

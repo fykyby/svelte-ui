@@ -1,10 +1,11 @@
 <script lang="ts">
 	import type { SVGAttributes } from 'svelte/elements';
 	import { cn } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
-		label = 'Loading',
+		label: labelProp,
 		class: className,
 		...restProps
 	}: SVGAttributes<SVGSVGElement> & {
@@ -13,13 +14,17 @@
 		label?: string;
 	} = $props();
 
+	const strings = useStrings();
+	const label = $derived(labelProp ?? strings.loading);
+
 	// Eight spokes, fading behind the leading one.
 	const spokes = Array.from({ length: 8 }, (_, i) => ({ angle: i * 45, opacity: 1 - i * 0.1 }));
 </script>
 
 <!-- An activity indicator: eight spokes that turn one step at a time, in the current text color.
      Sized like an icon (16px); set a size class for others. It keeps turning with reduced
-     motion, since it's the only sign something is happening, but steps half as fast. -->
+     motion, since it's the only sign something is happening, but steps half as fast (important, to
+     win over theme.css, which stops every other animation). -->
 <svg
 	bind:this={ref}
 	data-slot="spinner"
@@ -32,7 +37,7 @@
 	aria-label={label || undefined}
 	aria-hidden={label ? undefined : 'true'}
 	class={cn(
-		'size-4 shrink-0 animate-spin [animation-duration:0.8s] [animation-timing-function:steps(8)] motion-reduce:[animation-duration:1.6s]',
+		'size-4 shrink-0 animate-spin [animation-duration:0.8s] [animation-timing-function:steps(8)] motion-reduce:[animation-duration:1.6s]! motion-reduce:[animation-iteration-count:infinite]!',
 		className
 	)}
 	{...restProps}

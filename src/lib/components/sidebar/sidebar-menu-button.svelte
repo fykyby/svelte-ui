@@ -41,7 +41,7 @@
 		href,
 		type: href ? undefined : 'button',
 		class: cn(
-			'flex h-10 w-full min-w-0 items-center gap-2.5 overflow-hidden rounded-inset px-3 text-left text-subhead whitespace-nowrap focus-ring [transition:background-color_200ms_var(--ease-glass),color_200ms_var(--ease-glass),padding_500ms_var(--ease-spring),height_500ms_var(--ease-spring)] hover:bg-fill-strong data-active:bg-fill-strong data-active:font-medium [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-active:[&_svg]:text-foreground [&>span:not([data-slot])]:truncate',
+			'flex h-10 w-full min-w-0 items-center gap-2.5 overflow-hidden rounded-inset px-3 text-left text-subhead whitespace-nowrap focus-ring [transition:background-color_200ms_var(--ease-glass),color_200ms_var(--ease-glass),padding_500ms_var(--ease-spring),height_500ms_var(--ease-spring)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-active:[&_svg]:text-foreground [&>span:not([data-slot])]:truncate',
 			// lg: a 28px logo/avatar, centered in the 40px circle when collapsed to icons.
 			'data-[size=lg]:h-12 data-[size=lg]:px-2.5 group-data-[collapsible=icon]/sidebar:data-[size=lg]:h-10 group-data-[collapsible=icon]/sidebar:data-[size=lg]:px-1.5',
 			className
@@ -52,10 +52,13 @@
 			if (!sidebar.isMobile || !sidebar.openMobile) return;
 			// A trigger for a menu or popover (e.g. a user menu) opens it, so the sheet stays open.
 			if (e.currentTarget.hasAttribute('aria-haspopup')) return;
+			// A new tab or a download leaves this page where it is: the browser handles it.
+			const target = e.currentTarget.getAttribute('target');
+			const leaves = (!target || target === '_self') && !e.currentTarget.hasAttribute('download');
 			// Links: close the sheet first, then navigate (see closeAndNavigate).
-			if (href && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+			if (href && leaves && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
 				e.preventDefault();
-				sidebar.closeAndNavigate(href);
+				sidebar.closeAndNavigate(href, e.currentTarget);
 			} else {
 				sidebar.openMobile = false;
 			}

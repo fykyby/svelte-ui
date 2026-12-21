@@ -16,6 +16,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import Badge from '#lib/components/badge/badge.svelte';
 	import Link from '#lib/components/link/link.svelte';
@@ -28,24 +29,35 @@
 		description?: Content;
 		/** Newest first, for a changelog; oldest first, for a history. */
 		entries: TimelineEntry[];
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		/** Override how a single entry's text is rendered. The dot and line stay. */
 		item?: Snippet<[TimelineEntry]>;
 		class?: string;
 	};
 
-	let { eyebrow, title, description, entries, tone, item, class: className }: Props = $props();
+	let {
+		eyebrow,
+		title,
+		description,
+		entries,
+		tone,
+		spacing,
+		item,
+		class: className
+	}: Props = $props();
 </script>
 
 <!-- Dated entries on a vertical line: a changelog, a company history, a roadmap. One column at
      the reading width. -->
-<Section {tone} class={className} data-slot="timeline">
+<Section {tone} {spacing} class={className} data-slot="timeline">
 	{#if eyebrow || title || description}
 		<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />
 	{/if}
 	<ReadingColumn>
 		<ol class="flex flex-col">
-			{#each entries as entry, i (entry.title + entry.date)}
+			{#each entries as entry, i (i)}
 				<!-- The dot sits level with the date line. The line runs between one dot and the
 				     next, 8px from each. -->
 				<li
@@ -65,18 +77,20 @@
 								<time datetime={entry.datetime}>{entry.date}</time>
 								{#if entry.badge}<Badge variant="secondary">{entry.badge}</Badge>{/if}
 							</div>
-							<h3 class="text-headline">
-								{#if entry.href}
-									<Link href={entry.href}>{entry.title}</Link>
-								{:else}
-									{entry.title}
+							<div class="flex flex-col gap-2">
+								<h3 class="text-headline">
+									{#if entry.href}
+										<Link href={entry.href}>{entry.title}</Link>
+									{:else}
+										{entry.title}
+									{/if}
+								</h3>
+								{#if entry.description}
+									<p class="text-subhead leading-relaxed text-muted-foreground">
+										{entry.description}
+									</p>
 								{/if}
-							</h3>
-							{#if entry.description}
-								<p class="text-subhead leading-relaxed text-muted-foreground">
-									{entry.description}
-								</p>
-							{/if}
+							</div>
 						</div>
 					{/if}
 				</li>

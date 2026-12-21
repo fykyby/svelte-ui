@@ -29,22 +29,33 @@
 
 	--background: oklch(0.972 0.004 264);
 	--foreground: oklch(0.21 0.006 264);
-	--card: oklch(1 0 0 / 0.62);
+	/* The solid surfaces: cards, tables, headers (glass) and menus, dialogs, toasts (glass-thick). */
+	--card: oklch(0.983 0.0025 264);
 	--card-foreground: var(--foreground);
-	--popover: oklch(0.995 0.002 264 / 0.8);
+	--popover: oklch(0.995 0.002 264);
 	--popover-foreground: var(--foreground);
 
-	--primary: oklch(0.58 0.2 257);
+	--primary: oklch(0.54 0.2 257);
 	--primary-foreground: oklch(1 0 0);
-	--secondary: oklch(0.21 0.006 264 / 0.06);
+	/* Secondary buttons and badges. */
+	--secondary: var(--fill-strong);
 	--secondary-foreground: var(--foreground);
-	--muted: oklch(0.21 0.006 264 / 0.05);
+	/* Table footers. */
+	--muted: var(--fill);
 	--muted-foreground: oklch(0.52 0.01 264);
-	--accent: oklch(0.21 0.006 264 / 0.07);
+	/* Highlighted rows in menus and lists. */
+	--accent: var(--fill-strong);
 	--accent-foreground: var(--foreground);
 	--destructive: oklch(0.63 0.22 27);
 	--success: oklch(0.7 0.19 149);
 	--warning: oklch(0.78 0.16 70);
+
+	/* The same colors as text: mixed with the foreground until they reach 4.5:1 on every surface,
+	   their own tints included. Mixed in oklab, which keeps the hue. They follow the color above, so change that one. */
+	--primary-text: color-mix(in oklab, var(--primary), var(--foreground) 16%);
+	--success-text: color-mix(in oklab, var(--success), var(--foreground) 50%);
+	--warning-text: color-mix(in oklab, var(--warning), var(--foreground) 50%);
+	--destructive-text: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
 
 	/* Translucent fills for controls and hover states (work on any surface). */
 	--fill: oklch(0.21 0.006 264 / 0.05);
@@ -52,7 +63,7 @@
 
 	--border: oklch(0.21 0.006 264 / 0.09);
 	--input: oklch(0.21 0.006 264 / 0.12);
-	--ring: oklch(0.58 0.2 257);
+	--ring: var(--primary);
 
 	--chart-1: oklch(0.62 0.19 257);
 	--chart-2: oklch(0.62 0.2 300);
@@ -60,19 +71,18 @@
 	--chart-4: oklch(0.77 0.16 62);
 	--chart-5: oklch(0.74 0.12 195);
 
-	--sidebar: oklch(1 0 0 / 0.5);
+	/* The sidebar follows the colors above unless you set these. */
+	--sidebar: var(--card);
 	--sidebar-foreground: var(--foreground);
-	--sidebar-primary: var(--primary);
-	--sidebar-primary-foreground: var(--primary-foreground);
 	--sidebar-accent: var(--accent);
 	--sidebar-accent-foreground: var(--accent-foreground);
-	--sidebar-border: var(--border);
+	--sidebar-border: var(--glass-edge);
 	--sidebar-ring: var(--ring);
 
-	/* Glass. Surfaces are solid: no backdrop blur anywhere. --glass-bg is opaque, a touch lighter
-	   than the page; --glass-bg-thin is a translucent fill for controls sitting on a surface. */
-	--glass-bg: oklch(0.983 0.0025 264);
-	--glass-bg-thick: oklch(0.995 0.002 264);
+	/* Glass. Surfaces are solid: no backdrop blur anywhere. They take --card and --popover, which
+	   are opaque and a touch lighter than the page; --glass-bg-thin is a translucent fill for controls sitting on a surface. */
+	--glass-bg: var(--card);
+	--glass-bg-thick: var(--popover);
 	--glass-bg-thin: oklch(1 0 0 / 0.36);
 	--glass-highlight: oklch(1 0 0 / 0.8);
 	--glass-edge: oklch(0.25 0.02 264 / 0.08);
@@ -88,9 +98,13 @@
 	--card-padding: 1.75rem;
 	/* Compact surfaces: alerts, toasts. Vertical, then horizontal. */
 	--panel-padding: 1rem 1.25rem;
-	--section-y: clamp(6rem, 12vw, 10rem);
+	--section-y: clamp(3rem, 8vw, 6rem);
+	/* Section's spacing="compact". */
+	--section-y-compact: clamp(1.5rem, 4vw, 3rem);
 	/* Wide layouts: grids, splits, rows of cards. Section and Footer apply it. */
 	--container-max: 76rem;
+	/* From the window's edge to a section's content, while the window is narrower than that. */
+	--page-inset: 1.5rem;
 	/* A single centered column: section headers, Article, FAQ, a lone card. About 68 characters
 	   of body text. In rem, not ch, so it is the same width whatever the font size inside. */
 	--reading-width: 43rem;
@@ -102,18 +116,29 @@
 .dark {
 	--background: oklch(0.13 0.005 264);
 	--foreground: oklch(0.97 0.003 264);
-	--card: oklch(0.27 0.008 264 / 0.5);
-	--popover: oklch(0.25 0.008 264 / 0.78);
+	/* Colors that point to another one are declared again, so a nested dark section gets the dark
+	   value. */
+	--card: oklch(0.178 0.006 264);
+	--card-foreground: var(--foreground);
+	--popover: oklch(0.22 0.008 264);
+	--popover-foreground: var(--foreground);
 
-	--primary: oklch(0.65 0.19 255);
+	--primary: oklch(0.56 0.19 255);
 	--primary-foreground: oklch(1 0 0);
-	--secondary: oklch(1 0 0 / 0.08);
-	--muted: oklch(1 0 0 / 0.06);
+	--secondary: var(--fill-strong);
+	--secondary-foreground: var(--foreground);
+	--muted: var(--fill);
 	--muted-foreground: oklch(0.72 0.01 264);
-	--accent: oklch(1 0 0 / 0.1);
+	--accent: var(--fill-strong);
+	--accent-foreground: var(--foreground);
 	--destructive: oklch(0.68 0.21 25);
 	--success: oklch(0.75 0.19 150);
 	--warning: oklch(0.82 0.16 75);
+
+	--primary-text: color-mix(in oklab, var(--primary), var(--foreground) 35%);
+	--success-text: var(--success);
+	--warning-text: var(--warning);
+	--destructive-text: var(--destructive);
 
 	--fill: oklch(1 0 0 / 0.06);
 	--fill-strong: oklch(1 0 0 / 0.11);
@@ -128,10 +153,15 @@
 	--chart-4: oklch(0.8 0.15 65);
 	--chart-5: oklch(0.78 0.11 195);
 
-	--sidebar: oklch(0.2 0.006 264 / 0.5);
+	--sidebar: var(--card);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--glass-edge);
+	--sidebar-ring: var(--ring);
 
-	--glass-bg: oklch(0.178 0.006 264);
-	--glass-bg-thick: oklch(0.22 0.008 264);
+	--glass-bg: var(--card);
+	--glass-bg-thick: var(--popover);
 	--glass-bg-thin: oklch(1 0 0 / 0.07);
 	--glass-highlight: oklch(1 0 0 / 0.14);
 	--glass-edge: oklch(1 0 0 / 0.08);
@@ -243,6 +273,10 @@
 	--color-destructive: var(--destructive);
 	--color-success: var(--success);
 	--color-warning: var(--warning);
+	--color-primary-text: var(--primary-text);
+	--color-success-text: var(--success-text);
+	--color-warning-text: var(--warning-text);
+	--color-destructive-text: var(--destructive-text);
 	--color-fill: var(--fill);
 	--color-fill-strong: var(--fill-strong);
 	--color-overlay: var(--overlay);
@@ -257,8 +291,6 @@
 	--color-chart-5: var(--chart-5);
 	--color-sidebar: var(--sidebar);
 	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
 	--color-sidebar-accent: var(--sidebar-accent);
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
 	--color-sidebar-border: var(--sidebar-border);
@@ -274,7 +306,7 @@
 	--radius-4xl: calc(var(--radius) * 2.5);
 
 	/* Semantic radii: use these in components, not the scale above.
-	   Nested surfaces follow inner = outer - padding (panel = item + 6px). */
+	   Nested surfaces follow inner = outer - padding (panel = item + 8px). */
 	--radius-control: 9999px; /* buttons, inputs, badges, tabs, switches */
 	--radius-field: calc(
 		var(--radius) * 1.25
@@ -317,6 +349,17 @@
 	@keyframes caret-blink {
 		50% {
 			opacity: 0;
+		}
+	}
+
+	/* Progress without a value: a short bar crossing the track. */
+	--animate-progress-indeterminate: progress-indeterminate 1.5s var(--ease-glass) infinite;
+	@keyframes progress-indeterminate {
+		from {
+			transform: translateX(-100%);
+		}
+		to {
+			transform: translateX(300%);
 		}
 	}
 
@@ -408,6 +451,15 @@
 		var(--elevation-xs);
 }
 
+/* The page's column: --container-max wide and centered, --page-inset from the window's edges while
+   the window is narrower. Section, Footer and a docked Header use it, so their contents line up. */
+@utility page-container {
+	margin-inline: auto;
+	width: 100%;
+	max-width: calc(var(--container-max) + 2 * var(--page-inset));
+	padding-inline: var(--page-inset);
+}
+
 /* ─── Interaction utilities (shared by every component) ───────────────────── */
 
 /* Focus halo. Uses outline, so it never fights with glass box-shadows. */
@@ -471,7 +523,7 @@
 		margin-bottom: 0;
 	}
 	& :where(a) {
-		color: var(--primary);
+		color: var(--primary-text);
 		font-weight: 500;
 		text-decoration: underline;
 		text-decoration-color: color-mix(in oklab, var(--primary) 35%, transparent);
@@ -613,6 +665,36 @@
 }
 @utility tint {
 	background-color: color-mix(in oklch, var(--tint-base, transparent), var(--foreground) 7%);
+}
+
+/* Page entrances: content fades in and rises into place, once. `intro` plays when the page opens,
+   for what is at the top. `reveal` follows the scroll as the element comes into view. It is only
+   CSS: without support for scroll-driven animation, with reduced motion and in print, the content
+   is simply there. Inside an overflow-hidden parent (a card) reveal does nothing: put it on the
+   parent instead. */
+@utility intro {
+	@media screen and (prefers-reduced-motion: no-preference) {
+		animation: rise-in 700ms var(--ease-glass) backwards;
+	}
+}
+@utility reveal {
+	@media screen and (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			animation-name: rise-in;
+			animation-timing-function: var(--ease-glass);
+			animation-fill-mode: backwards;
+			animation-timeline: view();
+			/* Done after 256px of scrolling, or once a shorter element is fully in view, so the last
+			   thing on a page always finishes. */
+			animation-range: entry 0% entry min(100%, 16rem);
+		}
+	}
+}
+@keyframes rise-in {
+	from {
+		opacity: 0;
+		translate: 0 3rem;
+	}
 }
 
 /* Enter/exit motion shared by every floating panel (dropdown, select, tooltip, popover).

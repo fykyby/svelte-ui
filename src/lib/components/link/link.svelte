@@ -16,7 +16,7 @@
 	} = $props();
 
 	const variants = {
-		default: 'font-medium text-primary decoration-primary/35 hover:decoration-primary',
+		default: 'font-medium text-primary-text decoration-primary/35 hover:decoration-primary',
 		subtle: 'text-foreground decoration-foreground/25 hover:decoration-foreground'
 	};
 </script>

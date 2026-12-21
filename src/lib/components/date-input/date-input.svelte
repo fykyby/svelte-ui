@@ -7,17 +7,26 @@
 	import { COLLISION_PADDING, POPOVER_GAP } from '#lib/internal/floating.js';
 	import { cn } from '#lib/utils.js';
 	import * as v from './variants.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		value = $bindable(),
 		placeholder = $bindable(),
 		open = $bindable(false),
+		name,
+		'aria-label': ariaLabel,
 		class: className,
 		...restProps
 	}: Omit<DatePickerPrimitive.RootProps, 'children'> & {
+		/** Form field name: the date submits with the form as YYYY-MM-DD. */
+		name?: string;
+		/** Accessible name, outside a Field. */
+		'aria-label'?: string;
 		/** Classes for the field. */
 		class?: string;
 	} = $props();
+
+	const strings = useStrings();
 
 	// Inside a <Field>: take its id, hint/error links and invalid state.
 	const field = getField();
@@ -40,13 +49,16 @@
 		bind:ref={fieldEl}
 		data-slot="date-input"
 		class={cn(v.field, className)}
+		{name}
 		{...field?.controlProps}
+		aria-label={ariaLabel}
+		aria-labelledby={ariaLabel ? undefined : field?.labelId}
 	>
 		{#snippet children({ segments })}
 			{#each segments as { part, value: text }, i (i)}
 				<DatePickerPrimitive.Segment {part} class={v.segment}>{text}</DatePickerPrimitive.Segment>
 			{/each}
-			<DatePickerPrimitive.Trigger aria-label="Open calendar" class={v.trigger}>
+			<DatePickerPrimitive.Trigger aria-label={strings.openCalendar} class={v.trigger}>
 				<CalendarIcon />
 			</DatePickerPrimitive.Trigger>
 		{/snippet}
@@ -64,11 +76,11 @@
 			<DatePickerPrimitive.Calendar>
 				{#snippet children({ months, weekdays })}
 					<DatePickerPrimitive.Header class={v.header}>
-						<DatePickerPrimitive.PrevButton aria-label="Previous month" class={v.navButton}>
+						<DatePickerPrimitive.PrevButton aria-label={strings.previousMonth} class={v.navButton}>
 							<ChevronLeftIcon />
 						</DatePickerPrimitive.PrevButton>
 						<DatePickerPrimitive.Heading class={v.heading} />
-						<DatePickerPrimitive.NextButton aria-label="Next month" class={v.navButton}>
+						<DatePickerPrimitive.NextButton aria-label={strings.nextMonth} class={v.navButton}>
 							<ChevronRightIcon />
 						</DatePickerPrimitive.NextButton>
 					</DatePickerPrimitive.Header>

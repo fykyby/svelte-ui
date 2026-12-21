@@ -11,6 +11,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import * as Accordion from '#lib/components/accordion/index.js';
 	import ContentView from '#lib/internal/content.svelte';
@@ -31,7 +32,9 @@
 		expanded?: boolean;
 		/** Renders one question your own way, in place of the default. */
 		item?: Snippet<[Question]>;
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		class?: string;
 	};
 
@@ -44,6 +47,7 @@
 		expanded = false,
 		item,
 		tone,
+		spacing,
 		class: className
 	}: Props = $props();
 
@@ -56,7 +60,7 @@
 {#snippet list()}
 	{#if expanded}
 		<dl class="flex flex-col gap-12">
-			{#each questions as question (question.question)}
+			{#each questions as question, i (i)}
 				{#if item}
 					{@render item(question)}
 				{:else}
@@ -71,7 +75,7 @@
 		</dl>
 	{:else}
 		<Accordion.Root type="single">
-			{#each questions as question, i (question.question)}
+			{#each questions as question, i (i)}
 				{#if item}
 					{@render item(question)}
 				{:else}
@@ -89,7 +93,7 @@
 	{/if}
 {/snippet}
 
-<Section {tone} class={className} data-slot="faq" data-variant={variant}>
+<Section {tone} {spacing} class={className} data-slot="faq" data-variant={variant}>
 	{#if split}
 		<div class="grid items-start gap-16 lg:grid-cols-2">
 			{#if hasHeader}<SectionHeader {eyebrow} {title} {description} />{/if}
@@ -97,7 +101,7 @@
 		</div>
 	{:else}
 		<ReadingColumn>
-			{#if hasHeader}<SectionHeader {eyebrow} {title} {description} class="mb-16" />{/if}
+			{#if hasHeader}<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />{/if}
 			{@render list()}
 		</ReadingColumn>
 	{/if}

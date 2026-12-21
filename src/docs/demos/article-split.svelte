@@ -36,7 +36,7 @@
 	<ul class="flex list-none flex-col gap-4 pl-0">
 		{#each features as feature (feature.name)}
 			<li class="m-0 flex gap-3 pl-0">
-				<feature.icon class="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+				<feature.icon class="mt-1 size-5 shrink-0 text-primary-text" aria-hidden="true" />
 				<span>
 					<strong>{feature.name}</strong>
 					{feature.text}

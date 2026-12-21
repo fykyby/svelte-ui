@@ -14,11 +14,13 @@
 	import type { Snippet } from 'svelte';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import Heading from '#lib/components/heading/heading.svelte';
 	import Text from '#lib/components/text/text.svelte';
 	import Link from '#lib/components/link/link.svelte';
 	import { cn, type Content } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	type Props = {
 		/**
@@ -45,7 +47,9 @@
 		reverse?: boolean;
 		/** Text of the link shown for features with an `href`. */
 		linkLabel?: string;
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		/** Override how a single feature is rendered. */
 		item?: Snippet<[Feature]>;
 		class?: string;
@@ -62,11 +66,14 @@
 		columns = 3,
 		media,
 		reverse = false,
-		linkLabel = 'Learn more',
+		linkLabel,
 		tone,
+		spacing,
 		item,
 		class: className
 	}: Props = $props();
+
+	const strings = useStrings();
 
 	const cols = {
 		2: 'sm:grid-cols-2',
@@ -95,7 +102,7 @@
 {#snippet link(feature: Feature)}
 	{#if feature.href}
 		<Link href={feature.href} class="mt-2 inline-flex w-fit items-center gap-1 text-subhead">
-			{linkLabel}<ArrowRightIcon class="size-4" />
+			{linkLabel ?? strings.learnMore}<ArrowRightIcon class="size-4" />
 		</Link>
 	{/if}
 {/snippet}
@@ -108,14 +115,14 @@
 		<div class={cn('flex flex-col gap-2', card && surface)}>
 			{#if feature.icon && icon === 'tile'}
 				<div
-					class="mb-3 flex size-12 items-center justify-center rounded-item bg-primary/12 text-primary"
+					class="mb-3 flex size-12 items-center justify-center rounded-item bg-primary/12 text-primary-text"
 				>
 					<feature.icon class="size-5" />
 				</div>
 			{/if}
 			<Heading level={3} class={cn(icon === 'inline' && 'flex items-center gap-2')}>
 				{#if feature.icon && icon === 'inline'}
-					<feature.icon class="size-5 shrink-0 text-primary" />
+					<feature.icon class="size-5 shrink-0 text-primary-text" />
 				{/if}
 				{feature.title}
 			</Heading>
@@ -127,13 +134,13 @@
 	{/if}
 {/snippet}
 
-<Section {tone} class={className} data-slot="features" data-variant={variant}>
+<Section {tone} {spacing} class={className} data-slot="features" data-variant={variant}>
 	{#if variant === 'media'}
 		<div class="grid items-center gap-16 lg:grid-cols-2">
 			<div>
 				{#if hasHeader}{@render header(false)}{/if}
 				<dl class={cn('flex flex-col', card ? 'gap-6' : 'gap-8')}>
-					{#each features as feature (feature.title)}
+					{#each features as feature, i (i)}
 						{#if item}
 							{@render item(feature)}
 						{:else}
@@ -148,7 +155,7 @@
 									{#if feature.icon}
 										<feature.icon
 											class={cn(
-												'absolute top-0.5 left-0 size-5 text-primary',
+												'absolute top-0.5 left-0 size-5 text-primary-text',
 												card &&
 													'top-[calc(var(--card-padding)+--spacing(0.5))] left-(--card-padding)'
 											)}
@@ -171,7 +178,7 @@
 		<div class="grid gap-16 lg:grid-cols-5">
 			{#if hasHeader}<div class="lg:col-span-2">{@render header(false)}</div>{/if}
 			<div class={cn('grid sm:grid-cols-2 lg:col-span-3 lg:col-start-3', gap)}>
-				{#each features as feature (feature.title)}
+				{#each features as feature, i (i)}
 					{@render block(feature)}
 				{/each}
 			</div>
@@ -179,7 +186,7 @@
 	{:else}
 		{#if hasHeader}{@render header(true)}{/if}
 		<div class={cn('grid', gap, cols[columns])}>
-			{#each features as feature (feature.title)}
+			{#each features as feature, i (i)}
 				{@render block(feature)}
 			{/each}
 		</div>

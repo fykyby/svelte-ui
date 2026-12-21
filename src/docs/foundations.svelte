@@ -6,6 +6,10 @@
 		['success', 'primary-foreground'],
 		['warning', 'foreground'],
 		['destructive', 'primary-foreground'],
+		['card', 'card-foreground'],
+		['popover', 'popover-foreground'],
+		['secondary', 'secondary-foreground'],
+		['accent', 'accent-foreground'],
 		['background', 'foreground'],
 		['fill', 'foreground'],
 		['fill-strong', 'foreground'],
@@ -69,8 +73,10 @@
 	const tokens = [
 		['--card-padding', '28px', 'Large surfaces: cards, dialogs, feature cards'],
 		['--panel-padding', '16 × 20px', 'Compact surfaces: alerts, toasts'],
-		['--section-y', '96–160px', 'Vertical padding of page sections (scales with width)'],
+		['--section-y', '48–96px', 'Vertical padding of page sections (scales with width)'],
+		['--section-y-compact', '24–48px', 'The same with spacing="compact"'],
 		['--container-max', '1216px', 'Width of wide layouts: grids, splits, rows of cards'],
+		['--page-inset', '24px', 'From the window to a section’s content (page-container sets both)'],
 		[
 			'--reading-width',
 			'688px',
@@ -99,6 +105,10 @@
 		['ease-glass', 'Default. Fast start, long soft landing.'],
 		['ease-spring', 'Slight overshoot. Indicators and entrances.']
 	];
+	const entrances = [
+		['intro', 'When the page opens.'],
+		['reveal', 'When you scroll to it.']
+	];
 	let moved = $state(false);
 </script>
 
@@ -108,8 +118,11 @@
 	<div id="colors" class="scroll-mt-24">
 		<Heading.Root level={3} class="mb-1 px-2">Color</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
-			Semantic tokens in <Code.Root>theme.css</Code.Root>. Fills are translucent, so they adapt to
-			whatever surface they sit on.
+			Semantic tokens in <Code.Root>theme.css</Code.Root>. Override them to use your own colors.
+			Fills are translucent, so they adapt to whatever surface they sit on. For colored text use
+			<Code.Root>text-primary-text</Code.Root>, <Code.Root>text-success-text</Code.Root>,
+			<Code.Root>text-warning-text</Code.Root> or <Code.Root>text-destructive-text</Code.Root>: the
+			same colors, adjusted so they stay readable.
 		</Text.Root>
 		<div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
 			{#each colors as [bg, fg] (bg)}
@@ -172,8 +185,11 @@
 	<div id="motion" class="scroll-mt-24">
 		<Heading.Root level={3} class="mb-1 px-2">Motion</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
-			Two curves cover everything. Entrances take 300–500ms, exits 150–200ms. Motion is turned off
-			for <Code.Root>prefers-reduced-motion</Code.Root>.
+			Two curves cover everything. Entrances take 300–500ms, exits 150–200ms. For page content, <Code.Root>
+				intro
+			</Code.Root>
+			plays when the page opens and <Code.Root>reveal</Code.Root> as you scroll to it. Motion is turned
+			off for <Code.Root>prefers-reduced-motion</Code.Root>.
 		</Text.Root>
 		<div class="grid gap-5 rounded-card glass p-(--card-padding)">
 			{#each easings as [ease, use] (ease)}
@@ -190,6 +206,20 @@
 					</div>
 				</div>
 			{/each}
+			<!-- Drawn again on each play, so the entrance runs again. -->
+			<div class="grid gap-5 sm:grid-cols-2">
+				{#each entrances as [cls, use] (cls)}
+					<div class="grid gap-2">
+						<div class="flex items-baseline justify-between gap-4">
+							<Text.Root as="span" size="subhead" class="font-mono">{cls}</Text.Root>
+							<Text.Root as="span" size="subhead" muted>{use}</Text.Root>
+						</div>
+						{#key cls === 'intro' && moved}
+							<div class="h-20 rounded-item bg-primary {cls}"></div>
+						{/key}
+					</div>
+				{/each}
+			</div>
 			<Button.Root variant="secondary" class="justify-self-start" onclick={() => (moved = !moved)}>
 				Play
 			</Button.Root>

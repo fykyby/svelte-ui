@@ -2,16 +2,19 @@
 	import { NavigationMenu as NavigationMenuPrimitive } from 'bits-ui';
 	import { cn } from '#lib/utils.js';
 	import { COLLISION_PADDING } from '#lib/internal/floating.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
 		value = $bindable(''),
 		delayDuration = 50,
-		'aria-label': ariaLabel = 'Main',
+		'aria-label': ariaLabel,
 		class: className,
 		children,
 		...restProps
 	}: NavigationMenuPrimitive.RootProps = $props();
+
+	const strings = useStrings();
 
 	// The panel is centered under the open menu's trigger, unless that would push it past the
 	// window's edge: then it shifts just enough to stay 12px inside. Moving to another menu glides it
@@ -100,7 +103,7 @@
 	bind:value
 	{delayDuration}
 	data-slot="navigation-menu"
-	aria-label={ariaLabel}
+	aria-label={ariaLabel ?? strings.mainNavigation}
 	class={cn('relative z-10 flex max-w-max items-center', className)}
 	style="--navigation-menu-offset: {offset}px; --navigation-menu-bridge-left: {bridgeLeft}px; --navigation-menu-bridge-width: {bridgeWidth}px; --navigation-menu-bridge-height: {bridgeHeight}px"
 	{...restProps}

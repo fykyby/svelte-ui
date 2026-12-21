@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Component, Snippet } from 'svelte';
 	import TrendingUpIcon from '@lucide/svelte/icons/trending-up';
+	import MinusIcon from '@lucide/svelte/icons/minus';
 	import TrendingDownIcon from '@lucide/svelte/icons/trending-down';
 	import * as Card from '#lib/components/card/index.js';
 	import { cn } from '#lib/utils.js';
@@ -8,8 +9,10 @@
 	type Props = {
 		label: string;
 		value: string | number;
-		/** Change vs. previous period, in percent. Positive = up. */
+		/** Change vs. previous period, in percent. Positive = up, 0 = no change (gray). */
 		delta?: number;
+		/** For numbers that should go down, like churn or cost: a drop is green and a rise is red. */
+		lowerIsBetter?: boolean;
 		/** Small caption under the value, e.g. "vs. last month". */
 		caption?: string;
 		icon?: Component;
@@ -17,8 +20,18 @@
 		class?: string;
 	};
 
-	let { label, value, delta, caption, icon: Icon, children, class: className }: Props = $props();
-	const up = $derived((delta ?? 0) >= 0);
+	let {
+		label,
+		value,
+		delta,
+		lowerIsBetter = false,
+		caption,
+		icon: Icon,
+		children,
+		class: className
+	}: Props = $props();
+	const TrendIcon = $derived(!delta ? MinusIcon : delta > 0 ? TrendingUpIcon : TrendingDownIcon);
+	const good = $derived(lowerIsBetter ? (delta ?? 0) < 0 : (delta ?? 0) > 0);
 </script>
 
 <Card.Root data-slot="stat-card" class={cn('gap-3', className)}>
@@ -38,11 +51,11 @@
 				<span
 					class={cn(
 						'inline-flex items-center gap-1 font-medium',
-						up ? 'text-success' : 'text-destructive'
+						delta !== 0 && (good ? 'text-success-text' : 'text-destructive-text')
 					)}
 				>
-					{#if up}<TrendingUpIcon class="size-4" />{:else}<TrendingDownIcon class="size-4" />{/if}
-					{up ? '+' : ''}{delta}%
+					<TrendIcon class="size-4" aria-hidden="true" />
+					{delta > 0 ? '+' : ''}{delta}%
 				</span>
 			{/if}
 			{#if caption}<span>{caption}</span>{/if}

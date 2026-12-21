@@ -31,7 +31,7 @@
 		id={field?.errorId}
 		role="alert"
 		data-slot="field-error"
-		class={cn('text-subhead font-medium text-destructive', className)}
+		class={cn('text-subhead font-medium text-destructive-text', className)}
 		{...restProps}
 	>
 		{#if children}
@@ -40,7 +40,7 @@
 			{messages[0]}
 		{:else}
 			<ul class="ml-4 list-disc">
-				{#each messages as message (message)}
+				{#each messages as message, i (i)}
 					<li>{message}</li>
 				{/each}
 			</ul>

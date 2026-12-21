@@ -6,6 +6,7 @@
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import IconSwap from '#lib/components/icon-swap/icon-swap.svelte';
 	import { useHeader } from './context.svelte.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
@@ -13,6 +14,8 @@
 		onclick,
 		...restProps
 	}: WithElementRef<HTMLButtonAttributes, HTMLButtonElement> = $props();
+
+	const strings = useStrings();
 
 	const header = useHeader();
 </script>
@@ -22,7 +25,7 @@
 	bind:this={ref}
 	type="button"
 	data-slot="header-menu-toggle"
-	aria-label={header.menuOpen ? 'Close menu' : 'Open menu'}
+	aria-label={header.menuOpen ? strings.closeMenu : strings.openMenu}
 	aria-expanded={header.menuOpen}
 	aria-controls={header.menuId}
 	class={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), '@3xl/header:hidden', className)}

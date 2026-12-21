@@ -10,6 +10,7 @@
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import { toggleTheme } from '#lib/theme-mode.js';
 	import IconSwap from '#lib/components/icon-swap/icon-swap.svelte';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	type Props = Omit<WithElementRef<HTMLButtonAttributes, HTMLButtonElement>, 'children'> & {
 		variant?: ButtonVariant;
@@ -22,11 +23,13 @@
 		ref = $bindable(null),
 		variant = 'ghost',
 		size = 'icon',
-		label = 'Toggle dark mode',
+		label,
 		class: className,
 		onclick,
 		...restProps
 	}: Props = $props();
+
+	const strings = useStrings();
 
 	let icons = $state<HTMLElement | null>(null);
 </script>
@@ -40,8 +43,8 @@
 	bind:this={ref}
 	type="button"
 	data-slot="theme-toggle"
-	aria-label={label}
-	title={label}
+	aria-label={label ?? strings.toggleTheme}
+	title={label ?? strings.toggleTheme}
 	class={cn(buttonVariants({ variant, size }), className)}
 	onclick={(event) => {
 		onclick?.(event);

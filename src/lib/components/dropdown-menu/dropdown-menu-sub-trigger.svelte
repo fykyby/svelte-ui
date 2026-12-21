@@ -23,7 +23,7 @@
 	data-slot="dropdown-menu-sub-trigger"
 	data-inset={inset}
 	class={cn(
-		"relative flex items-center gap-2.5 rounded-item px-3 py-2 text-subhead outline-hidden transition-colors duration-150 select-none after:absolute after:-inset-x-2 after:inset-y-0 after:hidden after:cursor-default data-highlighted:bg-fill-strong data-inset:pl-9 data-open:bg-fill-strong data-open:after:block data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+		"relative flex items-center gap-2.5 rounded-item px-3 py-2 text-subhead outline-hidden transition-colors duration-150 select-none after:absolute after:-inset-x-2 after:inset-y-0 after:hidden after:cursor-default data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:pl-9 data-open:bg-accent data-open:after:block data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
 		className
 	)}
 	{...restProps}

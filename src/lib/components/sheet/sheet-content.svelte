@@ -6,6 +6,7 @@
 	import DialogOverlay from '#lib/components/dialog/dialog-overlay.svelte';
 	import DialogPortal from '#lib/components/dialog/dialog-portal.svelte';
 	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
@@ -26,6 +27,8 @@
 		children: Snippet;
 		showCloseButton?: boolean;
 	} = $props();
+
+	const strings = useStrings();
 
 	const sides = {
 		top: 'inset-x-0 top-0 max-h-[85svh] data-open:slide-in-from-top data-closed:slide-out-to-top',
@@ -67,6 +70,8 @@
 				class={cn(
 					// The Footer sits at the bottom of a tall sheet.
 					'relative mx-auto flex w-full max-w-(--reading-width) flex-1 flex-col gap-(--card-padding) [&>[data-slot=dialog-footer]]:mt-auto',
+					// Room for the close button, as in Dialog.
+					showCloseButton && '**:data-[slot=dialog-title]:pr-11',
 					className
 				)}
 			>
@@ -77,7 +82,7 @@
 							<!-- Beside the title, as in a Dialog: 4px above the column's top. -->
 							<Button variant="secondary" class="absolute -top-1 right-0" size="icon-sm" {...props}>
 								<XIcon />
-								<span class="sr-only">Close</span>
+								<span class="sr-only">{strings.close}</span>
 							</Button>
 						{/snippet}
 					</DialogPrimitive.Close>

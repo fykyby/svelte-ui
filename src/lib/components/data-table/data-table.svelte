@@ -3,6 +3,7 @@
 		type Column,
 		type ColumnDef,
 		type PaginationState,
+		type RowSelectionState,
 		type SortingState,
 		type Table as TanstackTable,
 		getCoreRowModel,
@@ -19,7 +20,10 @@
 	import * as Table from '#lib/components/table/index.js';
 	import { Input } from '#lib/components/input/index.js';
 	import { Button } from '#lib/components/button/index.js';
+	import { Checkbox } from '#lib/components/checkbox/index.js';
+	import { Skeleton } from '#lib/components/skeleton/index.js';
 	import { cn } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	type Props = {
 		/** Rows to display. */
@@ -31,6 +35,14 @@
 		searchPlaceholder?: string;
 		/** Rows per page. Set to 0 to disable pagination. */
 		pageSize?: number;
+		/** The data is on its way: shows placeholder rows, or fades the rows already there. */
+		loading?: boolean;
+		/** Add a checkbox to each row, and one in the header for all of them. */
+		selectable?: boolean;
+		/** Ids of the selected rows. */
+		selected?: string[];
+		/** A row's id. Defaults to its position in `data`: set it when the data can change. */
+		getRowId?: (row: TData) => string;
 		/** Extra toolbar content (filters, actions), rendered right of the search box. */
 		toolbar?: Snippet<[TanstackTable<TData>]>;
 		/** Rendered when there are no rows. */
@@ -42,12 +54,18 @@
 		data,
 		columns,
 		searchable = true,
-		searchPlaceholder = 'Search…',
+		searchPlaceholder,
 		pageSize = 10,
+		loading = false,
+		selectable = false,
+		selected = $bindable([]),
+		getRowId,
 		toolbar,
 		empty,
 		class: className
 	}: Props = $props();
+
+	const strings = useStrings();
 
 	let sorting = $state<SortingState>([]);
 
@@ -64,6 +82,11 @@
 	});
 
 	const paginated = $derived(pageSize > 0);
+	const columnCount = $derived(columns.length + (selectable ? 1 : 0));
+
+	const rowSelection = $derived<RowSelectionState>(
+		Object.fromEntries(selected.map((id) => [id, true]))
+	);
 
 	const table = createSvelteTable({
 		get data() {
@@ -81,7 +104,17 @@
 			},
 			get pagination() {
 				return pagination;
+			},
+			get rowSelection() {
+				return rowSelection;
 			}
+		},
+		get getRowId() {
+			return getRowId;
+		},
+		onRowSelectionChange: (u) => {
+			const next = typeof u === 'function' ? u(rowSelection) : u;
+			selected = Object.keys(next).filter((id) => next[id]);
 		},
 		onSortingChange: (u) => (sorting = typeof u === 'function' ? u(sorting) : u),
 		onGlobalFilterChange: (u: string | ((old: string) => string)) =>
@@ -94,11 +127,19 @@
 			return paginated ? getPaginationRowModel() : undefined;
 		}
 	});
+
+	// Follow the prop when it changes. setPageSize keeps the first visible row on the page.
+	$effect.pre(() => {
+		const size = pageSize;
+		untrack(() => {
+			if (size > 0 && size !== pagination.pageSize) table.setPageSize(size);
+		});
+	});
 </script>
 
 <div data-slot="data-table" class={cn('flex flex-col gap-4', className)}>
 	{#if searchable || toolbar}
-		<div class="flex flex-wrap items-center gap-2">
+		<div class="flex flex-wrap items-center gap-3">
 			{#if searchable}
 				<div class="relative w-full max-w-xs">
 					<SearchIcon
@@ -106,7 +147,9 @@
 					/>
 					<Input
 						class="pl-10"
-						placeholder={searchPlaceholder}
+						type="search"
+						placeholder={searchPlaceholder ?? strings.search}
+						aria-label={searchPlaceholder ?? strings.search}
 						bind:value={() => globalFilter, (v: string) => table.setGlobalFilter(v)}
 					/>
 				</div>
@@ -115,11 +158,25 @@
 		</div>
 	{/if}
 
-	<div class="overflow-hidden rounded-card glass">
+	<div class="overflow-hidden rounded-card glass" aria-busy={loading || undefined}>
 		<Table.Root>
 			<Table.Header>
 				{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 					<Table.Row>
+						{#if selectable}
+							<Table.Head class="w-0 pr-0">
+								{#if headerGroup.depth === table.getHeaderGroups().length - 1}
+									<Checkbox
+										aria-label={strings.selectAll}
+										disabled={!table.getFilteredRowModel().rows.length}
+										bind:checked={
+											() => table.getIsAllRowsSelected(), (v) => table.toggleAllRowsSelected(v)
+										}
+										bind:indeterminate={() => table.getIsSomeRowsSelected(), () => {}}
+									/>
+								{/if}
+							</Table.Head>
+						{/if}
 						{#each headerGroup.headers as header (header.id)}
 							<!-- aria-sort tells screen readers which column is sorted, and which way. -->
 							<Table.Head colspan={header.colSpan} aria-sort={ariaSort(header.column)}>
@@ -134,9 +191,23 @@
 					</Table.Row>
 				{/each}
 			</Table.Header>
-			<Table.Body>
+			<Table.Body
+				class={cn(
+					'transition-opacity duration-200 ease-glass',
+					loading && data.length && 'opacity-40'
+				)}
+			>
 				{#each table.getRowModel().rows as row (row.id)}
 					<Table.Row data-state={row.getIsSelected() && 'selected'}>
+						{#if selectable}
+							<Table.Cell class="w-0 pr-0">
+								<Checkbox
+									aria-label={strings.selectRow}
+									disabled={!row.getCanSelect()}
+									bind:checked={() => row.getIsSelected(), (v) => row.toggleSelected(v)}
+								/>
+							</Table.Cell>
+						{/if}
 						{#each row.getVisibleCells() as cell (cell.id)}
 							<Table.Cell>
 								<FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
@@ -144,44 +215,63 @@
 						{/each}
 					</Table.Row>
 				{:else}
-					<Table.Row>
-						<Table.Cell colspan={columns.length} class="h-24 text-center text-muted-foreground">
-							{#if empty}{@render empty()}{:else}No results.{/if}
-						</Table.Cell>
-					</Table.Row>
+					{#if loading}
+						{#each { length: Math.min(pageSize || 5, 10) }, i (i)}
+							<Table.Row>
+								{#each { length: columnCount }, c (c)}
+									<!-- A line of text's height, so the table keeps its size when the rows arrive. -->
+									<Table.Cell><Skeleton class="my-0.5 h-4 rounded-control" /></Table.Cell>
+								{/each}
+							</Table.Row>
+						{/each}
+					{:else}
+						<Table.Row>
+							<Table.Cell colspan={columnCount} class="h-24 text-center text-muted-foreground">
+								{#if empty}{@render empty()}{:else}{strings.noResults}{/if}
+							</Table.Cell>
+						</Table.Row>
+					{/if}
 				{/each}
 			</Table.Body>
 		</Table.Root>
 	</div>
 
-	{#if paginated}
-		<div class="flex items-center justify-between gap-2 px-1 text-subhead text-muted-foreground">
-			<span>
-				{table.getFilteredRowModel().rows.length} row(s)
+	{#if paginated || selectable}
+		<div
+			class="flex min-h-8 items-center justify-between gap-3 px-1 text-subhead text-muted-foreground"
+		>
+			<span role="status">
+				{#if loading && !data.length}{strings.loading}{:else if selected.length}{strings.selectedCount(
+						selected.length,
+						data.length
+					)}{:else}{strings.rowCount(table.getFilteredRowModel().rows.length)}{/if}
 			</span>
-			<div class="flex items-center gap-2">
-				<span class="mr-1 tabular-nums">
-					Page {table.getState().pagination.pageIndex + 1} of {Math.max(table.getPageCount(), 1)}
-				</span>
-				<Button
-					variant="outline"
-					size="icon-sm"
-					aria-label="Previous page"
-					disabled={!table.getCanPreviousPage()}
-					onclick={() => table.previousPage()}
-				>
-					<ChevronLeftIcon />
-				</Button>
-				<Button
-					variant="outline"
-					size="icon-sm"
-					aria-label="Next page"
-					disabled={!table.getCanNextPage()}
-					onclick={() => table.nextPage()}
-				>
-					<ChevronRightIcon />
-				</Button>
-			</div>
+			{#if paginated}<div class="flex items-center gap-3">
+					<span class="tabular-nums">
+						{strings.pageOf(
+							table.getState().pagination.pageIndex + 1,
+							Math.max(table.getPageCount(), 1)
+						)}
+					</span>
+					<Button
+						variant="outline"
+						size="icon-sm"
+						aria-label={strings.previousPage}
+						disabled={!table.getCanPreviousPage()}
+						onclick={() => table.previousPage()}
+					>
+						<ChevronLeftIcon />
+					</Button>
+					<Button
+						variant="outline"
+						size="icon-sm"
+						aria-label={strings.nextPage}
+						disabled={!table.getCanNextPage()}
+						onclick={() => table.nextPage()}
+					>
+						<ChevronRightIcon />
+					</Button>
+				</div>{/if}
 		</div>
 	{/if}
 </div>

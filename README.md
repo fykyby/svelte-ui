@@ -6,11 +6,33 @@ It's built on [shadcn-svelte](https://shadcn-svelte.com) and [Bits UI](https://b
 
 ## Usage
 
-The kit needs Svelte 5 and Tailwind CSS v4. Import the theme in your app's CSS:
+The kit needs Svelte 5.33 or later and Tailwind CSS v4.
+
+```sh
+npm install @fykyby/svelte-ui
+```
+
+Import the theme in your app's CSS:
 
 ```css
 @import 'tailwindcss';
 @import '@fykyby/svelte-ui/theme.css';
+```
+
+Add the theme watcher, the toast container and the tooltip provider to your root layout, once:
+
+```svelte
+<script>
+	import { ModeWatcher, Toast, Tooltip } from '@fykyby/svelte-ui';
+
+	let { children } = $props();
+</script>
+
+<ModeWatcher synchronousModeChanges disableTransitions={false} />
+<Toast.Toaster />
+<Tooltip.Provider>
+	{@render children()}
+</Tooltip.Provider>
 ```
 
 Then use the components:

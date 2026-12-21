@@ -8,6 +8,7 @@
 	import ContentView from '#lib/internal/content.svelte';
 	import { cn, type Content, type WithElementRef } from '#lib/utils.js';
 	import { bannerVariants } from './variants.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	type Props = WithElementRef<Omit<HTMLAttributes<HTMLDivElement>, 'title'>> & {
 		/**
@@ -41,11 +42,13 @@
 		dismissible = false,
 		open = $bindable(true),
 		ondismiss,
-		dismissLabel = 'Dismiss',
+		dismissLabel,
 		class: className,
 		children,
 		...restProps
 	}: Props = $props();
+
+	const strings = useStrings();
 
 	const bar = $derived(variant === 'bar');
 	// The bar puts actions beside the message; a floating banner stacks them under it.
@@ -103,7 +106,7 @@
 				}}
 			>
 				<XIcon />
-				<span class="sr-only">{dismissLabel}</span>
+				<span class="sr-only">{dismissLabel ?? strings.dismiss}</span>
 			</Button>
 		{/if}
 	</div>

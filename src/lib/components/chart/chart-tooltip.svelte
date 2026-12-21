@@ -20,6 +20,7 @@
 		label,
 		labelFormatter = defaultFormatter,
 		labelClassName,
+		valueFormatter,
 		formatter,
 		nameKey,
 		color,
@@ -35,6 +36,8 @@
 		labelFormatter?:
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			((value: any, payload: TooltipPayload[]) => string | number | Snippet) | null;
+		/** Format each value, e.g. as money. For full control of a row, use `formatter`. */
+		valueFormatter?: (value: number) => string;
 		formatter?: Snippet<
 			[
 				{
@@ -51,10 +54,10 @@
 	const chart = useChart();
 	const chartCtx = getChartContext();
 
-	// Filter to series with defined values (important for item-based charts like Pie/Arc
-	// where only the hovered item has a value)
+	// Only series with a value here: a line can have gaps (null), and in item-based charts like
+	// Pie/Arc only the hovered item has one.
 	const visibleSeries = $derived(
-		chartCtx.tooltip.series.filter((s: TooltipPayload) => s.value !== undefined)
+		chartCtx.tooltip.series.filter((s: TooltipPayload) => s.value != null)
 	);
 
 	const formattedLabel = $derived.by(() => {
@@ -131,7 +134,7 @@
 						indicator === 'dot' && 'items-center'
 					)}
 				>
-					{#if formatter && item.value !== undefined && item.label}
+					{#if formatter && item.value != null && item.label}
 						{@render formatter({
 							value: item.value,
 							name: item.label,
@@ -167,9 +170,9 @@
 									{itemConfig?.label || item.label}
 								</span>
 							</div>
-							{#if item.value !== undefined}
+							{#if item.value != null}
 								<span class="font-mono font-medium text-foreground tabular-nums">
-									{item.value.toLocaleString()}
+									{valueFormatter ? valueFormatter(item.value) : item.value.toLocaleString()}
 								</span>
 							{/if}
 						</div>

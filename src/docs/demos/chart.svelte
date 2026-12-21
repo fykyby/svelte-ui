@@ -37,7 +37,7 @@
 	<Card.Root>
 		<Card.Header>
 			<Card.Title>Revenue</Card.Title>
-			<Card.Description>Bar chart, $k per month</Card.Description>
+			<Card.Description>Bar chart, per month</Card.Description>
 		</Card.Header>
 		<Card.Content>
 			<Chart.Root
@@ -45,6 +45,8 @@
 				data={revenue}
 				x="month"
 				series={[{ key: 'revenue', label: 'Revenue' }]}
+				yAxis
+				formatValue={(v) => `$${v}k`}
 			/>
 		</Card.Content>
 	</Card.Root>

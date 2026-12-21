@@ -4,7 +4,7 @@ import { cn } from '#lib/utils.js';
 
 /** The field: Input's pill. Text starts 16px in; the calendar button sits 4px from the end. */
 export const field =
-	'flex h-10 w-full min-w-0 items-center gap-1 rounded-control glass-thin pr-1 pl-4 text-subhead tabular-nums invalid-ring transition-[color,background-color,box-shadow] duration-200 ease-glass has-focus-visible:focus-ring-shown data-disabled:opacity-40';
+	'flex h-10 w-full min-w-0 items-center gap-1 rounded-control glass-thin pr-1 pl-4 text-subhead pointer-coarse:text-body tabular-nums invalid-ring transition-[color,background-color,box-shadow] duration-200 ease-glass has-focus-visible:focus-ring-shown data-disabled:opacity-40';
 
 /** One editable part (month, day, year). Separators (`literal`) are muted and not editable. */
 export const segment =
@@ -42,10 +42,10 @@ export const cell = cn(
  */
 export const day = cn(
 	'flex size-9 cursor-pointer items-center justify-center rounded-control text-subhead tabular-nums outline-none focus-ring transition-colors duration-150 ease-glass hover:bg-fill',
-	'data-today:font-semibold data-today:not-data-selected:text-primary',
+	'data-today:font-semibold data-today:not-data-selected:text-primary-text',
 	'data-outside-month:text-muted-foreground data-outside-month:opacity-60',
 	'data-selected:bg-primary data-selected:font-medium data-selected:text-primary-foreground data-selected:hover:bg-primary',
-	'data-range-middle:data-selected:bg-transparent data-range-middle:data-selected:text-foreground data-range-middle:data-selected:hover:bg-fill data-range-middle:data-selected:data-today:text-primary',
+	'data-range-middle:data-selected:bg-transparent data-range-middle:data-selected:text-foreground data-range-middle:data-selected:hover:bg-fill data-range-middle:data-selected:data-today:text-primary-text',
 	'data-disabled:pointer-events-none data-disabled:opacity-40 data-unavailable:text-muted-foreground data-unavailable:line-through'
 );
 

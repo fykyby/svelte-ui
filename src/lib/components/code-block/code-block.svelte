@@ -4,6 +4,7 @@
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import Button from '#lib/components/button/button.svelte';
 	import { cn, type WithElementRef } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
@@ -21,6 +22,8 @@
 		wrap?: boolean;
 	} = $props();
 
+	const strings = useStrings();
+
 	let copied = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -37,7 +40,7 @@
 </script>
 
 {#snippet copyButton(cls?: string)}
-	<Button variant="ghost" size="icon-sm" aria-label="Copy" class={cls} onclick={copy}>
+	<Button variant="ghost" size="icon-sm" aria-label={strings.copy} class={cls} onclick={copy}>
 		{#if copied}<CheckIcon />{:else}<CopyIcon />{/if}
 	</Button>
 {/snippet}
@@ -69,5 +72,5 @@
 			!title && 'pr-12',
 			wrap && 'break-words whitespace-pre-wrap'
 		)}><code>{code}</code></pre>
-	<span role="status" class="sr-only">{copied ? 'Copied' : ''}</span>
+	<span role="status" class="sr-only">{copied ? strings.copied : ''}</span>
 </div>

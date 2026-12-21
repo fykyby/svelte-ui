@@ -9,12 +9,13 @@
 	} from '#lib/components/button/variants.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import { useCarousel } from './context.svelte.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
 		variant = 'secondary',
 		size = 'icon',
-		'aria-label': ariaLabel = 'Previous slide',
+		'aria-label': ariaLabel,
 		class: className,
 		onclick,
 		children,
@@ -23,6 +24,8 @@
 		variant?: ButtonVariant;
 		size?: ButtonSize;
 	} = $props();
+
+	const strings = useStrings();
 
 	const carousel = useCarousel();
 </script>
@@ -33,7 +36,7 @@
 	bind:this={ref}
 	type="button"
 	data-slot="carousel-previous"
-	aria-label={ariaLabel}
+	aria-label={ariaLabel ?? strings.previousSlide}
 	disabled={!carousel.canScrollPrev}
 	class={cn(buttonVariants({ variant, size }), className)}
 	onclick={(e) => {

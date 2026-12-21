@@ -4,12 +4,15 @@
 	import { buttonVariants } from '#lib/components/button/variants.js';
 	import { getField } from '#lib/components/field/context.svelte.js';
 	import { cn, type WithoutChild } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
 		class: className,
 		...restProps
 	}: WithoutChild<ComboboxPrimitive.InputProps> = $props();
+
+	const strings = useStrings();
 
 	// Inside a <Field>: take its id, hint/error links and invalid state.
 	const field = getField();
@@ -20,12 +23,12 @@
 <div data-slot="combobox-input" class={cn('relative w-full', className)}>
 	<ComboboxPrimitive.Input
 		bind:ref
-		class="h-10 w-full min-w-0 rounded-control glass-thin pr-11 pl-4 text-subhead focus-ring invalid-ring transition-[color,background-color,box-shadow] duration-200 ease-glass placeholder:text-muted-foreground disabled:opacity-40"
+		class="h-10 w-full min-w-0 rounded-control glass-thin pr-11 pl-4 text-subhead focus-ring invalid-ring transition-[color,background-color,box-shadow] duration-200 ease-glass placeholder:text-muted-foreground disabled:opacity-40 pointer-coarse:text-body"
 		{...field?.controlProps}
 		{...restProps}
 	/>
 	<ComboboxPrimitive.Trigger
-		aria-label="Show options"
+		aria-label={strings.showOptions}
 		tabindex={-1}
 		class={cn(
 			buttonVariants({ variant: 'ghost', size: 'icon-sm' }),

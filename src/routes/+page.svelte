@@ -100,7 +100,7 @@
 <!-- Docked chrome: the header spans the window, and the sidebar sits on the window's left edge
      under it. The header's trigger sits 8px in, like the sidebar's rows below it. -->
 <Sidebar.Provider bind:open={sidebarOpen} class="block" shortcut={false}>
-	<Header.Root barClass="max-w-none pl-2">
+	<Header.Root barClass="max-w-none px-2">
 		<Sidebar.Trigger />
 		<Header.Brand href="#top">
 			svelte-ui

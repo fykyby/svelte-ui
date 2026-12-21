@@ -14,7 +14,7 @@
 <div
 	bind:this={ref}
 	data-slot="header-actions"
-	class={cn('ml-auto flex shrink-0 items-center gap-2', className)}
+	class={cn('ml-auto flex shrink-0 items-center gap-2 md:gap-3', className)}
 	{...restProps}
 >
 	{@render children?.()}

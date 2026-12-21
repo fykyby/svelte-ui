@@ -11,4 +11,4 @@
 	];
 </script>
 
-<LogoCloud.Root eyebrow="Trusted by more than 2,000 teams" {logos} />
+<LogoCloud.Root eyebrow="Trusted by more than 2,000 teams" {logos} spacing="compact" />

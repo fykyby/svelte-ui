@@ -2,13 +2,16 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import { useCarousel } from './context.svelte.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
-		'aria-label': ariaLabel = 'Slides',
+		'aria-label': ariaLabel,
 		class: className,
 		...restProps
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
+
+	const strings = useStrings();
 
 	const carousel = useCarousel();
 </script>
@@ -19,7 +22,7 @@
 	bind:this={ref}
 	data-slot="carousel-dots"
 	role="group"
-	aria-label={ariaLabel}
+	aria-label={ariaLabel ?? strings.slides}
 	class={cn('flex items-center gap-2', className)}
 	{...restProps}
 >
@@ -27,7 +30,7 @@
 		{@const current = i === carousel.selectedIndex}
 		<button
 			type="button"
-			aria-label="Go to slide {i + 1}"
+			aria-label={strings.goToSlide(i + 1)}
 			aria-current={current ? 'true' : undefined}
 			class={cn(
 				'relative h-2 rounded-control focus-ring transition-[width,background-color] duration-500 ease-spring after:absolute after:-inset-2',

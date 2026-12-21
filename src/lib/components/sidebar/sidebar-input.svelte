@@ -3,17 +3,20 @@
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import { Input } from '#lib/components/input/index.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
 		value = $bindable(''),
-		placeholder = 'Search…',
+		placeholder,
 		class: className,
 		...restProps
 	}: WithElementRef<Omit<HTMLInputAttributes, 'type' | 'files' | 'value'>> & {
 		/** The search text. */
 		value?: string;
 	} = $props();
+
+	const strings = useStrings();
 </script>
 
 <!-- A search field for the top of the sidebar. Its icon and text sit where a row's do (12px and
@@ -27,8 +30,8 @@
 		bind:ref
 		bind:value
 		type="search"
-		{placeholder}
-		aria-label={restProps['aria-label'] ?? placeholder}
+		placeholder={placeholder ?? strings.search}
+		aria-label={restProps['aria-label'] ?? placeholder ?? strings.search}
 		class={cn('pl-9.5', className)}
 		{...restProps}
 	/>

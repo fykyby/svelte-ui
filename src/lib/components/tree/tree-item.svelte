@@ -80,7 +80,7 @@
 	<div
 		data-slot="tree-row"
 		data-selected={selected || undefined}
-		class="flex h-8 cursor-default items-center gap-1.5 rounded-item px-2 text-subhead whitespace-nowrap transition-colors duration-150 ease-glass select-none hover:bg-fill data-selected:bg-fill-strong data-selected:font-medium [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground"
+		class="flex h-8 cursor-default items-center gap-1.5 rounded-item px-2 text-subhead whitespace-nowrap transition-colors duration-150 ease-glass select-none hover:bg-fill data-selected:bg-accent data-selected:font-medium data-selected:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground"
 		onclick={() => {
 			tree.select(value);
 			if (branch) open = !open;

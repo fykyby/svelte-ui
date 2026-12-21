@@ -12,6 +12,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import Link from '#lib/components/link/link.svelte';
 	import { cn, type Content } from '#lib/utils.js';
@@ -26,7 +27,9 @@
 		 * calmly together and work in dark mode. Turn off to show the images as they are.
 		 */
 		monochrome?: boolean;
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		/** Override how a single logo is rendered. */
 		item?: Snippet<[Logo]>;
 		class?: string;
@@ -39,6 +42,7 @@
 		logos,
 		monochrome = true,
 		tone,
+		spacing,
 		item,
 		class: className
 	}: Props = $props();
@@ -73,12 +77,12 @@
 {/snippet}
 
 <!-- "Trusted by" logos, usually right under the hero. -->
-<Section {tone} class={className} data-slot="logo-cloud">
+<Section {tone} {spacing} class={className} data-slot="logo-cloud">
 	{#if eyebrow || title || description}
 		<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />
 	{/if}
 	<ul class={cn('grid place-items-center gap-x-12 gap-y-8', cols)}>
-		{#each logos as logo (logo.alt)}
+		{#each logos as logo, i (i)}
 			<!-- 32px tall; a logo wider than its column shrinks to fit. -->
 			<li class="flex max-w-full min-w-0 justify-center">
 				{#if item}

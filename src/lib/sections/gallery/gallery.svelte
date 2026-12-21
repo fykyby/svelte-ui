@@ -14,23 +14,38 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import * as Dialog from '#lib/components/dialog/index.js';
 	import * as Carousel from '#lib/components/carousel/index.js';
 	import { cn, type Content } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	type Props = {
 		eyebrow?: Content;
 		title?: Content;
 		description?: Content;
 		images: GalleryImage[];
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		/** Override what a thumbnail shows. It stays the button that opens the viewer. */
 		item?: Snippet<[GalleryImage]>;
 		class?: string;
 	};
 
-	let { eyebrow, title, description, images, tone, item, class: className }: Props = $props();
+	let {
+		eyebrow,
+		title,
+		description,
+		images,
+		tone,
+		spacing,
+		item,
+		class: className
+	}: Props = $props();
+
+	const strings = useStrings();
 
 	const hasHeader = $derived(!!(eyebrow || title || description));
 
@@ -71,7 +86,7 @@
 	const nested = 'rounded-[calc(var(--radius-dialog)-var(--card-padding))]';
 </script>
 
-<Section {tone} class={className} data-slot="gallery">
+<Section {tone} {spacing} class={className} data-slot="gallery">
 	{#if hasHeader}<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />{/if}
 	<!-- Thumbnails are 24px apart, like a grid of cards. -->
 	<ul class="grid grid-cols-2 gap-6 lg:grid-cols-3">
@@ -114,13 +129,15 @@
 		<Carousel.Root
 			bind:api
 			opts={{ startIndex: start }}
-			aria-label="Images"
+			aria-label={strings.images}
 			class="grid gap-(--card-padding)"
 		>
 			<Dialog.Header>
-				<Dialog.Title class="tabular-nums">{current + 1} of {images.length}</Dialog.Title>
+				<Dialog.Title class="tabular-nums">
+					{strings.imageOf(current + 1, images.length)}
+				</Dialog.Title>
 				<Dialog.Description class="sr-only">
-					Use the arrow keys to move between images.
+					{strings.galleryHint}
 				</Dialog.Description>
 			</Dialog.Header>
 			<Carousel.Content>
@@ -139,8 +156,8 @@
 					<p class="text-subhead text-muted-foreground">{images[current].caption}</p>
 				{/if}
 				<div class="ml-auto flex gap-2">
-					<Carousel.Previous aria-label="Previous image" />
-					<Carousel.Next aria-label="Next image" />
+					<Carousel.Previous aria-label={strings.previousImage} />
+					<Carousel.Next aria-label={strings.nextImage} />
 				</div>
 			</div>
 		</Carousel.Root>

@@ -29,6 +29,10 @@
 		formatX?: (value: any) => string; // eslint-disable-line @typescript-eslint/no-explicit-any
 		/** Format the x value in the tooltip. Defaults to formatX, then to a readable date for dates. */
 		formatLabel?: (value: any) => string; // eslint-disable-line @typescript-eslint/no-explicit-any
+		/** Show the y axis, with a grid line at each value. */
+		yAxis?: boolean;
+		/** Format values in the tooltip and on the y axis, e.g. as money. */
+		formatValue?: (value: number) => string;
 		legend?: boolean;
 		class?: string;
 	};
@@ -41,6 +45,8 @@
 		stacked = false,
 		formatX,
 		formatLabel,
+		yAxis = false,
+		formatValue,
 		legend = false,
 		class: className
 	}: Props = $props();
@@ -54,6 +60,10 @@
 		) satisfies ChartConfig
 	);
 	const isTime = $derived(data[0]?.[x] instanceof Date);
+	// Room for the y axis labels, however long, so they start where the card's text does.
+	const padding = $derived(
+		yAxis ? { top: 8, right: 0, bottom: 20, left: 'auto' as const } : undefined
+	);
 	const seriesLayout = $derived(stacked ? 'stack' : 'overlap');
 
 	const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
@@ -72,18 +82,20 @@
 			{data}
 			{x}
 			xScale={scaleBand().padding(0.25)}
-			axis="x"
+			axis={yAxis ? true : 'x'}
+			{padding}
 			series={resolved}
 			{seriesLayout}
 			{legend}
 			props={{
 				bars: { stroke: 'none', rounded: stacked ? 'none' : 'all', radius: 6 },
 				highlight: { area: { fill: 'none' } },
-				xAxis: { format: formatX }
+				xAxis: { format: formatX },
+				yAxis: { format: formatValue }
 			}}
 		>
 			{#snippet tooltip()}
-				<ChartTooltip labelFormatter={tooltipLabel} />
+				<ChartTooltip labelFormatter={tooltipLabel} valueFormatter={formatValue} />
 			{/snippet}
 		</BarChart>
 	{:else if type === 'line'}
@@ -91,16 +103,18 @@
 			{data}
 			{x}
 			xScale={isTime ? scaleUtc() : undefined}
-			axis="x"
+			axis={yAxis ? true : 'x'}
+			{padding}
 			series={resolved}
 			{legend}
 			props={{
 				spline: { curve: curveNatural, class: 'stroke-2' },
-				xAxis: { format: formatX }
+				xAxis: { format: formatX },
+				yAxis: { format: formatValue }
 			}}
 		>
 			{#snippet tooltip()}
-				<ChartTooltip indicator="line" labelFormatter={tooltipLabel} />
+				<ChartTooltip indicator="line" labelFormatter={tooltipLabel} valueFormatter={formatValue} />
 			{/snippet}
 		</LineChart>
 	{:else}
@@ -108,17 +122,19 @@
 			{data}
 			{x}
 			xScale={isTime ? scaleUtc() : undefined}
-			axis="x"
+			axis={yAxis ? true : 'x'}
+			{padding}
 			series={resolved}
 			{seriesLayout}
 			{legend}
 			props={{
 				area: { curve: curveNatural, fillOpacity: 0.35, line: { class: 'stroke-1' } },
-				xAxis: { format: formatX }
+				xAxis: { format: formatX },
+				yAxis: { format: formatValue }
 			}}
 		>
 			{#snippet tooltip()}
-				<ChartTooltip indicator="line" labelFormatter={tooltipLabel} />
+				<ChartTooltip indicator="line" labelFormatter={tooltipLabel} valueFormatter={formatValue} />
 			{/snippet}
 		</AreaChart>
 	{/if}

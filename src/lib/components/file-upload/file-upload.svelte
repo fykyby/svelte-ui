@@ -6,6 +6,7 @@
 	import { buttonVariants } from '#lib/components/button/variants.js';
 	import { getField } from '#lib/components/field/context.svelte.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	type Props = WithElementRef<Omit<HTMLAttributes<HTMLDivElement>, 'children'>> & {
 		/** The chosen files. */
@@ -38,13 +39,15 @@
 		maxSize,
 		disabled = false,
 		name,
-		label = 'Drop files here, or click to choose',
+		label,
 		description,
 		onAccept,
 		onReject,
 		class: className,
 		...restProps
 	}: Props = $props();
+
+	const strings = useStrings();
 
 	// Inside a <Field>: its label, hint and error belong to the input.
 	const field = getField();
@@ -61,6 +64,7 @@
 		const fileName = file.name.toLowerCase();
 		return accept.split(',').some((raw) => {
 			const rule = raw.trim().toLowerCase();
+			if (rule === '*' || rule === '*/*') return true;
 			if (rule.startsWith('.')) return fileName.endsWith(rule);
 			if (rule.endsWith('/*')) return type.startsWith(rule.slice(0, -1));
 			return type === rule;
@@ -73,15 +77,15 @@
 		if (ok.length) {
 			const added = multiple ? ok : ok.slice(0, 1);
 			files = multiple ? [...files, ...added] : added;
-			syncInput();
 			onAccept?.(added);
 		}
+		// Also when nothing was added: the browser has put the rejected files in the input.
+		syncInput();
 		if (rejected.length) onReject?.(rejected);
 	}
 
 	function remove(index: number) {
 		files = files.filter((_, i) => i !== index);
-		syncInput();
 	}
 
 	// Keep the input holding the chosen files, so a form submits them.
@@ -91,6 +95,8 @@
 		files.forEach((f) => transfer.items.add(f));
 		input.files = transfer.files;
 	}
+	// Follows changes from outside too, like clearing `files` after a submit.
+	$effect(syncInput);
 
 	function size(bytes: number) {
 		if (bytes < 1024) return `${bytes} B`;
@@ -132,7 +138,7 @@
 			<UploadIcon />
 		</span>
 		<span class="flex flex-col gap-1">
-			<span class="text-subhead font-medium text-foreground">{label}</span>
+			<span class="text-subhead font-medium text-foreground">{label ?? strings.dropFiles}</span>
 			{#if description}
 				<span class="text-footnote text-muted-foreground">{description}</span>
 			{/if}
@@ -151,7 +157,7 @@
 		/>
 	</label>
 	{#if files.length}
-		<ul class="grid gap-2" aria-label="Chosen files">
+		<ul class="grid gap-2" aria-label={strings.chosenFiles}>
 			{#each files as file, i (file.name + file.size + file.lastModified + i)}
 				<li
 					class="flex h-10 items-center gap-3 rounded-control glass-thin pr-1.5 pl-4 text-subhead"
@@ -164,7 +170,7 @@
 					<button
 						type="button"
 						class={buttonVariants({ variant: 'ghost', size: 'icon-xs' })}
-						aria-label="Remove {file.name}"
+						aria-label={strings.removeFile(file.name)}
 						{disabled}
 						onclick={() => remove(i)}
 					>

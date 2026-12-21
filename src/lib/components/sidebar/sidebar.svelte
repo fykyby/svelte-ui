@@ -5,13 +5,14 @@
 	import { buttonVariants } from '#lib/components/button/variants.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import { useSidebar } from './context.svelte.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
 		collapsible = 'icon',
 		floating = false,
 		side = 'left',
-		label = 'Sidebar',
+		label,
 		class: className,
 		children,
 		...restProps
@@ -29,6 +30,8 @@
 		label?: string;
 	} = $props();
 
+	const strings = useStrings();
+
 	const sidebar = useSidebar();
 	const collapsed = $derived(collapsible !== 'none' && sidebar.state === 'collapsed');
 	$effect.pre(() => {
@@ -36,7 +39,9 @@
 		sidebar.side = side;
 	});
 
-	const panel = 'flex h-full flex-col overflow-hidden text-sidebar-foreground';
+	// The glass surface in the sidebar's own colors.
+	const panel =
+		'flex h-full flex-col overflow-hidden text-sidebar-foreground [--glass-bg:var(--sidebar)] [--ring:var(--sidebar-ring)]';
 	// Docked, the edge line faces the page.
 	const dockedEdge = $derived(side === 'right' ? 'border-l' : 'border-r');
 </script>
@@ -67,19 +72,19 @@
 					floating && 'p-3'
 				)}
 			>
-				<DialogPrimitive.Title class="sr-only">{label}</DialogPrimitive.Title>
+				<DialogPrimitive.Title class="sr-only">{label ?? strings.sidebar}</DialogPrimitive.Title>
 				<div
 					class={cn(
 						panel,
 						floating
-							? 'rounded-chrome glass-thick'
-							: [dockedEdge, 'border-glass-edge glass glass-docked']
+							? 'rounded-chrome glass'
+							: [dockedEdge, 'border-sidebar-border glass glass-docked']
 					)}
 				>
 					<!-- Close sits 8px into the panel's outer corner: where a Header's Trigger sits in its bar. -->
 					<div class={cn('flex shrink-0 px-2 pt-2', side === 'right' && 'justify-end')}>
 						<DialogPrimitive.Close
-							aria-label="Close sidebar"
+							aria-label={strings.closeSidebar}
 							class={buttonVariants({ variant: 'ghost', size: 'icon' })}
 						>
 							<XIcon />
@@ -98,8 +103,11 @@
 		data-collapsible={collapsed ? collapsible : ''}
 		data-floating={floating}
 		data-side={side}
-		aria-label={label}
+		aria-label={label ?? strings.sidebar}
 		class={cn(
+			// The server doesn't know the window's width and always draws this one: keep it hidden on
+			// phones until the sheet takes over.
+			'max-md:hidden!',
 			// order-last puts a right sidebar after the page, wherever it is in the markup. justify-end
 			// keeps its panel on the window's edge while offcanvas shrinks it, so it slides out that way.
 			'data-[side=right]:order-last data-[side=right]:flex data-[side=right]:justify-end',
@@ -124,7 +132,7 @@
 						'rounded-chrome glass group-data-[collapsible=offcanvas]/sidebar:w-[calc(var(--sidebar-width)-1.5rem)]'
 					: [
 							dockedEdge,
-							'border-glass-edge glass glass-docked group-data-[collapsible=offcanvas]/sidebar:w-(--sidebar-width)'
+							'border-sidebar-border glass glass-docked group-data-[collapsible=offcanvas]/sidebar:w-(--sidebar-width)'
 						]
 			)}
 		>

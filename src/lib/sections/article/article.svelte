@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import Prose from '#lib/components/prose/prose.svelte';
 	import ReadingColumn from '#lib/internal/reading-column.svelte';
@@ -23,7 +24,9 @@
 		media?: Snippet;
 		/** In `split`, puts the media on the left. */
 		reverse?: boolean;
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		class?: string;
 	};
 
@@ -37,6 +40,7 @@
 		media,
 		reverse = false,
 		tone,
+		spacing,
 		class: className
 	}: Props = $props();
 
@@ -67,7 +71,7 @@
 	{/if}
 {/snippet}
 
-<Section {tone} class={className} data-slot="article" data-variant={variant}>
+<Section {tone} {spacing} class={className} data-slot="article" data-variant={variant}>
 	{#if variant === 'split'}
 		<!-- Top-aligned: centering media against a long text leaves it floating mid-page. -->
 		<div class="grid items-start gap-16 lg:grid-cols-2">

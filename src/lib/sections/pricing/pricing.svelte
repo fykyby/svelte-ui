@@ -7,6 +7,7 @@
 	import type { Snippet } from 'svelte';
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import Heading from '#lib/components/heading/heading.svelte';
 	import Text from '#lib/components/text/text.svelte';
@@ -19,13 +20,24 @@
 		title?: Content;
 		description?: Content;
 		plans: Plan[];
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		/** Replace a plan's button, e.g. to handle clicks instead of linking. */
 		action?: Snippet<[Plan]>;
 		class?: string;
 	};
 
-	let { eyebrow, title, description, plans, tone, action, class: className }: Props = $props();
+	let {
+		eyebrow,
+		title,
+		description,
+		plans,
+		tone,
+		spacing,
+		action,
+		class: className
+	}: Props = $props();
 
 	// A lone plan is one centered column at the reading width; more plans fill the container.
 	const cols = $derived(
@@ -38,19 +50,19 @@
 	);
 </script>
 
-<Section {tone} class={className} data-slot="pricing">
+<Section {tone} {spacing} class={className} data-slot="pricing">
 	{#if eyebrow || title || description}
 		<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />
 	{/if}
 	<div class={cn('grid gap-6', cols)}>
-		{#each plans as plan (plan.name)}
+		{#each plans as plan, i (i)}
 			<div
 				data-featured={plan.featured || undefined}
 				class="flex flex-col gap-8 rounded-card glass p-(--card-padding)"
 			>
 				<div class="flex flex-col gap-4">
 					<div class="flex min-h-6 items-center justify-between gap-3">
-						<Heading level={3} size="headline" class="text-primary">{plan.name}</Heading>
+						<Heading level={3} size="headline" class="text-primary-text">{plan.name}</Heading>
 						{#if plan.featured && plan.badge}<Badge>{plan.badge}</Badge>{/if}
 					</div>
 					<p class="flex items-baseline gap-1">
@@ -65,9 +77,9 @@
 				</div>
 				{#if plan.features?.length}
 					<ul class="flex flex-col gap-3 text-subhead">
-						{#each plan.features as feature (feature)}
+						{#each plan.features as feature, j (j)}
 							<li class="flex gap-3">
-								<CheckIcon class="size-5 shrink-0 text-primary" aria-hidden="true" />
+								<CheckIcon class="size-5 shrink-0 text-primary-text" aria-hidden="true" />
 								{feature}
 							</li>
 						{/each}

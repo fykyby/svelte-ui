@@ -24,7 +24,7 @@
 	class={cn(
 		variant === 'top'
 			? triggerVariants()
-			: 'flex flex-col gap-0.5 rounded-item px-3 py-2.5 text-subhead font-medium text-foreground focus-ring transition-colors duration-150 ease-glass outline-none hover:bg-fill-strong data-active:bg-fill-strong',
+			: 'flex flex-col gap-0.5 rounded-item px-3 py-2.5 text-subhead font-medium text-foreground focus-ring transition-colors duration-150 ease-glass outline-none hover:bg-accent hover:text-accent-foreground data-active:bg-accent data-active:text-accent-foreground',
 		className
 	)}
 	{...restProps}

@@ -61,7 +61,7 @@
 			// Line at 20px: the center of a 16px icon 12px into the label. Then the same 8px gap as
 			// on the right (Sidebar.Content's padding), so a highlighted row sits evenly between.
 			nested &&
-				'ml-5 border-l border-glass-edge pl-2 transition-[margin,padding] duration-500 ease-spring group-data-[collapsible=icon]/sidebar:ml-0 group-data-[collapsible=icon]/sidebar:border-l-0 group-data-[collapsible=icon]/sidebar:pl-0',
+				'ml-5 border-l border-sidebar-border pl-2 transition-[margin,padding] duration-500 ease-spring group-data-[collapsible=icon]/sidebar:ml-0 group-data-[collapsible=icon]/sidebar:border-l-0 group-data-[collapsible=icon]/sidebar:pl-0',
 			(!shown || moving) && 'overflow-hidden'
 		)}
 	>

@@ -10,6 +10,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import { cn, type Content } from '#lib/utils.js';
 
@@ -27,7 +28,9 @@
 		stats: Stat[];
 		/** Image, chart or live component, for the `split` variant. */
 		media?: Snippet;
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		/** Override how a single stat is rendered. */
 		item?: Snippet<[Stat]>;
 		class?: string;
@@ -42,6 +45,7 @@
 		stats,
 		media,
 		tone,
+		spacing,
 		item,
 		class: className
 	}: Props = $props();
@@ -62,7 +66,7 @@
 	<!-- A stat is a term/value pair, so screen readers read "Creators on the platform: 8,000+".
 	     The value still shows first. -->
 	<dl class={cn('grid', card ? 'gap-6' : 'gap-12', cols)}>
-		{#each stats as stat (stat.label)}
+		{#each stats as stat, i (i)}
 			{#if item}
 				{@render item(stat)}
 			{:else}
@@ -80,7 +84,7 @@
 	</dl>
 {/snippet}
 
-<Section {tone} class={className} data-slot="stats" data-variant={variant}>
+<Section {tone} {spacing} class={className} data-slot="stats" data-variant={variant}>
 	{#if split}
 		<div class="grid items-center gap-16 lg:grid-cols-2">
 			<div>

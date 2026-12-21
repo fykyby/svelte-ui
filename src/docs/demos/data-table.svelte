@@ -39,6 +39,8 @@
 		render: () => `<div class="text-right font-medium tabular-nums">${params().value}</div>`
 	}));
 
+	let selected = $state<string[]>([]);
+
 	const columns: ColumnDef<Payment>[] = [
 		{ accessorKey: 'id', header: 'Invoice' },
 		{
@@ -72,4 +74,13 @@
 	];
 </script>
 
-<DataTable.Root class="w-full" {data} {columns} pageSize={5} searchPlaceholder="Search payments…" />
+<DataTable.Root
+	class="w-full"
+	{data}
+	{columns}
+	pageSize={5}
+	searchPlaceholder="Search payments…"
+	getRowId={(payment: Payment) => payment.id}
+	selectable
+	bind:selected
+/>

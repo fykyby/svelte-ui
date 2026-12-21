@@ -7,17 +7,29 @@
 	import { COLLISION_PADDING, POPOVER_GAP } from '#lib/internal/floating.js';
 	import { cn } from '#lib/utils.js';
 	import * as v from './variants.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		value = $bindable(),
 		placeholder = $bindable(),
 		open = $bindable(false),
+		startName,
+		endName,
+		'aria-label': ariaLabel,
 		class: className,
 		...restProps
 	}: Omit<DateRangePickerPrimitive.RootProps, 'children'> & {
+		/** Form field name for the start date, submitted as YYYY-MM-DD. */
+		startName?: string;
+		/** Form field name for the end date. */
+		endName?: string;
+		/** Accessible name, outside a Field. */
+		'aria-label'?: string;
 		/** Classes for the field. */
 		class?: string;
 	} = $props();
+
+	const strings = useStrings();
 
 	// Inside a <Field>: take its id, hint/error links and invalid state.
 	const field = getField();
@@ -43,10 +55,16 @@
 		data-slot="date-range-input"
 		class={cn(v.field, className)}
 		{...field?.controlProps}
+		aria-label={ariaLabel}
+		aria-labelledby={ariaLabel ? undefined : field?.labelId}
 	>
 		{#each ['start', 'end'] as const as type (type)}
 			{#if type === 'end'}<span aria-hidden="true" class="px-1 text-muted-foreground">–</span>{/if}
-			<DateRangePickerPrimitive.Input {type} class="flex items-center">
+			<DateRangePickerPrimitive.Input
+				{type}
+				name={type === 'start' ? startName : endName}
+				class="flex items-center"
+			>
 				{#snippet children({ segments })}
 					{#each segments as { part, value: text }, i (i)}
 						<DateRangePickerPrimitive.Segment {part} class={v.segment}>
@@ -56,7 +74,7 @@
 				{/snippet}
 			</DateRangePickerPrimitive.Input>
 		{/each}
-		<DateRangePickerPrimitive.Trigger aria-label="Open calendar" class={v.trigger}>
+		<DateRangePickerPrimitive.Trigger aria-label={strings.openCalendar} class={v.trigger}>
 			<CalendarIcon />
 		</DateRangePickerPrimitive.Trigger>
 	</div>
@@ -73,11 +91,14 @@
 			<DateRangePickerPrimitive.Calendar>
 				{#snippet children({ months, weekdays })}
 					<DateRangePickerPrimitive.Header class={v.header}>
-						<DateRangePickerPrimitive.PrevButton aria-label="Previous month" class={v.navButton}>
+						<DateRangePickerPrimitive.PrevButton
+							aria-label={strings.previousMonth}
+							class={v.navButton}
+						>
 							<ChevronLeftIcon />
 						</DateRangePickerPrimitive.PrevButton>
 						<DateRangePickerPrimitive.Heading class={v.heading} />
-						<DateRangePickerPrimitive.NextButton aria-label="Next month" class={v.navButton}>
+						<DateRangePickerPrimitive.NextButton aria-label={strings.nextMonth} class={v.navButton}>
 							<ChevronRightIcon />
 						</DateRangePickerPrimitive.NextButton>
 					</DateRangePickerPrimitive.Header>

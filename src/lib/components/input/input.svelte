@@ -29,7 +29,7 @@
 		bind:this={ref}
 		data-slot={dataSlot}
 		class={cn(
-			'h-10 w-full min-w-0 rounded-control glass-thin px-4 py-1 text-subhead focus-ring invalid-ring transition-[color,background-color,box-shadow,transform,scale,translate,opacity] duration-200 ease-glass file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-subhead file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:opacity-40',
+			'h-10 w-full min-w-0 rounded-control glass-thin px-4 py-1 text-subhead focus-ring invalid-ring transition-[color,background-color,box-shadow,transform,scale,translate,opacity] duration-200 ease-glass file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-subhead file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:opacity-40 pointer-coarse:text-body',
 			className
 		)}
 		type="file"
@@ -43,7 +43,7 @@
 		bind:this={ref}
 		data-slot={dataSlot}
 		class={cn(
-			'h-10 w-full min-w-0 rounded-control glass-thin px-4 py-1 text-subhead focus-ring invalid-ring transition-[color,background-color,box-shadow,transform,scale,translate,opacity] duration-200 ease-glass placeholder:text-muted-foreground disabled:opacity-40',
+			'h-10 w-full min-w-0 rounded-control glass-thin px-4 py-1 text-subhead focus-ring invalid-ring transition-[color,background-color,box-shadow,transform,scale,translate,opacity] duration-200 ease-glass placeholder:text-muted-foreground disabled:opacity-40 pointer-coarse:text-body',
 			className
 		)}
 		{type}

@@ -28,7 +28,7 @@
 	<ul class="flex list-none flex-col gap-4 pl-0">
 		{#each topics as [name, text] (name)}
 			<li class="m-0 flex gap-3 pl-0">
-				<CircleCheckIcon class="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+				<CircleCheckIcon class="mt-1 size-5 shrink-0 text-primary-text" aria-hidden="true" />
 				<span><strong>{name}</strong> {text}</span>
 			</li>
 		{/each}

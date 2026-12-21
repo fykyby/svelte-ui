@@ -26,7 +26,14 @@
 
 <svelte:window
 	onkeydown={(e: KeyboardEvent) => {
-		if (e.key === 'Escape') header.menuOpen = false;
+		if (e.key !== 'Escape' || !header.menuOpen) return;
+		// Closing removes the panel, so hand its focus back to the button that opened it.
+		const inPanel = document.getElementById(header.menuId)?.contains(document.activeElement);
+		header.menuOpen = false;
+		if (inPanel) ref?.querySelector<HTMLElement>('[data-slot=header-menu-toggle]')?.focus();
+	}}
+	onpointerdown={(e: PointerEvent) => {
+		if (header.menuOpen && !ref?.contains(e.target as Node)) header.menuOpen = false;
 	}}
 />
 
@@ -49,8 +56,12 @@
 >
 	<div
 		class={cn(
-			'@container/header relative mx-auto flex h-14 max-w-(--container-max) items-center gap-2 pr-2 pl-6',
-			floating && 'pointer-events-auto rounded-control glass',
+			'@container/header relative flex h-14 items-center gap-2',
+			floating
+				? 'pointer-events-auto mx-auto max-w-(--container-max) rounded-control glass pr-2 pl-6'
+				: // The same column as Section, so the brand and the last button line up with the page's
+					// content. On phones the last button is the menu icon, which has its own space around it.
+					'page-container max-md:pr-2',
 			barClass
 		)}
 	>

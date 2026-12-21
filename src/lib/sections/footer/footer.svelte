@@ -11,6 +11,7 @@
 	import Link from '#lib/components/link/link.svelte';
 	import ContentView from '#lib/internal/content.svelte';
 	import { cn, type Content, type HeadingLevel } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		columns = [],
@@ -32,11 +33,13 @@
 		/** Heading level of the column titles. */
 		level?: HeadingLevel;
 	} = $props();
+
+	const strings = useStrings();
 </script>
 
 <!-- The site footer: brand, columns of links, then a legal line. Same container as Section. -->
 <footer data-slot="footer" class={cn('border-t border-glass-edge', className)} {...restProps}>
-	<div class="mx-auto flex w-full max-w-(--container-max) flex-col gap-12 px-6 py-16">
+	<div class="page-container flex flex-col gap-12 py-16">
 		<div class="flex flex-col gap-12 md:flex-row md:justify-between">
 			{#if brand}
 				<div class="flex max-w-xs flex-col gap-3 text-subhead text-muted-foreground">
@@ -45,17 +48,17 @@
 			{/if}
 			{#if columns.length}
 				<nav
-					aria-label="Footer"
+					aria-label={strings.footer}
 					class="grid grid-cols-2 gap-x-12 gap-y-8 text-subhead sm:grid-cols-[repeat(var(--cols),minmax(0,auto))]"
 					style:--cols={columns.length}
 				>
-					{#each columns as column (column.title)}
+					{#each columns as column, i (i)}
 						<div class="flex flex-col gap-3">
 							<svelte:element this={`h${level}`} class="font-semibold text-foreground">
 								{column.title}
 							</svelte:element>
 							<ul class="flex flex-col gap-3">
-								{#each column.links as link (link.href + link.label)}
+								{#each column.links as link, j (j)}
 									<li>
 										<Link
 											href={link.href}

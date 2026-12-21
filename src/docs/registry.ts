@@ -107,7 +107,7 @@ export const parts: DocPart[] = [
 					entry(
 						'chart',
 						'Chart',
-						'Area, line and bar charts in the theme chart colors. Container and Tooltip style your own LayerChart charts the same way.'
+						'Area, line and bar charts in the theme chart colors, with an optional y axis. Container and Tooltip style your own LayerChart charts the same way.'
 					),
 					entry('checkbox', 'Checkbox', 'Toggle an option on or off in a form.'),
 					entry(
@@ -125,7 +125,7 @@ export const parts: DocPart[] = [
 					entry(
 						'data-table',
 						'Data table',
-						'Search, sorting and pagination on TanStack Table. Columns can render any component.'
+						'Search, sorting, row selection and pagination on TanStack Table. Columns can render any component. Set loading while the data is on its way.'
 					),
 					entry(
 						'date-input',
@@ -192,14 +192,23 @@ export const parts: DocPart[] = [
 					entry(
 						'pagination',
 						'Pagination',
-						'Move through pages of results. Long runs of pages collapse to an ellipsis.'
+						'Move through pages of results. Long runs of pages collapse to an ellipsis. Pass href to make the pages links.',
+						false,
+						[
+							['pagination', 'Buttons'],
+							['pagination-links', 'Links']
+						]
 					),
 					entry(
 						'popover',
 						'Popover',
 						'A panel that opens from a button, for a short form, details or settings. Add Header, Title and Description for a heading.'
 					),
-					entry('progress', 'Progress', 'How far along a task is.'),
+					entry(
+						'progress',
+						'Progress',
+						'How far along a task is. Pass null as the value when you can’t tell.'
+					),
 					entry('prose', 'Prose', 'Styles plain HTML such as rendered Markdown, posts and docs.'),
 					entry('radio-group', 'Radio group', 'Pick one of a few options, all visible at once.'),
 					entry('select', 'Select', 'Pick one option from a list.'),
@@ -237,7 +246,16 @@ export const parts: DocPart[] = [
 						'Spinner',
 						'Shows something is happening when there is no layout to hold, like in a button.'
 					),
-					entry('stat-card', 'Stat card', 'A KPI with label, value, change and optional icon.'),
+					entry(
+						'stat-card',
+						'Stat card',
+						'A KPI with label, value, change and optional icon. Set lowerIsBetter for numbers that should go down.'
+					),
+					entry(
+						'strings',
+						'Strings',
+						'Translates the text the kit writes itself, like button labels and screen reader text. Anything you leave out stays in English.'
+					),
 					entry('switch', 'Switch', 'An instant on/off setting, in two sizes.'),
 					entry('table', 'Table', 'Plain, styled table markup for simple lists.'),
 					entry('tabs', 'Tabs', 'Switch between related views.'),

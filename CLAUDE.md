@@ -49,6 +49,8 @@ Fix any mismatch before reporting the work as finished.
 - **Semantics first:**
   - Follow the content rules in `DESIGN.md` (real elements, `level` props, underlined links, status roles). Titles take `HeadingLevel`.
   - Form controls read the `Field` context for their id, `aria-describedby` and `aria-invalid`.
+- **Text the component writes itself** (button labels, screen reader text) comes from `useStrings()` in `components/strings/context.ts`, never a literal in the markup. Add new ones to `defaultStrings`.
+- **Keys:** key `{#each}` over content the app passes in by index, never by its text: two items may share it, and duplicate keys crash.
 - **Polymorphism:** offer a `child` snippet (like Bits UI) rather than an `as` prop on interactive components.
 - **Sections take content the same way.** Read the section next to yours before adding a prop, and use its name, type and rendering:
   - Text slots (`eyebrow`, `title`, `description`, `copyright`) are `Content` (`string | Snippet`, from `utils.ts`), rendered with `internal/content.svelte`. A string covers plain text; a snippet allows a badge, link or emphasis.
@@ -57,6 +59,7 @@ Fix any mismatch before reporting the work as finished.
   - Everything is optional except what the thing can't exist without (a quote, a post's title, a stat's value and label). Leave any part out and nothing renders in its place: no empty wrapper, gap or separator. Section-level: eyebrow and description are always optional; title is required only in Hero and CTA.
   - Demos use real-looking placeholder content, including images (SVGs in `static/demo/`, passed as plain URLs like `/demo/avatar-1.svg`), so every optional part is shown working.
   - Every section draws its eyebrow, title and description with `Section.Header` (`level={1}` for the hero), never its own markup, so they look the same everywhere.
+  - Every section takes `spacing` and passes it to `Section`.
   - Layout is `variant`; anything that combines with any layout (a card surface, icon placement) is its own prop.
   - Widths use the two width tokens from `DESIGN.md`. Article and FAQ get `--reading-width` through `internal/reading-column.svelte`, and section headers apply it themselves.
 - **New text styles:** if you add one, add it to `textStyles` in `utils.ts` too, so `cn` and `tv` merge it as a font size.

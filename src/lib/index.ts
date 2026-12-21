@@ -5,6 +5,9 @@
 
 export { cn, textStyles, type Content, type HeadingLevel, type TextStyle } from './utils.js';
 export { toggleTheme, setTheme } from './theme-mode.js';
+export { ModeWatcher } from 'mode-watcher';
+// Translates the text the kit writes itself.
+export * as Strings from './components/strings/index.js';
 
 // ── Components: actions ──────────────────────────────────────────────────────
 export * as Button from './components/button/index.js';

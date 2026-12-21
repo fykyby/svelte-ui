@@ -16,9 +16,11 @@
 	import type { Snippet } from 'svelte';
 	import StarIcon from '@lucide/svelte/icons/star';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import Person from '#lib/internal/person.svelte';
 	import { cn, type Content } from '#lib/utils.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	type Props = {
 		/**
@@ -32,7 +34,9 @@
 		title?: Content;
 		description?: Content;
 		testimonials: Testimonial[];
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		/** Override how a single testimonial is rendered. */
 		item?: Snippet<[Testimonial]>;
 		class?: string;
@@ -46,9 +50,12 @@
 		description,
 		testimonials,
 		tone,
+		spacing,
 		item,
 		class: className
 	}: Props = $props();
+
+	const strings = useStrings();
 
 	const single = $derived(variant === 'single');
 	const hasHeader = $derived(!!(eyebrow || title || description));
@@ -64,10 +71,10 @@
 	);
 </script>
 
-<Section {tone} class={className} data-slot="testimonials" data-variant={variant}>
+<Section {tone} {spacing} class={className} data-slot="testimonials" data-variant={variant}>
 	{#if hasHeader}<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />{/if}
 	<div class={cn('grid', card ? 'gap-6' : 'gap-12', cols)}>
-		{#each testimonials as testimonial (testimonial.quote)}
+		{#each testimonials as testimonial, i (i)}
 			{#if item}
 				{@render item(testimonial)}
 			{:else}
@@ -80,9 +87,13 @@
 				>
 					{#if testimonial.rating}
 						{@const rating = Math.round(Math.min(Math.max(testimonial.rating, 0), 5))}
-						<div class="flex gap-1 text-primary" role="img" aria-label="{rating} out of 5 stars">
-							{#each { length: 5 }, i (i)}
-								<StarIcon class={cn('size-5', i < rating ? 'fill-current' : 'opacity-25')} />
+						<div
+							class="flex gap-1 text-primary-text"
+							role="img"
+							aria-label={strings.rating(rating)}
+						>
+							{#each { length: 5 }, star (star)}
+								<StarIcon class={cn('size-5', star < rating ? 'fill-current' : 'opacity-25')} />
 							{/each}
 						</div>
 					{/if}

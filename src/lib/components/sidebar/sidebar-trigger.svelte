@@ -5,6 +5,7 @@
 	import { buttonVariants } from '#lib/components/button/variants.js';
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import { useSidebar } from './context.svelte.js';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
@@ -14,6 +15,8 @@
 		...restProps
 	}: WithElementRef<HTMLButtonAttributes, HTMLButtonElement> = $props();
 
+	const strings = useStrings();
+
 	const sidebar = useSidebar();
 </script>
 
@@ -21,7 +24,7 @@
 	bind:this={ref}
 	type="button"
 	data-slot="sidebar-trigger"
-	aria-label="Toggle sidebar"
+	aria-label={strings.toggleSidebar}
 	aria-expanded={sidebar.isMobile ? sidebar.openMobile : sidebar.open}
 	class={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), className)}
 	onclick={(e) => {

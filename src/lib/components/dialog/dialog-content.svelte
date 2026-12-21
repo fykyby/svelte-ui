@@ -8,6 +8,7 @@
 	import { dialogPanel } from './variants.js';
 	import type { Snippet } from 'svelte';
 	import type { ComponentProps } from 'svelte';
+	import { useStrings } from '#lib/components/strings/context.js';
 
 	let {
 		ref = $bindable(null),
@@ -21,6 +22,8 @@
 		children: Snippet;
 		showCloseButton?: boolean;
 	} = $props();
+
+	const strings = useStrings();
 </script>
 
 <DialogPortal {...portalProps}>
@@ -28,7 +31,12 @@
 	<DialogPrimitive.Content
 		bind:ref
 		data-slot="dialog-content"
-		class={cn(dialogPanel, className)}
+		class={cn(
+			dialogPanel,
+			// Room for the close button (32px) and 12px before it, so a long title wraps beside it.
+			showCloseButton && '**:data-[slot=dialog-title]:pr-11',
+			className
+		)}
 		{...restProps}
 	>
 		{@render children?.()}
@@ -42,7 +50,7 @@
 						{...props}
 					>
 						<XIcon />
-						<span class="sr-only">Close</span>
+						<span class="sr-only">{strings.close}</span>
 					</Button>
 				{/snippet}
 			</DialogPrimitive.Close>

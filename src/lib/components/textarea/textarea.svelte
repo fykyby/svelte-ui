@@ -19,7 +19,7 @@
 	bind:this={ref}
 	data-slot={dataSlot}
 	class={cn(
-		'flex field-sizing-content min-h-24 w-full rounded-field glass-thin px-4 py-3 text-subhead focus-ring invalid-ring transition-[color,background-color,box-shadow,transform,scale,translate,opacity] duration-200 ease-glass placeholder:text-muted-foreground disabled:opacity-40',
+		'flex field-sizing-content min-h-24 w-full rounded-field glass-thin px-4 py-3 text-subhead focus-ring invalid-ring transition-[color,background-color,box-shadow,transform,scale,translate,opacity] duration-200 ease-glass placeholder:text-muted-foreground disabled:opacity-40 pointer-coarse:text-body',
 		className
 	)}
 	bind:value

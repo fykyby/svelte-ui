@@ -18,7 +18,7 @@
 	bind:this={ref}
 	data-slot="sidebar-menu-sub"
 	class={cn(
-		'mt-0.5 ml-5 flex min-w-0 flex-col gap-0.5 border-l border-glass-edge pl-2 group-data-[collapsible=icon]/sidebar:hidden',
+		'mt-0.5 ml-5 flex min-w-0 flex-col gap-0.5 border-l border-sidebar-border pl-2 group-data-[collapsible=icon]/sidebar:hidden',
 		className
 	)}
 	{...restProps}

@@ -11,6 +11,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import Heading from '#lib/components/heading/heading.svelte';
 	import Text from '#lib/components/text/text.svelte';
@@ -24,7 +25,9 @@
 		steps: Step[];
 		/** Put each step on a glass card. */
 		card?: boolean;
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		/** Override how a single step's text is rendered. Its number stays. */
 		item?: Snippet<[Step, number]>;
 		class?: string;
@@ -37,6 +40,7 @@
 		steps,
 		card = false,
 		tone,
+		spacing,
 		item,
 		class: className
 	}: Props = $props();
@@ -52,12 +56,12 @@
 
 <!-- "How it works": numbered steps in a row. The list is an <ol>, so screen readers hear the
      order; the drawn numbers are decoration. -->
-<Section {tone} class={className} data-slot="steps">
+<Section {tone} {spacing} class={className} data-slot="steps">
 	{#if eyebrow || title || description}
 		<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />
 	{/if}
 	<ol class={cn('grid', gap, cols)}>
-		{#each steps as step, i (step.title)}
+		{#each steps as step, i (i)}
 			<!-- On a card the image runs edge to edge, as in Posts. -->
 			<li class={cn('flex flex-col gap-6', card && 'overflow-hidden rounded-card glass')}>
 				{#if step.image}
@@ -77,7 +81,7 @@
 					<!-- On a row of plain steps, a line leads from each number to the next one. -->
 					<div class="mb-3 flex items-center gap-4" aria-hidden="true">
 						<span
-							class="flex size-12 shrink-0 items-center justify-center rounded-control bg-primary/12 text-headline text-primary tabular-nums"
+							class="flex size-12 shrink-0 items-center justify-center rounded-control bg-primary/12 text-headline text-primary-text tabular-nums"
 						>
 							{i + 1}
 						</span>

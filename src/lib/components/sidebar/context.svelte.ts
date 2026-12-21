@@ -37,25 +37,29 @@ export class SidebarState {
 	}
 
 	/** A link picked in the mobile sheet, followed once the sheet has closed. */
-	#pendingHref: string | null = null;
+	#pending: { href: string; from: HTMLElement } | null = null;
 
 	/**
 	 * Close the mobile sheet, then follow `href`. Following it right away doesn't work: closing
 	 * the sheet restores the scroll position it saved, which would undo the jump to the link.
 	 */
-	closeAndNavigate(href: string) {
-		this.#pendingHref = href;
+	closeAndNavigate(href: string, from: HTMLElement) {
+		this.#pending = { href, from };
 		this.openMobile = false;
 	}
 
 	/** Called when the sheet has finished closing. */
 	followPending() {
-		const href = this.#pendingHref;
-		this.#pendingHref = null;
-		if (!href) return;
+		const pending = this.#pending;
+		this.#pending = null;
+		if (!pending) return;
 		// A real click, so client-side routers (SvelteKit's included) handle it like any link.
 		const a = document.createElement('a');
-		a.href = href;
+		a.href = pending.href;
+		// Keep the link's own SvelteKit options (reload, noscroll…).
+		for (const { name, value } of pending.from.attributes) {
+			if (name.startsWith('data-sveltekit-')) a.setAttribute(name, value);
+		}
 		a.hidden = true;
 		document.body.append(a);
 		a.click();

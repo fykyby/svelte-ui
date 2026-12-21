@@ -24,6 +24,7 @@
 		label="Churn"
 		value="3.2%"
 		delta={-1.1}
+		lowerIsBetter
 		caption="vs. last month"
 		icon={ActivityIcon}
 	/>

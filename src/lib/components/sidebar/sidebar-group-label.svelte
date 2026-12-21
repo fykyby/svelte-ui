@@ -46,7 +46,9 @@
 			base,
 			'w-full rounded-inset text-left focus-ring',
 			// A large label is already foreground, so it hovers like a menu row instead.
-			size === 'lg' ? 'hover:bg-fill-strong' : 'hover:text-foreground',
+			size === 'lg'
+				? 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
+				: 'hover:text-foreground',
 			className
 		)}
 		onclick={() => (group.open = !group.open)}

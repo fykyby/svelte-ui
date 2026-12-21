@@ -38,8 +38,15 @@
 		};
 	});
 
+	// Things in a slide that use the arrow keys themselves: they keep them.
+	const usesArrows =
+		'input, textarea, select, [contenteditable]:not([contenteditable=false]), [role=slider], [role=spinbutton], [role=combobox], [role=listbox], [role=radiogroup], [role=tablist], [role=menu], [role=menubar], [role=tree], [role=grid]';
+
 	// Arrow keys move between slides while focus is inside, along the carousel's axis.
 	function onkeydown(e: KeyboardEvent) {
+		if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+		const widget = (e.target as Element).closest(usesArrows);
+		if (widget && ref?.contains(widget)) return;
 		const [back, forward] =
 			orientation === 'horizontal' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
 		if (e.key === back) {

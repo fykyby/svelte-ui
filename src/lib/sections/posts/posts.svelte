@@ -23,6 +23,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Section from '../section/section.svelte';
+	import type { SectionSpacing } from '../section/types.js';
 	import SectionHeader from '../section/section-header.svelte';
 	import Badge from '#lib/components/badge/badge.svelte';
 	import Link from '#lib/components/link/link.svelte';
@@ -45,7 +46,9 @@
 		posts: Post[];
 		/** Under the posts, e.g. a "View all posts" link. */
 		actions?: Snippet;
-		tone?: 'default' | 'muted' | 'inverted';
+		tone?: 'default' | 'inverted';
+		/** Space above and below: `compact` is about half. */
+		spacing?: SectionSpacing;
 		/** Override how a single post is rendered. */
 		item?: Snippet<[Post]>;
 		class?: string;
@@ -60,6 +63,7 @@
 		posts,
 		actions,
 		tone,
+		spacing,
 		item,
 		class: className
 	}: Props = $props();
@@ -118,10 +122,12 @@
 {#snippet body(post: Post)}
 	<div class="flex flex-col gap-3">
 		{@render meta(post)}
-		{@render heading(post)}
-		{#if post.description}
-			<p class="text-subhead leading-relaxed text-muted-foreground">{post.description}</p>
-		{/if}
+		<div class="flex flex-col gap-2">
+			{@render heading(post)}
+			{#if post.description}
+				<p class="text-subhead leading-relaxed text-muted-foreground">{post.description}</p>
+			{/if}
+		</div>
 		{#if post.details?.length}
 			<p class="flex flex-wrap items-center gap-x-2 text-subhead text-muted-foreground">
 				{#each post.details as detail, i (i)}
@@ -167,9 +173,8 @@
 {#snippet cover(post: Post)}
 	<article
 		class={cn(
-			'relative isolate flex aspect-4/5 flex-col justify-end overflow-hidden',
-			surface,
-			post.href && 'hover:tint'
+			'group/cover relative isolate flex aspect-4/5 flex-col justify-end overflow-hidden',
+			surface
 		)}
 	>
 		{#if post.image}
@@ -178,6 +183,13 @@
 				alt={post.imageAlt ?? ''}
 				class="absolute inset-0 -z-10 size-full bg-fill object-cover"
 			/>
+		{/if}
+		{#if post.href}
+			<!-- The image covers the card's own surface, so the hover tint goes over the image: light in
+			     either mode, since the image's bottom is dark. -->
+			<div
+				class="dark absolute inset-0 -z-10 transition-colors duration-200 group-hover/cover:tint"
+			></div>
 		{/if}
 		<div
 			class="dark flex flex-col gap-3 bg-linear-to-t from-background via-background/80 to-transparent p-(--card-padding) pt-24 text-foreground"
@@ -227,7 +239,7 @@
 	</article>
 {/snippet}
 
-<Section {tone} class={className} data-slot="posts" data-variant={variant}>
+<Section {tone} {spacing} class={className} data-slot="posts" data-variant={variant}>
 	{#if hasHeader}<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />{/if}
 	<div class={cn('grid', gap, cols)}>
 		{#each posts as post, i (i)}
