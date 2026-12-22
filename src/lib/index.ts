@@ -85,6 +85,7 @@ export type { ChartSeries } from './components/chart/index.js';
 
 // ── Sections (full-width page sections) ──────────────────────────────────────
 export * as Section from './sections/section/index.js';
+export type { ImageAttributes, ImageSource } from './internal/image.js';
 export * as Hero from './sections/hero/index.js';
 export * as LogoCloud from './sections/logo-cloud/index.js';
 export type { Logo } from './sections/logo-cloud/index.js';

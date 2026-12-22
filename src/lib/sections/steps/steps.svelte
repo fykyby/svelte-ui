@@ -1,9 +1,15 @@
 <script lang="ts" module>
+	import type { ImageSource } from '#lib/internal/image.js';
+
 	export type Step = {
 		title: string;
 		description?: string;
-		/** Image URL shown above the step, e.g. a screenshot of it. */
-		image?: string;
+		/**
+		 * Shown above the step, e.g. a screenshot of it. An image URL, or an object with `src`,
+		 * `srcset`, `sizes` and so on. Loads lazily; for one visible as the page opens, pass an
+		 * object with `loading: 'eager'`.
+		 */
+		image?: ImageSource;
 		imageAlt?: string;
 	};
 </script>
@@ -15,6 +21,7 @@
 	import SectionHeader from '../section/section-header.svelte';
 	import Heading from '#lib/components/heading/heading.svelte';
 	import Text from '#lib/components/text/text.svelte';
+	import Image from '#lib/internal/image.svelte';
 	import { cn, type Content } from '#lib/utils.js';
 
 	type Props = {
@@ -65,8 +72,8 @@
 			<!-- On a card the image runs edge to edge, as in Posts. -->
 			<li class={cn('flex flex-col gap-6', card && 'overflow-hidden rounded-card glass')}>
 				{#if step.image}
-					<img
-						src={step.image}
+					<Image
+						source={step.image}
 						alt={step.imageAlt ?? ''}
 						class={cn('aspect-3/2 w-full bg-fill object-cover', !card && 'rounded-card')}
 					/>

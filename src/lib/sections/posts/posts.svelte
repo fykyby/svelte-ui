@@ -1,12 +1,17 @@
 <script lang="ts" module>
+	import type { ImageSource } from '#lib/internal/image.js';
+
 	export type Post = {
 		title: string;
 		/** Where the post opens. With one, the whole post is clickable. */
 		href?: string;
 		/** A short summary under the title. */
 		description?: string;
-		/** Image URL. */
-		image?: string;
+		/**
+		 * Image URL, or an object with `src`, `srcset`, `sizes` and so on. Loads lazily; for one
+		 * visible as the page opens, pass an object with `loading: 'eager'`.
+		 */
+		image?: ImageSource;
 		/** Alt text for the image; leave empty when it is decorative. */
 		imageAlt?: string;
 		/** Formatted date, e.g. "Mar 16, 2026". */
@@ -29,6 +34,7 @@
 	import Link from '#lib/components/link/link.svelte';
 	import Person from '#lib/internal/person.svelte';
 	import * as Avatar from '#lib/components/avatar/index.js';
+	import Image from '#lib/internal/image.svelte';
 	import { cn, type Content } from '#lib/utils.js';
 
 	type Props = {
@@ -147,8 +153,8 @@
 		)}
 	>
 		{#if post.image}
-			<img
-				src={post.image}
+			<Image
+				source={post.image}
 				alt={post.imageAlt ?? ''}
 				class={cn('aspect-3/2 w-full bg-fill object-cover', !card && 'rounded-card')}
 			/>
@@ -178,8 +184,8 @@
 		)}
 	>
 		{#if post.image}
-			<img
-				src={post.image}
+			<Image
+				source={post.image}
 				alt={post.imageAlt ?? ''}
 				class="absolute inset-0 -z-10 size-full bg-fill object-cover"
 			/>
@@ -223,8 +229,8 @@
 		)}
 	>
 		{#if post.image}
-			<img
-				src={post.image}
+			<Image
+				source={post.image}
 				alt={post.imageAlt ?? ''}
 				class={cn(
 					'aspect-3/2 w-full shrink-0 bg-fill object-cover sm:aspect-square sm:w-56',

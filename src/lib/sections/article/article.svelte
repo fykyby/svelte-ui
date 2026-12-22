@@ -48,8 +48,8 @@
 </script>
 
 <!-- Header, body and actions, each only when given: 64px from header to body like every section,
-     32px from the text to the actions like Hero and Newsletter. The body is muted like every
-     section's body text; bold run-in labels, headings and links keep their own colors. -->
+     32px from the text to the actions like Hero and Newsletter. Prose styles the
+     body: muted text, with bold run-in labels, headings and links in their own colors. -->
 {#snippet text()}
 	{#if hasHeader}
 		<SectionHeader {eyebrow} {title} {description} class={cn((children || actions) && 'mb-16')} />
@@ -57,7 +57,6 @@
 	{#if children}
 		<Prose
 			class={cn(
-				'text-muted-foreground [&_strong]:text-foreground',
 				variant === 'columns' && 'max-w-none gap-x-16 lg:columns-2 [&>*]:break-inside-avoid'
 			)}
 		>

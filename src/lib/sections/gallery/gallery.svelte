@@ -1,11 +1,16 @@
 <script lang="ts" module>
+	import type { ImageSource } from '#lib/internal/image.js';
+
 	export type GalleryImage = {
-		/** Image URL, shown whole in the viewer. */
-		src: string;
+		/**
+		 * Shown whole in the viewer. An image URL, or an object with `src`, `srcset`, `sizes` and
+		 * so on.
+		 */
+		src: ImageSource;
 		/** Describes the image. Required: a gallery's images are its content. */
 		alt: string;
-		/** A smaller image URL for the grid. Defaults to `src`. */
-		thumbnail?: string;
+		/** A smaller image for the grid, a URL or an object. Loads lazily. Defaults to `src`. */
+		thumbnail?: ImageSource;
 		/** Shown under the image in the viewer. */
 		caption?: string;
 	};
@@ -18,6 +23,7 @@
 	import SectionHeader from '../section/section-header.svelte';
 	import * as Dialog from '#lib/components/dialog/index.js';
 	import * as Carousel from '#lib/components/carousel/index.js';
+	import Image from '#lib/internal/image.svelte';
 	import { cn, type Content } from '#lib/utils.js';
 	import { useStrings } from '#lib/components/strings/context.js';
 
@@ -101,10 +107,9 @@
 					{#if item}
 						{@render item(image)}
 					{:else}
-						<img
-							src={image.thumbnail ?? image.src}
+						<Image
+							source={image.thumbnail ?? image.src}
 							alt={image.alt}
-							loading="lazy"
 							class="aspect-3/2 w-full bg-fill object-cover"
 						/>
 					{/if}
@@ -143,8 +148,10 @@
 			<Carousel.Content>
 				{#each images as image, i (i)}
 					<Carousel.Item>
-						<img
-							src={image.src}
+						<!-- Not lazy: the next image is ready before you move to it. -->
+						<Image
+							source={image.src}
+							loading="eager"
 							alt={image.alt}
 							class={cn('aspect-3/2 w-full bg-fill object-contain', nested)}
 						/>
