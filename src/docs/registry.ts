@@ -28,8 +28,7 @@ export type DocPart = {
 
 /** Entries whose exports aren't just their slug in PascalCase. */
 const api: Record<string, string[]> = {
-	field: ['Field', 'Label'],
-	'inline-text': ['Code', 'Kbd', 'Link']
+	field: ['Field', 'Label']
 };
 
 /**
@@ -96,12 +95,12 @@ export const parts: DocPart[] = [
 				'Area, line and bar charts in the theme chart colors, with an optional y axis. Container and Tooltip style your own LayerChart charts the same way.'
 			),
 			entry('checkbox', 'Checkbox', 'Toggle an option on or off in a form.'),
+			entry('code', 'Code', 'Inline code in a sentence. It scales with the text around it.'),
 			entry(
 				'code-block',
 				'Code block',
 				'Code or text in a dark panel with a copy button. An optional title shows a file name.'
 			),
-			entry('inline-text', 'Code, Kbd & Link', 'Inline code, keyboard keys and links.'),
 			entry('collapsible', 'Collapsible', 'One section that shows and hides with any trigger.'),
 			entry(
 				'combobox',
@@ -156,6 +155,12 @@ export const parts: DocPart[] = [
 				'Two icons in one spot that turn into each other, for a button whose icon changes: menu and close, copy and copied. Theme toggle and Header use it.'
 			),
 			entry('input', 'Input', 'Single-line text field, with label, disabled and invalid states.'),
+			entry('kbd', 'Kbd', 'A keyboard key. Use one for each key in a shortcut.'),
+			entry(
+				'link',
+				'Link',
+				'An underlined text link, in the accent color or, with the subtle variant, the text color.'
+			),
 			entry(
 				'menubar',
 				'Menu bar',
