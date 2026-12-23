@@ -89,4 +89,4 @@ Before you commit, run `npm run check` (types), `npm run lint` and `npm run buil
 
 ## License
 
-[MIT](LICENSE.md)
+[MIT](LICENSE.md). Some components are based on [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) and have since been modified.
