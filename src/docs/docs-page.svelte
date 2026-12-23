@@ -19,7 +19,7 @@
 </script>
 
 <svelte:head>
-	<title>{title} · fykyby/svelte-ui</title>
+	<title>{title} - fykyby/svelte-ui</title>
 	<meta name="description" content={description} />
 </svelte:head>
 

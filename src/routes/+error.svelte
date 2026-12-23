@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-	<title>{page.status} · fykyby/svelte-ui</title>
+	<title>{page.status} - fykyby/svelte-ui</title>
 </svelte:head>
 
 <SiteHeader />
