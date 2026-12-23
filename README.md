@@ -74,7 +74,7 @@ Two guides ship with the package, for people and AI agents building with it:
 - [`DESIGN.md`](src/lib/DESIGN.md): the design rules (tokens, spacing, radius, surfaces, layout) that keep your own UI consistent with the kit.
 - `USAGE.md`: the guides from the docs, and an index of every component and section with a working example for each. It's generated when the package is built.
 
-In an app, find them in `node_modules/@fykyby/svelte-ui/dist/`.
+In an app, find them in `node_modules/@fykyby/svelte-ui/dist/`. The [AI agents guide](https://fykyby.github.io/svelte-ui/docs/guides/ai-agents) shows how to point an agent at them.
 
 ## Development
 

@@ -43,7 +43,7 @@ for (const part of parts) {
 
 // Each guide becomes a section, with its own headings one level down.
 const text = guides
-	.filter((guide) => guide.slug !== 'design')
+	.filter((guide) => !guide.siteOnly)
 	.map((guide) => {
 		const body = read(`guides/${guide.slug}.md`, docs).trim();
 		return `## ${guide.title}\n\n${body.replace(/^(?=##+ )/gm, '#')}`;
