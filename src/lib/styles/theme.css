@@ -1,5 +1,5 @@
 /*
- * svelte-ui theme: "glass" design language.
+ * fykyby/svelte-ui theme: "glass" design language.
  *
  * Consumers: `@import "tailwindcss"; @import "@fykyby/svelte-ui/theme.css";`
  *
@@ -187,7 +187,7 @@
 
 /* ─── Tailwind theme mapping ────────────────────────────────────────────── */
 /* ── Type scale ──────────────────────────────────────────────────────────────
-   Named text styles, Apple-style: each sets size, line height and letter spacing, and the
+   Named text styles: each sets size, line height and letter spacing, and the
    heading styles also set weight. One class per style: text-display, text-title-1, …
    Letter spacing tightens as text gets bigger. `static` keeps the variables on :root, so
    Prose and your own CSS can use them (var(--text-title-2), var(--text-title-2--line-height)).
@@ -677,10 +677,9 @@
 }
 
 /* Page entrances: content fades in and rises into place, once. `intro` plays when the page opens,
-   for what is at the top. `reveal` follows the scroll as the element comes into view. It is only
-   CSS: without support for scroll-driven animation, with reduced motion and in print, the content
-   is simply there. Inside an overflow-hidden parent (a card) reveal does nothing: put it on the
-   parent instead. */
+   for what is at the top. `reveal` plays when the element scrolls into view. It is only CSS: with
+   reduced motion, in print and in browsers without scroll animation, the content is simply there.
+   Inside an overflow-hidden parent (a card) reveal does nothing: put it on the parent instead. */
 @utility intro {
 	@media screen and (prefers-reduced-motion: no-preference) {
 		animation: rise-in 700ms var(--ease-glass) backwards;
@@ -688,13 +687,20 @@
 }
 @utility reveal {
 	@media screen and (prefers-reduced-motion: no-preference) {
-		@supports (animation-timeline: view()) {
-			animation-name: rise-in;
-			animation-timing-function: var(--ease-glass);
-			animation-fill-mode: backwards;
+		/* Plays like intro once 128px of the element is in view, or all of a shorter one, so the last
+		   thing on a page always appears. The range has no real end: what is already scrolled past
+		   when the page opens appears too. */
+		@supports (animation-trigger: --reveal play-once) {
+			animation: rise-in 700ms var(--ease-glass) backwards;
+			animation-trigger: --reveal play-once;
+			timeline-trigger: --reveal view() entry min(100%, 8rem) cover 1000%;
+			trigger-scope: --reveal;
+		}
+		/* Without triggers, it follows the scroll instead. Linear: an easing would finish most of it
+		   in the first pixels, at the very edge of the window. */
+		@supports (animation-timeline: view()) and (not (animation-trigger: --reveal play-once)) {
+			animation: rise-in linear backwards;
 			animation-timeline: view();
-			/* Done after 256px of scrolling, or once a shorter element is fully in view, so the last
-			   thing on a page always finishes. */
 			animation-range: entry 0% entry min(100%, 16rem);
 		}
 	}
@@ -792,7 +798,7 @@
 		-webkit-user-select: none;
 		user-select: none;
 	}
-	/* Disabled controls keep the plain arrow, like Apple platforms (no not-allowed cursor). */
+	/* Disabled controls keep the plain arrow (no not-allowed cursor). */
 	:disabled,
 	[data-disabled],
 	[aria-disabled='true'] {

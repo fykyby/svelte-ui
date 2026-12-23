@@ -107,7 +107,7 @@
 	];
 	const entrances = [
 		['intro', 'When the page opens.'],
-		['reveal', 'When you scroll to it.']
+		['reveal', 'When it scrolls into view.']
 	];
 	let moved = $state(false);
 </script>
@@ -116,7 +116,7 @@
 
 <div class="grid grid-cols-1 gap-20">
 	<div id="colors" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Color</Heading.Root>
+		<Heading.Root level={2} size="title-3" class="mb-1 px-2">Color</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
 			Semantic tokens in <Code.Root>theme.css</Code.Root>. Override them to use your own colors.
 			Fills are translucent, so they adapt to whatever surface they sit on. For colored text use
@@ -155,7 +155,7 @@
 	</div>
 
 	<div id="glass" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Glass</Heading.Root>
+		<Heading.Root level={2} size="title-3" class="mb-1 px-2">Glass</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
 			Three materials, each a solid tint with a light top edge and a soft shadow.
 		</Text.Root>
@@ -167,7 +167,7 @@
 				</div>
 			{/each}
 		</div>
-		<Heading.Root level={4} class="mt-10 mb-1 px-2">Docked</Heading.Root>
+		<Heading.Root level={3} size="headline" class="mt-10 mb-1 px-2">Docked</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
 			A modifier for <Code.Root>glass</Code.Root>, for chrome attached to the window's edge. Docked
 			chrome adds a <Code.Root>border-glass-edge</Code.Root> hairline on the side facing the page.
@@ -183,13 +183,13 @@
 	</div>
 
 	<div id="motion" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Motion</Heading.Root>
+		<Heading.Root level={2} size="title-3" class="mb-1 px-2">Motion</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
 			Two curves cover everything. Entrances take 300–500ms, exits 150–200ms. For page content, <Code.Root>
 				intro
 			</Code.Root>
-			plays when the page opens and <Code.Root>reveal</Code.Root> as you scroll to it. Motion is turned
-			off for <Code.Root>prefers-reduced-motion</Code.Root>.
+			plays when the page opens and <Code.Root>reveal</Code.Root> when it scrolls into view. Motion is
+			turned off for <Code.Root>prefers-reduced-motion</Code.Root>.
 		</Text.Root>
 		<div class="grid gap-5 rounded-card glass p-(--card-padding)">
 			{#each easings as [ease, use] (ease)}
@@ -214,7 +214,7 @@
 							<Text.Root as="span" size="subhead" class="font-mono">{cls}</Text.Root>
 							<Text.Root as="span" size="subhead" muted>{use}</Text.Root>
 						</div>
-						{#key cls === 'intro' && moved}
+						{#key moved}
 							<div class="h-20 rounded-item bg-primary {cls}"></div>
 						{/key}
 					</div>
@@ -227,7 +227,7 @@
 	</div>
 
 	<div id="radius" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Radius</Heading.Root>
+		<Heading.Root level={2} size="title-3" class="mb-1 px-2">Radius</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
 			Semantic radii derived from one <Code.Root>--radius</Code.Root>
 			token. Nested surfaces follow <em>inner = outer − padding</em>, and rows inside a container
@@ -246,7 +246,7 @@
 	</div>
 
 	<div id="shadows" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Shadows</Heading.Root>
+		<Heading.Root level={2} size="title-3" class="mb-1 px-2">Shadows</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
 			One elevation scale. Each step pairs a tight contact shadow with a soft ambient one, and both
 			get stronger in dark mode. Filled and outline buttons use <Code.Root>raised</Code.Root>: a
@@ -265,7 +265,7 @@
 	</div>
 
 	<div id="spacing" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Spacing</Heading.Root>
+		<Heading.Root level={2} size="title-3" class="mb-1 px-2">Spacing</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
 			Components use Tailwind's 4px scale directly and stick to a few steps of it. Surface padding
 			and page layout have named tokens in <Code.Root>theme.css</Code.Root>.
@@ -325,13 +325,12 @@
 	</div>
 
 	<div id="typography" class="scroll-mt-24">
-		<Heading.Root level={3} class="mb-1 px-2">Typography</Heading.Root>
+		<Heading.Root level={2} size="title-3" class="mb-1 px-2">Typography</Heading.Root>
 		<Text.Root muted class="mb-6 px-2">
-			San Francisco on Apple devices, Inter everywhere else. Each named style sets size, line height
-			and letter spacing (and weight for headings), so one class is enough: <Code.Root>
-				text-title-2
-			</Code.Root>. Letter spacing tightens as text gets bigger. Headings balance their lines and
-			paragraphs avoid a lone last word.
+			The device’s own interface font where there is a good one, Inter everywhere else. Each named
+			style sets size, line height and letter spacing (and weight for headings), so one class is
+			enough: <Code.Root>text-title-2</Code.Root>. Letter spacing tightens as text gets bigger.
+			Headings balance their lines and paragraphs avoid a lone last word.
 		</Text.Root>
 		<div class="divide-y overflow-hidden rounded-card glass">
 			{#each type as [cls, label, sample, use], i (cls)}

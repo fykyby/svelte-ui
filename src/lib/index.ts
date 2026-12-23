@@ -1,4 +1,4 @@
-// svelte-ui public API.
+// fykyby/svelte-ui public API.
 // Components are exported as namespaces, e.g. `<Card.Root>`, `<Button.Root>`.
 // Theme: `@import '@fykyby/svelte-ui/theme.css';` after `@import 'tailwindcss';`.
 // Components grouped by what they do, then full-width page sections. (The docs list them A–Z.)

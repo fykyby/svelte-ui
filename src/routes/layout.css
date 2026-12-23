@@ -1,2 +1,12 @@
 @import 'tailwindcss';
 @import '../lib/styles/theme.css';
+
+/* The docs' own sizes, not part of the kit. */
+@theme {
+	/* From here up there is room for "On this page" beside the content (`docs:` classes). */
+	--breakpoint-docs: 85rem;
+}
+:root {
+	/* Every docs page: wide enough for the section and header examples, narrow enough to read. */
+	--docs-width: 52rem;
+}

@@ -1,6 +1,6 @@
-# svelte-ui
+# fykyby/svelte-ui
 
-A Svelte 5 UI kit for apps and websites, styled after Apple's design: calm, minimal, generous spacing, soft depth, solid surfaces. Built on shadcn-svelte (Bits UI), Tailwind v4 and tailwind-variants. The homepage (`src/routes/+page.svelte`) is the docs.
+A Svelte 5 UI kit for apps and websites, with a calm, minimal design: generous spacing, soft depth, solid surfaces. Built on shadcn-svelte (Bits UI), Tailwind v4 and tailwind-variants. The site in `src/routes/` is the docs: a static site, prerendered and published to GitHub Pages on every push to `main` (`.github/workflows/docs.yml`).
 
 ## Commands
 
@@ -17,7 +17,8 @@ Run all three after a change. The user runs the dev server on localhost:5173. Do
 - `src/lib/styles/theme.css`: all design tokens and custom utilities. The single source of truth.
 - `src/lib/index.ts`: the public API, grouped by what components do
 - `src/lib/internal/`: helpers that aren't exported
-- `src/docs/`: docs content: `registry.ts` (entries), `demos/<slug>.svelte`, `foundations.svelte`
+- `src/routes/`: the docs site: the start page, `docs/getting-started`, `docs/guides/[slug]`, `docs/foundations` and `docs/[part]/[slug]` (one page per component and section)
+- `src/docs/`: docs content: `registry.ts` (entries), `demos/<slug>.svelte`, `foundations.svelte`, `guides/` (Markdown), `api/` (prop tables, read from the types), `nav.ts` (the sidebar)
 
 Import with `#lib/...` inside the library. Docs demos import from `'#lib'`, which the code panel shows as `'@fykyby/svelte-ui'`.
 
@@ -30,11 +31,12 @@ What only applies inside this repo:
 - **Missing values** become a token in `theme.css`, documented in Foundations (`src/docs/foundations.svelte`).
 - **Popover offsets** use `POPOVER_GAP` (4px) from `src/lib/internal/floating.ts`, measured from the visible edge a popover opens off: the trigger, or the bar or menu the trigger sits in. Never a literal offset. Collision padding is `COLLISION_PADDING` (12px) from the same file.
 - **Surface options:** add glass modifiers instead of a utility per combination, and give each component option that changes one its own prop (like Header's `floating`). Status tint comes from the `tones` in `alert/variants.ts`, which feed `--tone` into the glass utilities.
-- **The docs page's vertical rhythm** (`src/routes/+page.svelte`):
-  - 96px and a separator between top-level sections, and 96px above the first and below the last
-  - 80px between blocks inside a section
-  - 48px from a section's heading to its content
-  - 24px from a block's description to its content
+- **The docs pages' vertical rhythm** (`src/routes/docs/`):
+  - 96px above the first block and below the last
+  - 48px from a page's title and description to its content, and from the Props heading to the first table
+  - 80px between the blocks of a page (the example, the props, each block of Foundations)
+  - Every page is one column, `--docs-width` wide (`src/routes/layout.css`), centered on the window (not on the room beside the sidebar), with “On this page” to its right from the `docs` breakpoint up.
+  - 48px between prop tables, 24px from a block's heading or description to its content
 
 **Check a new component against the ones next to it, not just on its own.** Before you call it done, put it beside the components it will sit next to (a sidebar beside the header, a toast beside an alert) and measure in the browser against the layout rules in `DESIGN.md`: edges, gaps above, between and below blocks (including the first and the last, compared with the docs rhythm above), distance from chrome, alignment, nested corners (check the radius actually drawn) and control heights. Fixing one gap means checking its neighbors.
 
@@ -67,8 +69,14 @@ Fix any mismatch before reporting the work as finished.
 
 ## Docs
 
-Every component and section gets a docs entry: add a demo in `src/docs/demos/` and an `entry()` in `registry.ts`. Foundations, Components and Sections each list their entries A–Z by title, with no categories, so put a new one in its alphabetical place (and a new Foundations block likewise). A component with variants gets one entry with a variant switcher (`entry(slug, title, description, bleed, [[demoSlug, label], …])`), not one entry per variant. The default variant comes first and its demo passes no `variant` prop. Design-wide decisions (tokens, scales, conventions) go in Foundations.
+Every component and section gets a docs entry, which becomes its own page: add a demo in `src/docs/demos/` and an `entry()` in `registry.ts`. Foundations, Components and Sections each list their entries A–Z by title, with no categories, so put a new one in its alphabetical place (and a new Foundations block likewise). A component with variants gets one entry with a variant switcher (`entry(slug, title, description, bleed, [[demoSlug, label], …])`), not one entry per variant. The default variant comes first and its demo passes no `variant` prop. Design-wide decisions (tokens, scales, conventions) go in Foundations.
 
-The package also ships a usage guide for apps (`dist/USAGE.md` and `dist/examples/`), built by `src/docs/usage/build.ts` during `prepack`. Its fixed text is `src/docs/usage/USAGE.md`; the index comes from the `registry.ts` titles and descriptions, and the examples are the demos. Update the fixed text when setup or a convention for apps changes.
+**Prop tables are generated** from the components' types, never written by hand: `src/docs/api/extract.ts` reads each prop's type, its `/** … */` comment and its default in `$props()`. To describe a prop, comment it in the component. An entry shows the export named like its slug; map any other in `registry.ts` (`api`). Restart the dev server to see changed props.
+
+**Guides** are Markdown in `src/docs/guides/`, listed in its `index.ts`. Design rules come from `DESIGN.md`. Update a guide when setup or a convention for apps changes.
+
+The package also ships a usage guide for apps (`dist/USAGE.md` and `dist/examples/`), built by `src/docs/usage/build.ts` during `prepack` from the same guides, the `registry.ts` titles and descriptions, and the demos. So guides must read well in both places: no links to docs pages. Give each guide `##` headings: they make its “On this page” list. Its intro is `src/docs/usage/USAGE.md`.
+
+**Links and images:** the site is served under `/svelte-ui`, so link with `resolve()` from `$app/paths`. Demos use plain URLs (`/demo/…`); the build adds the base path (`vite.config.ts`).
 
 Write docs copy in plain, short sentences. Demos should show real usage that people can copy, not every possible prop.

@@ -24,7 +24,7 @@
 
 	const deployments = [
 		{ name: 'mobile-api', meta: 'Deployed 3m ago', production: true },
-		{ name: 'ios-app', meta: 'Building · 1m 32s', production: false },
+		{ name: 'mobile-app', meta: 'Building · 1m 32s', production: false },
 		{ name: 'relay-service', meta: 'Deployed 3h ago', production: true },
 		{ name: 'android-app', meta: 'Deployed 12d ago', production: false }
 	];

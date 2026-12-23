@@ -1,6 +1,6 @@
-# svelte-ui design rules
+# fykyby/svelte-ui design rules
 
-svelte-ui follows Apple's design: calm, minimal, generous spacing, soft depth, solid surfaces. These rules apply to the kit's own components and to anything you build next to them. Follow them, and a custom card, page or form will look like it belongs with the rest.
+fykyby/svelte-ui is calm and minimal: generous spacing, soft depth, solid surfaces. These rules apply to the kit's own components and to anything you build next to them. Follow them, and a custom card, page or form will look like it belongs with the rest.
 
 All tokens and utilities come from `theme.css`.
 
@@ -32,7 +32,7 @@ Every part of the interface should look like it belongs with every other part. B
 - **Elevation:** `shadow-xs/sm/md/lg`. Buttons with a fill or border use `raised`: a top highlight, a hairline outline and `shadow-xs`, the same three layers `glass-thin` gives inputs. Controls that sit side by side should look equally raised.
 - **Motion:** `ease-glass` for most transitions, `ease-spring` for things that open or move into place. Popovers use `popover-motion`. Durations are 150–300ms for color and state, 500ms for spring entrances.
 - **Page animation:** opt-in and rare. Use the `intro` utility on the top of a page (a hero) and `reveal` on what comes further down, such as a section or a card. Animate each thing once, as it enters: put the class on the section or on its parts, not both. Never animate text people are reading, and don't loop, except for loading states. For anything custom, keep the content visible with reduced motion and without scroll-animation support.
-- **Interaction:** use `focus-ring` and `invalid-ring` (never custom outlines) and `hover:tint` for glass hovers. Only clickable things get hover effects. Pressed buttons scale to 0.97. Disabled means `opacity-40` with the default cursor, never `cursor-not-allowed`. Inputs show 16px text on touch screens (`pointer-coarse:text-body`): under 16px, iPhones zoom in on them.
+- **Interaction:** use `focus-ring` and `invalid-ring` (never custom outlines) and `hover:tint` for glass hovers. Only clickable things get hover effects. Pressed buttons scale to 0.97. Disabled means `opacity-40` with the default cursor, never `cursor-not-allowed`. Inputs show 16px text on touch screens (`pointer-coarse:text-body`): under 16px, mobile browsers zoom in on them.
 - **Widths:** two tokens, never `max-w-2xl` and the like. `--container-max` for wide layouts (grids, splits, rows of cards; `Section` applies it; for your own wide block use the `page-container` utility, which adds the page's 24px inset outside it) and `--reading-width` for anything in a single centered column (a lone card, a single quote, a list of rows, long text).
 
 ## Layout

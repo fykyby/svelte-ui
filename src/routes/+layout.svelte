@@ -9,7 +9,6 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>svelte-ui: components</title>
 </svelte:head>
 
 <!-- toggleTheme() cross-fades the page with a view transition: mode-watcher must apply the

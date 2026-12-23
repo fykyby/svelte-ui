@@ -1,34 +1,26 @@
 <script lang="ts">
-	import { CodeBlock, Heading, Tabs, Text } from '#lib';
-	import type { DocEntry } from './registry.js';
+	import { CodeBlock, Tabs } from '#lib';
+	import type { Demo } from './demos.js';
 	import { cn } from '#lib/utils.js';
 
-	let { entry }: { entry: DocEntry } = $props();
-	let variantId = $state<string>();
-	const current = $derived(
-		entry.variants?.find((v) => v.id === variantId) ?? entry.variants?.[0] ?? entry
-	);
+	let { id, demos, bleed }: { id: string; demos: Demo[]; bleed: boolean } = $props();
+	let selected = $state<string>();
+	const current = $derived(demos.find((demo) => demo.slug === selected) ?? demos[0]);
 </script>
 
-<section id={entry.slug} class="scroll-mt-24">
-	<div class="mb-6 px-2">
-		<Heading.Root level={4} size="title-3">{entry.title}</Heading.Root>
-		<Text.Root muted class="mt-1">{entry.description}</Text.Root>
-	</div>
+<section {id} aria-label="Example" class="scroll-mt-24">
 	<Tabs.Root value="preview">
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<Tabs.List>
 				<Tabs.Trigger value="preview">Preview</Tabs.Trigger>
 				<Tabs.Trigger value="code">Code</Tabs.Trigger>
 			</Tabs.List>
-			{#if entry.variants}
+			{#if demos.length > 1}
 				<!-- Variant switcher: changes both the preview and the code. -->
-				<Tabs.Root
-					bind:value={() => variantId ?? entry.variants?.[0].id ?? '', (v) => (variantId = v)}
-				>
+				<Tabs.Root bind:value={() => current.slug, (slug) => (selected = slug)}>
 					<Tabs.List aria-label="Variant">
-						{#each entry.variants as v (v.id)}
-							<Tabs.Trigger value={v.id}>{v.title}</Tabs.Trigger>
+						{#each demos as demo (demo.slug)}
+							<Tabs.Trigger value={demo.slug}>{demo.label}</Tabs.Trigger>
 						{/each}
 					</Tabs.List>
 				</Tabs.Root>
@@ -38,11 +30,11 @@
 			<div
 				class={cn(
 					'overflow-hidden rounded-dialog glass',
-					!entry.bleed && 'flex min-h-56 items-center justify-center p-8 sm:p-14'
+					!bleed && 'flex min-h-56 items-center justify-center p-8 sm:p-14'
 				)}
 			>
-				<div class={cn(!entry.bleed && 'flex w-full min-w-0 flex-col items-center')}>
-					<current.demo />
+				<div class={cn(!bleed && 'flex w-full min-w-0 flex-col items-center')}>
+					<current.component />
 				</div>
 			</div>
 		</Tabs.Content>
