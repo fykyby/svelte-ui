@@ -1,6 +1,6 @@
 {
 	"name": "@fykyby/svelte-ui",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "A Svelte 5 UI kit for apps and websites in a calm, minimal style: components and full-width page sections on one set of design tokens. Built on Bits UI and Tailwind CSS v4.",
 	"keywords": [
 		"svelte",
