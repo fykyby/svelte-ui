@@ -17,7 +17,7 @@ Every part of the interface should look like it belongs with every other part. B
 - **Spacing:** Tailwind's 4px scale, on the established steps: 6–8px for tight pairs, 12px for rows of controls, 16px for stacked content. Use `p-(--card-padding)` for large surfaces and `p-(--panel-padding)` for compact ones (alerts, toasts). Popovers open 4px from the edge they open off. An item's title and description are 8px apart.
 - **Radius:** the role tokens, never `rounded-md` and the like:
   - `rounded-control`: pills (buttons, inputs, badges, tabs)
-  - `rounded-field`: textareas
+  - `rounded-field`: textareas, tags inputs
   - `rounded-check`: checkboxes
   - `rounded-item`: menu items
   - `rounded-panel`: popovers, menus

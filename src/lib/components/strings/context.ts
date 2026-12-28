@@ -12,13 +12,14 @@ export const defaultStrings = {
 	pageOf: (page: number, total: number) => `Page ${page} of ${total}`,
 	search: 'Search…',
 
-	// Banner, Breadcrumb, Code block, Combobox
+	// Banner, Breadcrumb, Combobox, Command, Copy button
 	dismiss: 'Dismiss',
 	breadcrumb: 'Breadcrumb',
 	morePages: 'More pages',
 	copy: 'Copy',
 	copied: 'Copied',
 	showOptions: 'Show options',
+	commandMenu: 'Command menu',
 
 	// Carousel
 	slides: 'Slides',
@@ -57,6 +58,11 @@ export const defaultStrings = {
 	previous: 'Previous',
 	next: 'Next',
 	page: (page: number) => `Page ${page}`,
+
+	// Tags input
+	removeTag: (tag: string) => `Remove ${tag}`,
+	tagAdded: (tag: string) => `Added ${tag}`,
+	tagRemoved: (tag: string) => `Removed ${tag}`,
 
 	// Theme toggle
 	toggleTheme: 'Toggle dark mode',

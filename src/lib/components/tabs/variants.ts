@@ -21,7 +21,3 @@ export const tabsListVariants = tv({
 });
 
 export type TabsListVariant = VariantProps<typeof tabsListVariants>['variant'];
-
-/** Look of the active pill. Shared with the trigger's no-JS fallback so both match. */
-export const tabsPillClass =
-	'bg-white dark:bg-white/15 shadow-[inset_0_1px_0_0_var(--glass-highlight),0_0_0_1px_var(--glass-edge),var(--elevation-sm)]';

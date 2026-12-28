@@ -108,6 +108,26 @@ export const parts: DocPart[] = [
 				'Pick from a list by typing to narrow it. You filter the items from what is typed.'
 			),
 			entry(
+				'command',
+				'Command',
+				'A search field over a list of actions and pages, in a dialog or inline. It filters as you type. Dialog opens with a shortcut you set, like ⌘K.',
+				false,
+				[
+					['command', 'Dialog'],
+					['command-inline', 'Inline']
+				]
+			),
+			entry(
+				'context-menu',
+				'Context menu',
+				'A menu that opens where you right-click or long-press. Uses Dropdown menu items. Offer its actions somewhere visible too.'
+			),
+			entry(
+				'copy-button',
+				'Copy button',
+				'Copies text to the clipboard and shows a check. An icon, or an icon with a label.'
+			),
+			entry(
 				'data-table',
 				'Data table',
 				'Search, sorting, row selection and pagination on TanStack Table. Columns can render any component. Set loading while the data is on its way.'
@@ -122,11 +142,26 @@ export const parts: DocPart[] = [
 					['date-input-range', 'Range']
 				]
 			),
+			entry(
+				'description-list',
+				'Description list',
+				'Labels with their values, for the details of an order or a project. In rows, or in a grid.',
+				false,
+				[
+					['description-list', 'Rows'],
+					['description-list-grid', 'Grid']
+				]
+			),
 			entry('dialog', 'Dialog', 'A modal window for focused tasks.'),
 			entry(
 				'dropdown-menu',
 				'Dropdown menu',
 				'A menu of actions, with shortcuts and checkable items.'
+			),
+			entry(
+				'empty-state',
+				'Empty state',
+				'What to show where there is nothing yet, with a way forward. Fits in a card, a table or on the page.'
 			),
 			entry(
 				'field',
@@ -155,6 +190,22 @@ export const parts: DocPart[] = [
 				'Two icons in one spot that turn into each other, for a button whose icon changes: menu and close, copy and copied. Theme toggle and Header use it.'
 			),
 			entry('input', 'Input', 'Single-line text field, with label, disabled and invalid states.'),
+			entry(
+				'input-group',
+				'Input group',
+				'An input with an icon, a prefix, a unit or a button inside it.'
+			),
+			entry(
+				'item-list',
+				'Item list',
+				'Rows with a picture or icon, a title, a description and controls: members, files, settings. Add card to put the list on a glass card, and an href on Title to link the whole row.',
+				false,
+				[
+					['item-list', 'Members'],
+					['item-list-links', 'Links'],
+					['item-list-settings', 'In a card']
+				]
+			),
 			entry('kbd', 'Kbd', 'A keyboard key. Use one for each key in a shortcut.'),
 			entry(
 				'link',
@@ -246,6 +297,11 @@ export const parts: DocPart[] = [
 			entry('switch', 'Switch', 'An instant on/off setting, in two sizes.'),
 			entry('table', 'Table', 'Plain, styled table markup for simple lists.'),
 			entry('tabs', 'Tabs', 'Switch between related views.'),
+			entry(
+				'tags-input',
+				'Tags input',
+				'Type several values, like emails or labels. Paste a list to add them all.'
+			),
 			entry('text', 'Text', 'Paragraphs and smaller text in the named styles.'),
 			entry('textarea', 'Textarea', 'Multi-line text field.'),
 			entry(
@@ -253,7 +309,13 @@ export const parts: DocPart[] = [
 				'Theme toggle',
 				'Switches light and dark with a cross-fade of the page. Takes the same variant and size props as Button.'
 			),
+			entry('time-input', 'Time input', 'Type a time part by part, in 12 or 24 hours.'),
 			entry('toast', 'Toast', 'Brief notifications that stack in the corner.'),
+			entry(
+				'toggle-group',
+				'Toggle group',
+				'Options side by side, for a view, an alignment or a filter. Pick one or several. To switch between panels, use Tabs.'
+			),
 			entry('tooltip', 'Tooltip', 'A short hint on hover or focus.'),
 			entry(
 				'tree',

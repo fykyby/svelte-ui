@@ -12,4 +12,4 @@ Anything you leave out stays in English.
 
 ## Dates
 
-Date inputs also take a `locale`, which sets the order of the parts and the names of months and days.
+Date and time inputs also take a `locale`. It sets the order of the parts, the names of months and days, and a 12 or 24 hour clock.

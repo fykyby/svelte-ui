@@ -11,6 +11,8 @@ export * as Strings from './components/strings/index.js';
 
 // ── Components: actions ──────────────────────────────────────────────────────
 export * as Button from './components/button/index.js';
+export * as CopyButton from './components/copy-button/index.js';
+export * as ToggleGroup from './components/toggle-group/index.js';
 export * as ThemeToggle from './components/theme-toggle/index.js';
 export * as IconSwap from './components/icon-swap/index.js';
 
@@ -25,10 +27,13 @@ export * as CodeBlock from './components/code-block/index.js';
 
 // ── Components: forms ────────────────────────────────────────────────────────
 export * as Input from './components/input/index.js';
+export * as InputGroup from './components/input-group/index.js';
 export * as Textarea from './components/textarea/index.js';
 export * as Select from './components/select/index.js';
 export * as Combobox from './components/combobox/index.js';
 export * as DateInput from './components/date-input/index.js';
+export * as TimeInput from './components/time-input/index.js';
+export * as TagsInput from './components/tags-input/index.js';
 export * as OtpInput from './components/otp-input/index.js';
 export * as Checkbox from './components/checkbox/index.js';
 export * as Switch from './components/switch/index.js';
@@ -60,7 +65,9 @@ export * as Dialog from './components/dialog/index.js';
 export * as AlertDialog from './components/alert-dialog/index.js';
 export * as Sheet from './components/sheet/index.js';
 export * as DropdownMenu from './components/dropdown-menu/index.js';
+export * as ContextMenu from './components/context-menu/index.js';
 export * as Menubar from './components/menubar/index.js';
+export * as Command from './components/command/index.js';
 export * as Popover from './components/popover/index.js';
 export * as Tooltip from './components/tooltip/index.js';
 
@@ -72,10 +79,13 @@ export { toast } from 'svelte-sonner';
 export * as Progress from './components/progress/index.js';
 export * as Skeleton from './components/skeleton/index.js';
 export * as Spinner from './components/spinner/index.js';
+export * as EmptyState from './components/empty-state/index.js';
 
 // ── Components: data ─────────────────────────────────────────────────────────
 export * as Badge from './components/badge/index.js';
 export * as Avatar from './components/avatar/index.js';
+export * as ItemList from './components/item-list/index.js';
+export * as DescriptionList from './components/description-list/index.js';
 export * as Table from './components/table/index.js';
 export * as DataTable from './components/data-table/index.js';
 export type { ColumnDef } from '@tanstack/table-core';

@@ -24,4 +24,4 @@ Form controls go inside `Field.Root`, which wires up the label, hint, error mess
 
 ## Submitting
 
-Give a control a `name` to submit it with the form. Date inputs take a `name` too, and `startName` and `endName` for a range.
+Give a control a `name` to submit it with the form. Date and time inputs take a `name` too, and `startName` and `endName` for a date range. A tags input submits each tag under its `name`.
