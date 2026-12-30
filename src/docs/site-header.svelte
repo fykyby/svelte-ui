@@ -15,11 +15,7 @@
 		fykyby/svelte-ui
 		<Badge.Root variant="secondary" class="max-sm:hidden">v{version}</Badge.Root>
 	</Header.Brand>
-	<!-- Phones only have room for some of it. The start page and the docs menu lead to the docs too. -->
 	<Header.Actions>
-		<Button.Root variant="ghost" class="max-sm:hidden" href={resolve('/docs/getting-started')}>
-			Docs
-		</Button.Root>
 		<Button.Root
 			variant="ghost"
 			class="max-sm:px-3"
