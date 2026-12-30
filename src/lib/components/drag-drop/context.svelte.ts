@@ -657,6 +657,12 @@ export interface DragItemApi {
 	addHandle(): () => void;
 }
 
+/** What a list gives each item. */
+export interface DragListItemApi extends DragItemApi {
+	/** Tells the list an item is in the page, after its handles have reported. */
+	addItem(): () => void;
+}
+
 export function setDragItem(item: DragItemApi) {
 	setContext(ITEM_KEY, item);
 }

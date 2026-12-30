@@ -93,8 +93,11 @@
 	const shown = $derived(group.shown(list) as T[]);
 
 	// With a handle in the items, only it drags them. Without one, all of an item does.
+	// Handles report once they are in the page, so until an item is there too, it isn't known which:
+	// items then get no tab stop or styles that a handle would take away again.
 	let handles = $state(0);
-	const whole = $derived(!handles && !disabled);
+	let mounted = $state(0);
+	const whole = $derived(mounted > 0 && !handles && !disabled);
 
 	const INTERACTIVE = 'a, button, input, select, textarea, label, summary, [contenteditable]';
 
@@ -131,6 +134,12 @@
 			return group.hintId;
 		},
 		onKeydown: (e: KeyboardEvent) => group.onKeydown(e, list, entry),
+		addItem: () => {
+			mounted++;
+			return () => {
+				mounted--;
+			};
+		},
 		addHandle: () => {
 			handles++;
 			return () => {
@@ -167,7 +176,8 @@
 			aria-roledescription={whole ? strings.draggable : undefined}
 			aria-describedby={whole ? group.hintId : undefined}
 			class={cn(
-				'data-dragging:opacity-40',
+				// list-none: the copy under the pointer is outside the list, where it would get a bullet.
+				'list-none data-dragging:opacity-40',
 				whole &&
 					'cursor-grab focus-ring select-none [-webkit-touch-callout:none] active:cursor-grabbing',
 				card &&
