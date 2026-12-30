@@ -85,7 +85,7 @@ npm run dev
 
 The dev server shows the docs. `npm run build` builds them as a static site in `build/`, and every push to `main` publishes them to GitHub Pages.
 
-Before you commit, run `npm run check` (types), `npm run lint` and `npm run build`.
+Before you commit, run `npm run format` (Prettier), `npm run check` (types), `npm run lint` and `npm run build`.
 
 ## License
 

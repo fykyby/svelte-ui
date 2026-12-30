@@ -4,11 +4,12 @@ A Svelte 5 UI kit for apps and websites, with a calm, minimal design: generous s
 
 ## Commands
 
+- `npm run format`: formats every file with Prettier (`prettier --write .`)
 - `npm run check`: type check
-- `npm run lint`: Prettier and ESLint (`npx prettier --write src` fixes formatting)
+- `npm run lint`: checks formatting (Prettier) and runs ESLint
 - `npm run build`: builds the docs, packages the library and runs publint
 
-Run all three after a change. The user runs the dev server on localhost:5173. Don't start or stop it. Verify changes in the browser there.
+Run all four after a change, in this order, so formatting is fixed before it is checked. The user runs the dev server on localhost:5173. Don't start or stop it. Verify changes in the browser there.
 
 ## Layout
 
