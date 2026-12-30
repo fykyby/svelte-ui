@@ -157,7 +157,8 @@
 	data-orientation={orientation}
 	aria-label={ariaLabel}
 	class={cn(
-		'relative gap-3',
+		// No scroll anchoring: the browser would scroll along with an item that moves.
+		'relative gap-3 [overflow-anchor:none]',
 		orientation === 'grid' ? 'grid' : 'flex',
 		orientation === 'vertical' && 'flex-col',
 		!shown.length && 'min-h-16',

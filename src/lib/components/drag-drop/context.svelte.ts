@@ -81,6 +81,16 @@ function placeOf(list: DragListApi, item: HTMLElement) {
 	};
 }
 
+/** Runs something as if the animations were over, then lets them go on. */
+function atRest<R>(animations: Animation[], run: () => R): R {
+	const effects = animations.map((animation) => animation.effect as KeyframeEffect);
+	const targets = effects.map((effect) => effect.target);
+	for (const effect of effects) effect.target = null;
+	const result = run();
+	effects.forEach((effect, i) => (effect.target = targets[i]));
+	return result;
+}
+
 /**
  * Shared by a DragDrop.Root and its lists. While an item is dragged the lists only draw it in its
  * new place (`shown`); their `items` change once, on drop.
@@ -375,11 +385,15 @@ export class DragDropState {
 		void this.#focus(to, index);
 	}
 
-	/** Moving an element drops its focus. */
+	/** Moving an element drops its focus. Scrolls to its new place, not to where it glides from. */
 	async #focus(list: DragListApi, index: number) {
 		await tick();
 		const el = itemElements(list)[index];
-		(el?.querySelector<HTMLElement>('[data-slot=drag-drop-handle]') ?? el)?.focus();
+		if (!el) return;
+		const target = el.querySelector<HTMLElement>('[data-slot=drag-drop-handle]') ?? el;
+		// It keeps its focus when only the items around it moved. Focusing it again wouldn't scroll.
+		target.blur();
+		atRest([...this.#resizes, ...el.getAnimations()], () => target.focus());
 	}
 
 	// ── Both ────────────────────────────────────────────────────────────────────
@@ -463,12 +477,7 @@ export class DragDropState {
 
 	/** Where an item will be once the lists have their final size. */
 	#finalPlaceOf(list: DragListApi, el: HTMLElement) {
-		const effects = this.#resizes.map((animation) => animation.effect as KeyframeEffect);
-		const targets = effects.map((effect) => effect.target);
-		for (const effect of effects) effect.target = null;
-		const place = placeOf(list, el);
-		effects.forEach((effect, i) => (effect.target = targets[i]));
-		return place;
+		return atRest(this.#resizes, () => placeOf(list, el));
 	}
 
 	/**
