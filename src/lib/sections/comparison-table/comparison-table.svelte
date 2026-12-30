@@ -28,6 +28,8 @@
 		spacing?: SectionSpacing;
 		/** Replace a column's button, e.g. to handle clicks instead of linking. */
 		action?: Snippet<[ComparisonColumn]>;
+		/** The section's id, to link to it: `#comparison-table`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -41,6 +43,7 @@
 		tone,
 		spacing,
 		action,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -65,7 +68,7 @@
 {/snippet}
 
 <!-- Products, plans or versions against features. -->
-<Section {tone} {spacing} class={className} data-slot="comparison-table">
+<Section {id} {tone} {spacing} class={className} data-slot="comparison-table">
 	{#if eyebrow || title || description}
 		<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />
 	{/if}

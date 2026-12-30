@@ -34,6 +34,8 @@
 		spacing?: SectionSpacing;
 		/** Override how a single entry's text is rendered. The dot and line stay. */
 		item?: Snippet<[TimelineEntry]>;
+		/** The section's id, to link to it: `#timeline`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -45,13 +47,14 @@
 		tone,
 		spacing,
 		item,
+		id,
 		class: className
 	}: Props = $props();
 </script>
 
 <!-- Dated entries on a vertical line: a changelog, a company history, a roadmap. One column at
      the reading width. -->
-<Section {tone} {spacing} class={className} data-slot="timeline">
+<Section {id} {tone} {spacing} class={className} data-slot="timeline">
 	{#if eyebrow || title || description}
 		<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />
 	{/if}

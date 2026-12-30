@@ -6,7 +6,7 @@
 ## Props and attributes
 
 - **Every part takes `class`,** merged last, so your classes win. Merge your own class lists with `cn` from the package: it treats the named text styles (`text-subhead`…) as font sizes, which a plain `tailwind-merge` doesn't.
-- **Other attributes and handlers** (`id`, `aria-label`, `onclick`…) go to the element the part renders. `bind:ref` gives you that element, on parts that render one.
+- **Other attributes and handlers** (`id`, `aria-label`, `onclick`…) go to the element the part renders. `bind:ref` gives you that element, on parts that render one. In a `Field`, set the control's `id` on `Field.Root`.
 - **Interactive parts take a `child` snippet** to render your own element instead, as in Bits UI: `{#snippet child({ props })}<a href="/" {...props}>Home</a>{/snippet}`.
 - **Titles take a `level` prop** for the heading level. Their size doesn't change with it.
 

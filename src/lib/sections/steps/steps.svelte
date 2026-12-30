@@ -37,6 +37,8 @@
 		spacing?: SectionSpacing;
 		/** Override how a single step's text is rendered. Its number stays. */
 		item?: Snippet<[Step, number]>;
+		/** The section's id, to link to it: `#steps`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -49,6 +51,7 @@
 		tone,
 		spacing,
 		item,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -63,7 +66,7 @@
 
 <!-- "How it works": numbered steps in a row. The list is an <ol>, so screen readers hear the
      order; the drawn numbers are decoration. -->
-<Section {tone} {spacing} class={className} data-slot="steps">
+<Section {id} {tone} {spacing} class={className} data-slot="steps">
 	{#if eyebrow || title || description}
 		<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />
 	{/if}

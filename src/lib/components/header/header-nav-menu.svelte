@@ -10,6 +10,7 @@
 	let {
 		label,
 		open = $bindable(false),
+		id,
 		class: className,
 		children
 	}: {
@@ -17,6 +18,8 @@
 		label: string;
 		/** Small-screen panel only: whether the group is folded open. */
 		open?: boolean;
+		/** Id of the menu in the bar. The small-screen panel repeats the menu, without the id. */
+		id?: string;
 		/** Classes for the menu's content in the bar, e.g. its width (`w-80`). */
 		class?: string;
 		/** NavMenuLink parts. */
@@ -51,7 +54,7 @@
 		</Collapsible.Content>
 	</Collapsible.Root>
 {:else}
-	<NavigationMenu.Item data-slot="header-nav-menu">
+	<NavigationMenu.Item {id} data-slot="header-nav-menu">
 		<NavigationMenu.Trigger>{label}</NavigationMenu.Trigger>
 		<NavigationMenu.Content class={cn('grid gap-0.5', className)}>
 			{@render children?.()}

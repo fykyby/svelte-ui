@@ -57,6 +57,8 @@
 		spacing?: SectionSpacing;
 		/** Override how a single post is rendered. */
 		item?: Snippet<[Post]>;
+		/** The section's id, to link to it: `#posts`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -71,6 +73,7 @@
 		tone,
 		spacing,
 		item,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -245,7 +248,7 @@
 	</article>
 {/snippet}
 
-<Section {tone} {spacing} class={className} data-slot="posts" data-variant={variant}>
+<Section {id} {tone} {spacing} class={className} data-slot="posts" data-variant={variant}>
 	{#if hasHeader}<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />{/if}
 	<div class={cn('grid', gap, cols)}>
 		{#each posts as post, i (i)}

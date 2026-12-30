@@ -47,6 +47,7 @@
 		toolbar?: Snippet<[TanstackTable<TData>]>;
 		/** Rendered when there are no rows. */
 		empty?: Snippet;
+		id?: string;
 		class?: string;
 	};
 
@@ -62,6 +63,7 @@
 		getRowId,
 		toolbar,
 		empty,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -137,7 +139,7 @@
 	});
 </script>
 
-<div data-slot="data-table" class={cn('flex flex-col gap-4', className)}>
+<div {id} data-slot="data-table" class={cn('flex flex-col gap-4', className)}>
 	{#if searchable || toolbar}
 		<div class="flex flex-wrap items-center gap-3">
 			{#if searchable}

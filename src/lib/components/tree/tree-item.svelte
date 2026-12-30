@@ -10,6 +10,7 @@
 		label,
 		icon: Icon,
 		open = $bindable(false),
+		id,
 		class: className,
 		children
 	}: {
@@ -20,6 +21,7 @@
 		icon?: Component<{ class?: string }>;
 		/** Branches: whether the children are showing. */
 		open?: boolean;
+		id?: string;
 		class?: string;
 		/** Nested Tree.Items: makes this a branch. */
 		children?: Snippet;
@@ -63,6 +65,7 @@
 </script>
 
 <li
+	{id}
 	role="treeitem"
 	data-slot="tree-item"
 	data-value={value}

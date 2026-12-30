@@ -13,6 +13,7 @@
 		['background', 'foreground'],
 		['fill', 'foreground'],
 		['fill-strong', 'foreground'],
+		['qr', 'qr-foreground'],
 		['border', 'foreground']
 	] as const;
 	const charts = [1, 2, 3, 4, 5];

@@ -37,6 +37,8 @@
 		spacing?: SectionSpacing;
 		/** Override what a thumbnail shows. It stays the button that opens the viewer. */
 		item?: Snippet<[GalleryImage]>;
+		/** The section's id, to link to it: `#gallery`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -48,6 +50,7 @@
 		tone,
 		spacing,
 		item,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -92,7 +95,7 @@
 	const nested = 'rounded-[calc(var(--radius-dialog)-var(--card-padding))]';
 </script>
 
-<Section {tone} {spacing} class={className} data-slot="gallery">
+<Section {id} {tone} {spacing} class={className} data-slot="gallery">
 	{#if hasHeader}<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />{/if}
 	<!-- Thumbnails are 24px apart, like a grid of cards. -->
 	<ul class="grid grid-cols-2 gap-6 lg:grid-cols-3">

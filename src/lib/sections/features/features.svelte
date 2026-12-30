@@ -52,6 +52,8 @@
 		spacing?: SectionSpacing;
 		/** Override how a single feature is rendered. */
 		item?: Snippet<[Feature]>;
+		/** The section's id, to link to it: `#features`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -70,6 +72,7 @@
 		tone,
 		spacing,
 		item,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -134,7 +137,7 @@
 	{/if}
 {/snippet}
 
-<Section {tone} {spacing} class={className} data-slot="features" data-variant={variant}>
+<Section {id} {tone} {spacing} class={className} data-slot="features" data-variant={variant}>
 	{#if variant === 'media'}
 		<div class="grid items-center gap-16 lg:grid-cols-2">
 			<div>

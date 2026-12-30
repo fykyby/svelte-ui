@@ -35,6 +35,8 @@
 		tone?: 'default' | 'inverted';
 		/** Space above and below: `compact` is about half. */
 		spacing?: SectionSpacing;
+		/** The section's id, to link to it: `#faq`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -48,6 +50,7 @@
 		item,
 		tone,
 		spacing,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -93,7 +96,7 @@
 	{/if}
 {/snippet}
 
-<Section {tone} {spacing} class={className} data-slot="faq" data-variant={variant}>
+<Section {id} {tone} {spacing} class={className} data-slot="faq" data-variant={variant}>
 	{#if split}
 		<div class="grid items-start gap-16 lg:grid-cols-2">
 			{#if hasHeader}<SectionHeader {eyebrow} {title} {description} />{/if}

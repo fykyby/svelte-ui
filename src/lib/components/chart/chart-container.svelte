@@ -8,7 +8,7 @@
 
 	let {
 		ref = $bindable(null),
-		id = uid,
+		id,
 		class: className,
 		children,
 		config,
@@ -17,7 +17,7 @@
 		config: ChartConfig;
 	} = $props();
 
-	const chartId = $derived(`chart-${id || uid.replace(/:/g, '')}`);
+	const chartId = $derived(`chart-${(id || uid).replace(/[^\w-]/g, '')}`);
 
 	setChartContext({
 		get config() {
@@ -28,6 +28,7 @@
 
 <div
 	bind:this={ref}
+	{id}
 	data-chart={chartId}
 	data-slot="chart"
 	class={cn(

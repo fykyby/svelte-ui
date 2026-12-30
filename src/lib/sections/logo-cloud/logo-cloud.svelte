@@ -32,6 +32,8 @@
 		spacing?: SectionSpacing;
 		/** Override how a single logo is rendered. */
 		item?: Snippet<[Logo]>;
+		/** The section's id, to link to it: `#logo-cloud`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -44,6 +46,7 @@
 		tone,
 		spacing,
 		item,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -77,7 +80,7 @@
 {/snippet}
 
 <!-- "Trusted by" logos, usually right under the hero. -->
-<Section {tone} {spacing} class={className} data-slot="logo-cloud">
+<Section {id} {tone} {spacing} class={className} data-slot="logo-cloud">
 	{#if eyebrow || title || description}
 		<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />
 	{/if}

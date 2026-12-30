@@ -34,6 +34,7 @@
 		/** Format values in the tooltip and on the y axis, e.g. as money. */
 		formatValue?: (value: number) => string;
 		legend?: boolean;
+		id?: string;
 		class?: string;
 	};
 
@@ -48,6 +49,7 @@
 		yAxis = false,
 		formatValue,
 		legend = false,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -76,7 +78,7 @@
 	}
 </script>
 
-<ChartContainer {config} class={cn('aspect-auto h-64 w-full', className)}>
+<ChartContainer {id} {config} class={cn('aspect-auto h-64 w-full', className)}>
 	{#if type === 'bar'}
 		<BarChart
 			{data}

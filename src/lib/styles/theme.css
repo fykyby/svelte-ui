@@ -71,6 +71,10 @@
 	--chart-4: oklch(0.77 0.16 62);
 	--chart-5: oklch(0.74 0.12 195);
 
+	/* QR codes: dark on white in both modes, or many scanners can't read them. */
+	--qr: oklch(1 0 0);
+	--qr-foreground: oklch(0.21 0.006 264);
+
 	/* The sidebar follows the colors above unless you set these. */
 	--sidebar: var(--card);
 	--sidebar-foreground: var(--foreground);
@@ -289,6 +293,8 @@
 	--color-chart-3: var(--chart-3);
 	--color-chart-4: var(--chart-4);
 	--color-chart-5: var(--chart-5);
+	--color-qr: var(--qr);
+	--color-qr-foreground: var(--qr-foreground);
 	--color-sidebar: var(--sidebar);
 	--color-sidebar-foreground: var(--sidebar-foreground);
 	--color-sidebar-accent: var(--sidebar-accent);

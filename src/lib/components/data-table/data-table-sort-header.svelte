@@ -9,13 +9,15 @@
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		column: Column<any, unknown>;
 		label: string;
+		id?: string;
 	};
 
-	let { column, label }: Props = $props();
+	let { column, label, id }: Props = $props();
 	const sorted = $derived(column.getIsSorted());
 </script>
 
 <Button
+	{id}
 	variant="ghost"
 	size="sm"
 	class="-ml-2.5 h-7 px-2.5 text-caption font-medium text-muted-foreground hover:text-foreground data-[sorted=true]:text-foreground"

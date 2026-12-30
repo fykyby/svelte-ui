@@ -23,6 +23,16 @@ const post: Post = {
 };
 ```
 
+## Links to a section
+
+Give a section an `id` to link to it from a menu or a button:
+
+```svelte
+<Header.NavLink href="#pricing">Pricing</Header.NavLink>
+
+<Pricing.Root id="pricing" {plans} />
+```
+
 ## Spacing
 
 Stack sections directly; each one brings its own vertical padding. Set `spacing="compact"` for about half of it, like logos right under a hero, or `spacing="none"` to set it yourself.

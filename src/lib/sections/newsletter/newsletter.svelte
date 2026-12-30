@@ -35,6 +35,8 @@
 		tone?: 'default' | 'inverted';
 		/** Space above and below: `compact` is about half. */
 		spacing?: SectionSpacing;
+		/** The section's id, to link to it: `#newsletter`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -54,6 +56,7 @@
 		onsubmit,
 		tone,
 		spacing,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -61,7 +64,7 @@
 </script>
 
 <!-- Laid out like CTA: the same insets, header and split. -->
-<Section {tone} {spacing} class={className} data-slot="newsletter" data-variant={variant}>
+<Section {id} {tone} {spacing} class={className} data-slot="newsletter" data-variant={variant}>
 	<div
 		class={cn(
 			variant === 'split'

@@ -16,6 +16,7 @@
 		startName,
 		endName,
 		'aria-label': ariaLabel,
+		id,
 		class: className,
 		...restProps
 	}: Omit<DateRangePickerPrimitive.RootProps, 'children'> & {
@@ -25,6 +26,8 @@
 		endName?: string;
 		/** Accessible name, outside a Field. */
 		'aria-label'?: string;
+		/** Id for the field. Inside a Field, it replaces the generated one. */
+		id?: string;
 		/** Classes for the field. */
 		class?: string;
 	} = $props();
@@ -55,6 +58,7 @@
 		data-slot="date-range-input"
 		class={cn(v.field, className)}
 		{...field?.controlProps}
+		id={id ?? field?.id}
 		aria-label={ariaLabel}
 		aria-labelledby={ariaLabel ? undefined : field?.labelId}
 	>

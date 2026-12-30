@@ -25,6 +25,8 @@
 		spacing?: SectionSpacing;
 		/** Replace a plan's button, e.g. to handle clicks instead of linking. */
 		action?: Snippet<[Plan]>;
+		/** The section's id, to link to it: `#pricing`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -36,6 +38,7 @@
 		tone,
 		spacing,
 		action,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -50,7 +53,7 @@
 	);
 </script>
 
-<Section {tone} {spacing} class={className} data-slot="pricing">
+<Section {id} {tone} {spacing} class={className} data-slot="pricing">
 	{#if eyebrow || title || description}
 		<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />
 	{/if}

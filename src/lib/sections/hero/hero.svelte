@@ -19,6 +19,8 @@
 		tone?: 'default' | 'inverted';
 		/** Space above and below: `compact` is about half. */
 		spacing?: SectionSpacing;
+		/** The section's id, to link to it: `#hero`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -31,13 +33,14 @@
 		media,
 		tone,
 		spacing,
+		id,
 		class: className
 	}: Props = $props();
 
 	const centered = $derived(variant === 'default');
 </script>
 
-<Section {tone} {spacing} class={className} data-slot="hero">
+<Section {id} {tone} {spacing} class={className} data-slot="hero">
 	<div class={cn('grid items-center gap-16', centered ? 'justify-items-center' : 'lg:grid-cols-2')}>
 		<div class={cn('flex flex-col gap-8', centered ? 'items-center' : 'items-start')}>
 			<SectionHeader level={1} {eyebrow} {title} {description} {centered} />

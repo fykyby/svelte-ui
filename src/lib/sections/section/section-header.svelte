@@ -13,6 +13,7 @@
 		level?: 1 | 2;
 		/** Center the text, for a header above the section's content. */
 		centered?: boolean;
+		id?: string;
 		class?: string;
 	};
 
@@ -22,6 +23,7 @@
 		description,
 		level = 2,
 		centered = false,
+		id,
 		class: className
 	}: Props = $props();
 </script>
@@ -29,6 +31,7 @@
 <!-- A section's eyebrow, title and description. Every section draws its header with this. It is
      at most the reading width, like every single centered column. -->
 <div
+	{id}
 	data-slot="section-header"
 	class={cn(
 		'flex max-w-(--reading-width) flex-col gap-4',

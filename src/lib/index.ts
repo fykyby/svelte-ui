@@ -85,6 +85,8 @@ export * as EmptyState from './components/empty-state/index.js';
 export * as Badge from './components/badge/index.js';
 export * as Avatar from './components/avatar/index.js';
 export * as ItemList from './components/item-list/index.js';
+export * as DragDrop from './components/drag-drop/index.js';
+export type { DragDropMove, DragDropTarget } from './components/drag-drop/index.js';
 export * as DescriptionList from './components/description-list/index.js';
 export * as Table from './components/table/index.js';
 export * as DataTable from './components/data-table/index.js';
@@ -92,6 +94,7 @@ export type { ColumnDef } from '@tanstack/table-core';
 export * as StatCard from './components/stat-card/index.js';
 export * as Chart from './components/chart/index.js';
 export type { ChartSeries } from './components/chart/index.js';
+export * as QrCode from './components/qr-code/index.js';
 
 // ── Sections (full-width page sections) ──────────────────────────────────────
 export * as Section from './sections/section/index.js';

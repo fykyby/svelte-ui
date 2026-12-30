@@ -27,6 +27,8 @@
 		tone?: 'default' | 'inverted';
 		/** Space above and below: `compact` is about half. */
 		spacing?: SectionSpacing;
+		/** The section's id, to link to it: `#article`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -41,6 +43,7 @@
 		reverse = false,
 		tone,
 		spacing,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -70,7 +73,7 @@
 	{/if}
 {/snippet}
 
-<Section {tone} {spacing} class={className} data-slot="article" data-variant={variant}>
+<Section {id} {tone} {spacing} class={className} data-slot="article" data-variant={variant}>
 	{#if variant === 'split'}
 		<!-- Top-aligned: centering media against a long text leaves it floating mid-page. -->
 		<div class="grid items-start gap-16 lg:grid-cols-2">

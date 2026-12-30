@@ -154,6 +154,17 @@ export const parts: DocPart[] = [
 			),
 			entry('dialog', 'Dialog', 'A modal window for focused tasks.'),
 			entry(
+				'drag-drop',
+				'Drag and drop',
+				'Items to reorder in a list or a grid, or to move between lists, like a board. Works with a mouse, touch and the keyboard. Add a Handle to drag items only by it, and canDrop to choose what each list takes.',
+				false,
+				[
+					['drag-drop', 'List'],
+					['drag-drop-board', 'Board'],
+					['drag-drop-grid', 'Grid']
+				]
+			),
+			entry(
 				'dropdown-menu',
 				'Dropdown menu',
 				'A menu of actions, with shortcuts and checkable items.'
@@ -248,6 +259,11 @@ export const parts: DocPart[] = [
 				'How far along a task is. Pass null as the value when you can’t tell.'
 			),
 			entry('prose', 'Prose', 'Styles plain HTML such as rendered Markdown, posts and docs.'),
+			entry(
+				'qr-code',
+				'QR code',
+				'A link or text to scan with a phone, with an optional logo in the middle. Always dark on white, so it scans in dark mode too.'
+			),
 			entry('radio-group', 'Radio group', 'Pick one of a few options, all visible at once.'),
 			entry('select', 'Select', 'Pick one option from a list.'),
 			entry(

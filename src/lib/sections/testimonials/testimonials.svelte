@@ -39,6 +39,8 @@
 		spacing?: SectionSpacing;
 		/** Override how a single testimonial is rendered. */
 		item?: Snippet<[Testimonial]>;
+		/** The section's id, to link to it: `#testimonials`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -52,6 +54,7 @@
 		tone,
 		spacing,
 		item,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -71,7 +74,7 @@
 	);
 </script>
 
-<Section {tone} {spacing} class={className} data-slot="testimonials" data-variant={variant}>
+<Section {id} {tone} {spacing} class={className} data-slot="testimonials" data-variant={variant}>
 	{#if hasHeader}<SectionHeader {eyebrow} {title} {description} centered class="mb-16" />{/if}
 	<div class={cn('grid', card ? 'gap-6' : 'gap-12', cols)}>
 		{#each testimonials as testimonial, i (i)}

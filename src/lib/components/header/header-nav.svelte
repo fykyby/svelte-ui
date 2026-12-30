@@ -8,11 +8,14 @@
 
 	let {
 		label,
+		id,
 		class: className,
 		children
 	}: {
 		/** Accessible name of the navigation. */
 		label?: string;
+		/** Id of the navigation in the bar. */
+		id?: string;
 		class?: string;
 		/** NavLink and NavMenu parts. */
 		children?: Snippet;
@@ -50,6 +53,7 @@
      gap and 12px at the bottom).
      self-stretch: the menu fills the bar's height, so its panel opens below the bar. -->
 <NavigationMenu.Root
+	{id}
 	aria-label={label ?? strings.mainNavigation}
 	data-slot="header-nav"
 	class={cn('hidden self-stretch @3xl/header:flex', className)}

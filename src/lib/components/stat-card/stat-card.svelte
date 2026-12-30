@@ -17,6 +17,7 @@
 		caption?: string;
 		icon?: Component;
 		children?: Snippet;
+		id?: string;
 		class?: string;
 	};
 
@@ -28,13 +29,14 @@
 		caption,
 		icon: Icon,
 		children,
+		id,
 		class: className
 	}: Props = $props();
 	const TrendIcon = $derived(!delta ? MinusIcon : delta > 0 ? TrendingUpIcon : TrendingDownIcon);
 	const good = $derived(lowerIsBetter ? (delta ?? 0) < 0 : (delta ?? 0) > 0);
 </script>
 
-<Card.Root data-slot="stat-card" class={cn('gap-3', className)}>
+<Card.Root {id} data-slot="stat-card" class={cn('gap-3', className)}>
 	<!-- A metric is a term/value pair, not a heading: screen readers read "MRR: $18.4k". -->
 	<dl class="grid gap-1.5 px-(--card-spacing)">
 		<dt

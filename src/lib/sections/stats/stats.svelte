@@ -33,6 +33,8 @@
 		spacing?: SectionSpacing;
 		/** Override how a single stat is rendered. */
 		item?: Snippet<[Stat]>;
+		/** The section's id, to link to it: `#stats`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -47,6 +49,7 @@
 		tone,
 		spacing,
 		item,
+		id,
 		class: className
 	}: Props = $props();
 
@@ -84,7 +87,7 @@
 	</dl>
 {/snippet}
 
-<Section {tone} {spacing} class={className} data-slot="stats" data-variant={variant}>
+<Section {id} {tone} {spacing} class={className} data-slot="stats" data-variant={variant}>
 	{#if split}
 		<div class="grid items-center gap-16 lg:grid-cols-2">
 			<div>

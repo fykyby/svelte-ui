@@ -20,6 +20,8 @@
 		tone?: 'default' | 'inverted';
 		/** Space above and below: `compact` is about half. */
 		spacing?: SectionSpacing;
+		/** The section's id, to link to it: `#cta`. */
+		id?: string;
 		class?: string;
 	};
 
@@ -33,11 +35,12 @@
 		media,
 		tone,
 		spacing,
+		id,
 		class: className
 	}: Props = $props();
 </script>
 
-<Section {tone} {spacing} class={className} data-slot="cta" data-variant={variant}>
+<Section {id} {tone} {spacing} class={className} data-slot="cta" data-variant={variant}>
 	<div
 		class={cn(
 			variant === 'split'

@@ -40,6 +40,19 @@ export const defaultStrings = {
 	previousMonth: 'Previous month',
 	nextMonth: 'Next month',
 
+	// Drag and drop
+	dragItem: (item: string) => `Move ${item}`,
+	draggable: 'Draggable',
+	dragHint: 'Press Space to pick up, the arrow keys to move, Space to drop, or Escape to cancel.',
+	itemNumber: (position: number) => `item ${position}`,
+	itemPickedUp: (item: string, position: number, total: number, list?: string) =>
+		`Picked up ${item}. Position ${position} of ${total}${list ? ` in ${list}` : ''}.`,
+	itemMoved: (item: string, position: number, total: number, list?: string) =>
+		`${item} moved to position ${position} of ${total}${list ? ` in ${list}` : ''}.`,
+	itemDropped: (item: string, position: number, total: number, list?: string) =>
+		`${item} dropped at position ${position} of ${total}${list ? ` in ${list}` : ''}.`,
+	itemReturned: (item: string) => `${item} put back where it was.`,
+
 	// File upload
 	dropFiles: 'Drop files here, or click to choose',
 	chosenFiles: 'Chosen files',
@@ -58,6 +71,9 @@ export const defaultStrings = {
 	previous: 'Previous',
 	next: 'Next',
 	page: (page: number) => `Page ${page}`,
+
+	// QR code
+	qrCode: 'QR code',
 
 	// Tags input
 	removeTag: (tag: string) => `Remove ${tag}`,
